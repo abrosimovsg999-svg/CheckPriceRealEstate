@@ -1,0 +1,109 @@
+{
+ "verdict": "REJECT",
+ "average": 7.2,
+ "minimum": 6,
+ "scores": {
+  "first_impression_impact": 7,
+  "tower_beauty_day": 6,
+  "tower_beauty_night": 7,
+  "city_believability": 7,
+  "ui_polish": 7,
+  "card_hierarchy": 9,
+  "mobile": 6,
+  "motion_quality": 8,
+  "honesty_of_data": 7,
+  "brand_fit": 8
+ },
+ "fixes": [
+  {
+   "severity": "blocker",
+   "title": "Day tower reads as speckled grey-beige, not glass; indistinguishable in value from the city.",
+   "where": "01_home_day.png, _crop_day_tower.png; tower shader",
+   "change": "Fade spandrel and fin contrast to 0 between 700 m and 1400 m camera distance (spandrel multiply 0.55 → 0.9, fins 6 % → 0). In zone mode drop uTint to 0.12 and add a vertical sky gradient to glass: #8FB1CC at top → #C9D6DC at base, plus the 0.35 fresnel. Target: tower mean luminance at least 25 % away from adjacent city buildings, hue visibly blue-steel."
+  },
+  {
+   "severity": "blocker",
+   "title": "Night tower's top third (above ~level 154, including spire) is flat unlit grey; crown glow is a tiny dot.",
+   "where": "_crop_fx2_top.png, 10_home_night_en.png",
+   "change": "Give mechanical/broadcast/spire levels a thin emissive line per level (#F5F1EA × 0.35, band aV 0.45–0.55), spire emissive #F5F1EA × 0.5 along full length, body #1A222C not grey; halo 60 m → 140 m radius, colour #F5E6CC, opacity 0.45, centred 20 m below the tip. Still labelled decorative."
+  },
+  {
+   "severity": "blocker",
+   "title": "Tower is too small at rest; panels own the frame.",
+   "where": "01, 10; REST, frameView, #side",
+   "change": "Rest pose must give the tower ≥ 78 % of viewport height and centre it in the free area between lens bar and side panel. Home (no selection) side panel: auto height ending after the six stat tiles (≈ 400 px), rest behind a \"More\" row."
+  },
+  {
+   "severity": "blocker",
+   "title": "Mobile 92dvh sheet: header, search and lens bar show through and are sliced by the sheet edge.",
+   "where": "m_snap_a.png, m_snap2_scrolled.png; .side[data-snap=\"2\"]",
+   "change": "At snap 2 use opaque var(--surface) (no glass), and fade .bar-l, .bar-r, .lens to opacity 0 / visibility:hidden over 240 ms; or cap sheet top at header bottom + 8 px."
+  },
+  {
+   "severity": "blocker",
+   "title": "Caveats \"Lighting is decorative\" and \"building heights partly estimated\" are hidden on mobile and ellipsised at ≤ 1100 px.",
+   "where": "15_mobile_night_en.png, w1100_home.png, w900_night.png; .hint (CSS 129, 293)",
+   "change": "Never display:none, never ellipsis. Mobile: one 10 px line inside the dock wrapper under #panX, wrapping to two lines. Desktop: allow wrap, max-width = dock width."
+  },
+  {
+   "severity": "major",
+   "title": "Light OS theme + night scene gives ivory panels glaring over a dark city.",
+   "where": "lightui_nightscene.png, window_night.png, top_night.png",
+   "change": "When sky is night (manual or auto) set data-theme=\"dark\" on :root, and light for day, unless the viewer has chosen a theme explicitly."
+  },
+  {
+   "severity": "major",
+   "title": "Caveat line is bare 11 px ink text over roads and buildings; contrast falls below 4.5:1 over mid-tones.",
+   "where": "slice.png, window_en.png, office_unit.png; .hint",
+   "change": "Put it on a glass pill: 4 px × 10 px padding, radius 999, same glass token, colour --muted; or dock it inside the dock panel as a second row."
+  },
+  {
+   "severity": "major",
+   "title": "At whole-Dubai zoom the tower is invisible and unlabelled; labels collide.",
+   "where": "06_dubai.png, dubai_night.png",
+   "change": "Beyond 2.4 km show a 1 px champagne beam (#C9B08A, 0.6) 1.5 × tower height plus a priority-0 label \"BURJ KHALIFA\"; cap label length at 22 characters with ellipsis; enforce the 8 px collision pad between area names and named towers (TRADE CENTRE vs GEVORA HOTEL currently touch)."
+  },
+  {
+   "severity": "major",
+   "title": "Dock clips at 1100 px (\"Район · Дуб\", Tour hidden under the compass) and shows three buttons at 900 px.",
+   "where": "w1100_home.png, w900_night.png; .stagebtns",
+   "change": "Between 861 and 1240 px: button padding 14 → 9 px, font 12 → 11 px, compass moved out to the right of the dock; if still short, right-edge 24 px fade mask so the scroll is legible. Side panel 400 → 340 px below 1240 px."
+  },
+  {
+   "severity": "major",
+   "title": "Window view has no in-scene reconstruction mark and no bearing strip; still beige boxes on beige.",
+   "where": "04_window_view.png, window_en.png, window_night.png",
+   "change": "Chip top-centre while in window mode: \"Reconstruction from OSM massing, not a photograph · facing SE\". Add the horizon bearing strip from spec 7.4 (at least Fountain, Opera, Sea, DIFC with distance)."
+  },
+  {
+   "severity": "major",
+   "title": "Phone landscape leaves no scene.",
+   "where": "m_landscape.png",
+   "change": "For max-height: 480px: header one row (wordmark + search + toggles, 52 px), lens bar collapsed to one \"Lens\" pill, sheet peek 64 px. Scene height ≥ 55 % of viewport."
+  },
+  {
+   "severity": "polish",
+   "title": "Altitude-rail thumb strikes through the \"400\" tick label at rest in every shot.",
+   "where": "all desktop shots; #panY thumb, #railScale",
+   "change": "Thumb spans only the bar (x 52–64 px), not the label column; or hide the tick label within ±10 px of the thumb."
+  },
+  {
+   "severity": "polish",
+   "title": "Day city facades and far tower show moiré speckle from the window-grid pattern.",
+   "where": "w1100_home.png, 01_home_day.png",
+   "change": "Fade the day facade grid to 0 beyond 900 m camera distance; keep only the vertical gradient there."
+  },
+  {
+   "severity": "polish",
+   "title": "Dock active states pile up (Floor section + Window view + District all tinted); \"Whole tower\" stays lit after reset as if it were a mode.",
+   "where": "top_night.png, mode_ppsf.png",
+   "change": "Exactly one camera-mode pill active; Floor section is an independent toggle with a distinct treatment (champagne 2 px underline); Whole tower never holds an active state."
+  },
+  {
+   "severity": "polish",
+   "title": "Legend swatches vanish against the panel (Sky lobby / Observation on ivory; Hotel / Technical on graphite). `build/i18n.py` reports one untranslated literal \"Переключить на русский\". Top view sits on a muddy brown blob at night.",
+   "where": "01, darkui_dayscene_unit.png, top_night.png",
+   "change": "Swatch border 1 px color-mix(var(--ink) 25%, transparent); wrap the literal in B(); in top view set contact-shadow opacity to 0 and dim lower-level roofs to #2A2C30 night / #D8D0C2 day."
+  }
+ ]
+}

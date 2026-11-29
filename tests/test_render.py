@@ -39,13 +39,13 @@ def ok(**kw):
 
 
 def test_ok_answer():
-    e = ok()
+    e = ok(comps=comps(12))   # 10+ comps: the bedroom-group accuracy is quoted (fewer: see the few-comps test)
     t = render_answer(e, ListingsSummary(3, 3_300_000, 3_500_000, 3_800_000), CAL)
     assert validate_answer(t, e) == []
     assert "Середина: 3 100 000 AED" in t
     assert "Основной диапазон: 2 930 000 — 3 290 000 AED" in t
     assert "Возможный диапазон: 2 610 000 — 3 880 000 AED" in t
-    assert "Основано на 7 сделках" in t
+    assert "Основано на 12 сделках" in t
     assert "29.11.2025" in t and "расширен" not in t
     # calibration: the unit's own bedroom group (27 scored sales), whole percents, median named as a median
     assert "по 27 прошлым продажам юнитов с 1 спальней" in t and "в 44% случаев" in t and "в 63%" in t
@@ -150,3 +150,20 @@ def test_document_text_cannot_put_a_price_into_the_answer():
                   as_of=date(2026, 11, 29), reasons=["Здание не распознано"])
     t4 = render_answer(e4)
     assert "99 000 000" not in t4 and len(t4.splitlines()[2]) < 90
+
+
+def test_few_comps_estimate_quotes_few_comps_accuracy_not_building_wide():
+    # backtest: estimates on <10 comps hit the core range 12% / the wide one 47% of the time, error ~24%;
+    # quoting the building-wide 45% / 70% / ~10% next to such an estimate overstates its accuracy
+    cal = {**CAL, "by_comp_count": {"lt10": {"n_ok": 17, "mdape_pct": 23.59, "in_range_pct": 11.8, "in_wide_pct": 47.1},
+                                    "ge10": {"n_ok": 43, "mdape_pct": 8.79, "in_range_pct": 58.1, "in_wide_pct": 79.1}}}
+    t = render_answer(ok(comps=comps(7)), calibration=cal)
+    assert "по 17 прошлым оценкам" in t and "в 12% случаев" in t and "в 47%" in t and "примерно на 24%" in t
+    assert "в 48% случаев" not in t and "в 71%" not in t
+    assert validate_answer(t, ok(comps=comps(7))) == []
+    # no few-comps group in the calibration file -> no accuracy line at all, never the building-wide one
+    t2 = render_answer(ok(comps=comps(7)), calibration=CAL)
+    assert "Проверка метода" not in t2
+    # 10+ comps -> unchanged behaviour (bedroom subgroup)
+    t3 = render_answer(ok(comps=comps(12)), calibration=cal)
+    assert "по 27 прошлым продажам юнитов с 1 спальней" in t3

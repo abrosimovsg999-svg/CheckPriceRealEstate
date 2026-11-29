@@ -56,6 +56,13 @@ _ALIAS_INDEX: dict[str, str] = {
 }
 
 
+# Words that may surround a building alias without naming another building.
+_GENERIC_WORDS = frozenset({
+    "the", "tower", "towers", "residence", "residences", "residential", "building", "bldg",
+    "apartment", "apartments", "downtown", "dubai", "uae", "united", "arab", "emirates",
+})
+
+
 def resolve_building(raw_name: Optional[str]) -> Optional[str]:
     """Map a building name as written in a document to a registry key, or None."""
     if not raw_name:
@@ -65,9 +72,14 @@ def resolve_building(raw_name: Optional[str]) -> Optional[str]:
         return None
     if n in _ALIAS_INDEX:
         return _ALIAS_INDEX[n]
-    # tolerate extra words around an alias ("Burj Khalifa Residential Tower Dubai")
+    # Tolerate extra GENERIC words around an alias ("Burj Khalifa Residential Tower Dubai"), but nothing
+    # else: "Burj Khalifa" is also the DLD name of the whole Downtown district, so "Burj Khalifa - Boulevard
+    # Point" or "Burj Vista 1, Burj Khalifa" are OTHER buildings and must not get the tower's prices.
     for alias, key in sorted(_ALIAS_INDEX.items(), key=lambda kv: -len(kv[0])):
-        if len(alias) >= 8 and re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", n):
+        if len(alias) < 8:
+            continue
+        rest, hits = re.subn(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", " ", n)
+        if hits and all(w in _GENERIC_WORDS for w in rest.split()):
             return key
     return None
 

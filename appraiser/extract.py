@@ -39,7 +39,7 @@ PRIVACY: never output owner / buyer / seller names, passport or Emirates ID numb
 Return STRICT JSON only (no markdown, no commentary) with exactly these keys:
 {{
   "doc_type": "title_deed" | "oqood" | "other",
-  "building_name": string|null,   // building / project name exactly as written
+  "building_name": string|null,   // the building's own name (e.g. "Building Name" field) exactly as written; NOT the community / area (DLD calls all of Downtown "Burj Khalifa")
   "unit_number": string|null,     // apartment / unit / flat number as written
   "floor": integer|null,          // only if a floor is printed
   "area_sqm": number|null,        // area in square metres exactly as printed

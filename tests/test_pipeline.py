@@ -102,6 +102,17 @@ def test_estimate_failure_never_sends_a_number(monkeypatch):
         assert r.kind == "error" and not re.search(r"\d", r.text)
 
 
+def test_journal_stores_no_text_of_an_unrecognised_building(tmp_path):
+    # the LLM (or an injection in the document) put the owner's name into building_name
+    from appraiser.extract import card_from_llm_text
+    c = card_from_llm_text('{"doc_type": "title_deed", "building_name": "Boulevard Point, owner Mr John Smith",'
+                           ' "unit_number": "2305", "area_sqm": 101.82, "bedrooms": 1}')
+    assert c.building_key is None
+    pipeline.process_card(c, 7)
+    stored = (tmp_path / "log/estimates.jsonl").read_text()
+    assert "Smith" not in stored and "Boulevard" not in stored and '"unit_number": "2305"' in stored
+
+
 def test_journal_stores_no_document_text(tmp_path):
     c = card(building_raw="Burj Khalifa, owner Mr John Smith passport P1234567",
              evidence={"unit_number": "Owner: John Smith, Unit 4506", "area_sqm": "101.82"})

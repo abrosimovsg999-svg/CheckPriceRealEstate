@@ -39,7 +39,9 @@ def _card_dict(card: UnitCard) -> dict:
         d["building_raw"] = card.building_key
         d["extraction_warnings"] = list(card.extraction_warnings)
     else:
-        d["building_raw"] = " ".join((card.building_raw or "").split())[:60]
+        # unrecognised building: the raw string is free document text (it may carry an owner's name),
+        # so it is not persisted at all
+        d["building_raw"] = None
         d["extraction_warnings"] = [w for w in card.extraction_warnings if (card.building_raw or "\0") not in w]
     return d
 

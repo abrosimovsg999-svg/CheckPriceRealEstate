@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Optional
 
+from .estimate import FEW_COMPS
 from .models import SQFT_PER_SQM, Estimate
 
 DISCLAIMER = "Это предварительная оценка для переговоров, не официальная оценка."
@@ -69,12 +70,23 @@ def _pct(x: float) -> str:
     return f"{round(x)}%"
 
 
-def calibration_line(calibration: Optional[dict], bedrooms: Optional[int]) -> Optional[str]:
+def calibration_line(calibration: Optional[dict], bedrooms: Optional[int],
+                     n_comps: Optional[int] = None) -> Optional[str]:
     """One honest sentence about past accuracy; None if the calibration file is unusable.
-    Uses the unit's bedroom subgroup when it has at least CAL_MIN_GROUP scored sales."""
+    Uses the unit's bedroom subgroup when it has at least CAL_MIN_GROUP scored sales.
+    An estimate on fewer than FEW_COMPS comps is quoted with the backtest figures of such estimates:
+    they are far worse than the building-wide ones (docs/BACKTEST.md, "По числу аналогов")."""
     if not isinstance(calibration, dict):
         return None
     keys = ("n_ok", "mdape_pct", "in_range_pct", "in_wide_pct")
+    if n_comps is not None and n_comps < FEW_COMPS:
+        few = (calibration.get("by_comp_count") or {}).get(f"lt{FEW_COMPS}")
+        if not (isinstance(few, dict) and all(isinstance(few.get(k), (int, float)) for k in keys) and few["n_ok"] > 0):
+            return None   # never quote the building-wide accuracy for a few-comps estimate
+        return (f"Проверка метода по {int(few['n_ok'])} прошлым оценкам, которые, как эта, опирались меньше чем на "
+                f"{FEW_COMPS} аналогов: цена сделки попала в основной диапазон в {_pct(few['in_range_pct'])} случаев, "
+                f"в возможный — в {_pct(few['in_wide_pct'])}. Середина отличалась от цены сделки примерно на "
+                f"{_pct(few['mdape_pct'])} (медиана: в половине случаев меньше, в половине больше).")
     group, who = calibration, "продажам в этом здании"
     sub = (calibration.get("by_bedrooms") or {}).get(str(bedrooms)) if bedrooms is not None else None
     if isinstance(sub, dict) and all(isinstance(sub.get(k), (int, float)) for k in keys) and sub["n_ok"] >= CAL_MIN_GROUP:
@@ -169,7 +181,7 @@ def render_answer(estimate: Estimate, listings=None, calibration: Optional[dict]
         out.append(method + ("; " + "; ".join(e.notes) if e.notes else "") + ".")
         reasons = "; ".join(e.confidence_reasons)
         out.append(f"Уверенность: {e.confidence}" + (f" ({reasons})" if reasons else ""))
-        cal = calibration_line(calibration, e.unit.bedrooms)
+        cal = calibration_line(calibration, e.unit.bedrooms, len(e.comps))
         if cal:
             out.append(cal)
         out += [f"⚠ {w}" for w in e.warnings]      # next to the number, not below the fold

@@ -6,18 +6,18 @@
 :root{
   --surface:#f5f1ea; --raised:#ffffff; --tint:#ece3d4; --line:#ddd3c4;
   --ink:#111111; --muted:#6b635a; --mocha:#6b4f3a; --on-mocha:#f5f1ea; --champagne:#c9b08a;
-  --ok:#3f7350; --warn:#8a5a1c; --scene:#e9e2d6; --ground:#ddd3c4; --water:#9fbcc2; --park:#bfc7a2; --road:#a59c8f; --bld:#c9bfae;
+  --ok:#3f7350; --warn:#8a5a1c; --scene:#e9e2d6; --ground:#ddd3c4; --water:#9fbcc2; --sea:#7fa6b3; --sand:#e6d6a8; --park:#bfc7a2; --road:#a59c8f; --bld:#c9bfae;
   --sans:Montserrat,"Helvetica Neue",Arial,sans-serif; --serif:"Playfair Display",Georgia,serif;
   --r-sm:4px; --r-md:8px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --surface:#111111; --raised:#1b1917; --tint:#2a241c; --line:#2e2924;
   --ink:#f5f1ea; --muted:#b3a99c; --mocha:#a8846a; --on-mocha:#111111; --champagne:#c9b08a;
-  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}}
+  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --sea:#22404b; --sand:#4b4330; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --surface:#111111; --raised:#1b1917; --tint:#2a241c; --line:#2e2924;
   --ink:#f5f1ea; --muted:#b3a99c; --mocha:#a8846a; --on-mocha:#111111; --champagne:#c9b08a;
-  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}
+  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --sea:#22404b; --sand:#4b4330; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--surface);color:var(--ink);font:500 14px/1.45 var(--sans);display:flex;flex-direction:column;overflow:hidden}
 *{box-sizing:border-box}
@@ -129,9 +129,11 @@ img.planimg{border:1px solid var(--line);border-radius:var(--r-md);background:#f
       <button class="btn" id="bslice" title="Скрыть всё, что выше выбранного этажа">Срез по этажу</button>
       <button class="btn" id="btop">Вид сверху</button>
       <button class="btn" id="breset">Вся башня</button>
+      <button class="btn" id="bwin" title="Встать у окна выбранной квартиры и посмотреть наружу">Вид из окна</button>
+      <button class="btn" id="barea" title="Показать район до моря">Район и море</button>
     </div>
     <div class="legend" id="legend"></div>
-    <div class="hint">Вращение — тянуть · сдвиг — ползунки или правая кнопка · масштаб — колесо<br>Башня и район — OpenStreetMap; высоты зданий частично оценочные</div>
+    <div class="hint">Вращение — тянуть · сдвиг — ползунки или правая кнопка · масштаб — колесо<br>Башня, район и море — OpenStreetMap; высоты зданий частично оценочные</div>
     <input class="pan" id="panY" type="range" min="0" max="828" step="1" value="395" aria-label="Сдвиг вида вверх-вниз, метры над землёй" title="Вверх-вниз">
     <input class="pan" id="panX" type="range" min="-400" max="400" step="1" value="0" aria-label="Сдвиг вида влево-вправо, метры" title="Влево-вправо">
     <div id="tip" hidden></div>
@@ -257,12 +259,12 @@ function init3d(){
   var cv=$("#gl");
   renderer=new T.WebGLRenderer({canvas:cv,antialias:true});
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); renderer.localClippingEnabled=true;
-  scene=new T.Scene(); camera=new T.PerspectiveCamera(32,1,5,9000);
-  controls=new T.OrbitControls(camera,cv); controls.enableDamping=true; controls.dampingFactor=.12; controls.maxPolarAngle=Math.PI*0.52; controls.minDistance=60; controls.maxDistance=5200; controls.screenSpacePanning=true;
+  scene=new T.Scene(); camera=new T.PerspectiveCamera(32,1,5,40000);
+  controls=new T.OrbitControls(camera,cv); controls.enableDamping=true; controls.dampingFactor=.12; controls.maxPolarAngle=Math.PI*0.52; controls.minDistance=60; controls.maxDistance=16000; controls.screenSpacePanning=true;
   controls.addEventListener("change",function(){needs=true; syncPan();});
   scene.add(new T.HemisphereLight(0xffffff,0x8a8378,.85)); var dl=new T.DirectionalLight(0xffffff,.55); dl.position.set(-400,900,500); scene.add(dl);
   clipPlane=new T.Plane(new T.Vector3(0,-1,0),9999);
-  buildMesh(); ground(); resetView(); theme();
+  buildMesh(); resetView(); theme();
   new ResizeObserver(resize).observe($("#stage")); resize();
   var down=null;
   cv.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY}});
@@ -271,35 +273,40 @@ function init3d(){
     if(c){var r=$("#stage").getBoundingClientRect(); tip.hidden=false; tip.style.left=(ev.clientX-r.left)+"px"; tip.style.top=(ev.clientY-r.top)+"px"; tip.textContent=c.unit?(c.unit.kind==="flat"?"Кв. ":"Юнит ")+c.unit.u:(c.lv.cat==="spire"?"Шпиль":"Уровень "+c.lv.label+" · "+(CAT[c.lv.cat]||CAT.unknown)[0]); cv.style.cursor="pointer";}
     else {tip.hidden=true; cv.style.cursor="grab";} }); });
   cv.addEventListener("pointerleave",function(){$("#tip").hidden=true});
-  (function loop(){requestAnimationFrame(loop); controls.update(); if(needs){needs=false; renderer.render(scene,camera);} })();
+  (function loop(){requestAnimationFrame(loop); controls.update(); if(needs){needs=false; if(ctxGroup&&ctxGroup.userData.near){ var dd=camera.position.distanceTo(controls.target), far=dd>2400||camera.position.y>1500; ctxGroup.userData.near.visible=!far; ctxGroup.userData.area.visible=far||dd>700; } renderer.render(scene,camera);} })();
   new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   if(window.matchMedia) matchMedia("(prefers-color-scheme:dark)").addEventListener("change",theme);
 }
-function theme(){ scene.background=new T.Color(css("--scene")); if(scene.userData.ground) scene.userData.ground.material.color.set(css("--ground")); drawContext(); needs=true; }
+function theme(){ scene.background=new T.Color(css("--scene")); drawContext(); needs=true; }
 function resize(){ var r=$("#stage").getBoundingClientRect(); if(!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); needs=true; }
 var ctxGroup=null, CTX=null, lateral=0;
 function label(text,size){ var c=document.createElement("canvas"), x=c.getContext("2d"); x.font="700 "+size+"px Montserrat,Arial"; var w=Math.ceil(x.measureText(text).width)+16; c.width=w; c.height=size+14; x=c.getContext("2d"); x.font="700 "+size+"px Montserrat,Arial"; x.textBaseline="middle";
   x.fillStyle=css("--surface"); x.globalAlpha=.82; x.fillRect(0,0,w,c.height); x.globalAlpha=1; x.fillStyle=css("--ink"); x.fillText(text,8,c.height/2+1);
-  var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true})); sp.userData.aspect=w/c.height; return sp; }
+  var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false})); sp.userData.aspect=w/c.height; return sp; }
 function shapeOf(r){ var sh=new T.Shape(); r.forEach(function(p,i){ if(i) sh.lineTo(p[0],p[1]); else sh.moveTo(p[0],p[1]); }); return sh; }
+function extrudeInto(pos,r,h){ var n=r.length-1, i, a, b; if(n<3) return;
+  for(i=0;i<n;i++){ a=r[i]; b=r[i+1]; pos.push(a[0],0,-a[1], b[0],0,-b[1], b[0],h,-b[1], a[0],0,-a[1], b[0],h,-b[1], a[0],h,-a[1]); }
+  var c=r.slice(0,n).map(function(p){return new T.Vector2(p[0],p[1])}), tr=T.ShapeUtils.triangulateShape(c,[]);
+  tr.forEach(function(t){ for(var k=0;k<3;k++){ var p=c[t[k]]; pos.push(p.x,h,-p.y); } }); }
 function drawContext(){
-  if(!CTX||!scene) return; if(ctxGroup){ scene.remove(ctxGroup); ctxGroup.traverse(function(o){ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
-  var g=ctxGroup=new T.Group(), c=CTX;
-  function flat(rings,color,y){ var m=new T.MeshBasicMaterial({color:color,side:T.DoubleSide}); rings.forEach(function(r){ if(r.length<3) return; var me=new T.Mesh(new T.ShapeGeometry(shapeOf(r)),m); me.rotation.x=-Math.PI/2; me.position.y=y; g.add(me); }); }
-  flat(c.parks,css("--park"),0.2); flat(c.water,css("--water"),0.4);
-  var pts=[]; c.roads.forEach(function(r){ for(var i=0;i<r.p.length-1;i++){ pts.push(r.p[i][0],0.6,-r.p[i][1],r.p[i+1][0],0.6,-r.p[i+1][1]); } });
-  var rg=new T.BufferGeometry(); rg.setAttribute("position",new T.Float32BufferAttribute(pts,3)); g.add(new T.LineSegments(rg,new T.LineBasicMaterial({color:css("--road")})));
-  var bm=new T.MeshLambertMaterial({color:css("--bld"),transparent:true,opacity:.72}), be=new T.MeshLambertMaterial({color:css("--bld"),transparent:true,opacity:.4});
-  c.buildings.forEach(function(b){ if(b.p.length<3) return; var me=new T.Mesh(new T.ExtrudeGeometry(shapeOf(b.p),{depth:b.h,bevelEnabled:false}),b.e?be:bm); me.rotation.x=-Math.PI/2; g.add(me); });
-  c.labels.forEach(function(l){ var sp=label(l.t,26); sp.position.set(l.x,l.z+26,-l.y); var h=24; sp.scale.set(h*sp.userData.aspect,h,1); g.add(sp); });
-  c.far.forEach(function(f){ var b=f.b*Math.PI/180, R=c.radius-40, sp=label("→ "+f.t+" · "+(f.d/1000).toFixed(1).replace(".",",")+" км",30); sp.position.set(Math.sin(b)*R,20,-Math.cos(b)*R); var h=34; sp.scale.set(h*sp.userData.aspect,h,1); g.add(sp); });
+  if(!scene) return; if(ctxGroup){ scene.remove(ctxGroup); ctxGroup.traverse(function(o){ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+  var g=ctxGroup=new T.Group(), c=CTX, bx=c?c.box:[-300,-300,300,300];
+  var gm=new T.Mesh(new T.PlaneGeometry(bx[2]-bx[0],bx[3]-bx[1]),new T.MeshBasicMaterial({color:css("--ground")})); gm.rotation.x=-Math.PI/2; gm.position.set((bx[0]+bx[2])/2,-0.6,-(bx[1]+bx[3])/2); g.add(gm);
+  [["С",0,bx[3]-120],["Ю",0,bx[1]+120],["В",bx[2]-120,0],["З",bx[0]+120,0]].forEach(function(d){ var sp=label(d[0],44), h=.03; sp.position.set(d[1],12,-d[2]); sp.scale.set(h*sp.userData.aspect,h,1); g.add(sp); });
+  if(!c){ scene.add(g); needs=true; return; }
+  function flat(rings,color,y){ var m=new T.MeshBasicMaterial({color:color,side:T.DoubleSide}); (rings||[]).forEach(function(r){ if(r.length<3) return; var me=new T.Mesh(new T.ShapeGeometry(shapeOf(r)),m); me.rotation.x=-Math.PI/2; me.position.y=y; g.add(me); }); }
+  flat(c.sea,css("--sea"),-0.3); flat(c.islands,css("--ground"),-0.2); flat(c.beach,css("--sand"),-0.1); flat(c.parks,css("--park"),0.2); flat(c.water,css("--water"),0.4);
+  var p1=[],p2=[]; c.roads.forEach(function(r){ var a=r.k===2?p2:p1; for(var i=0;i<r.p.length-1;i++){ a.push(r.p[i][0],0.6,-r.p[i][1],r.p[i+1][0],0.6,-r.p[i+1][1]); } });
+  [[p1,.55],[p2,1]].forEach(function(x){ var rg=new T.BufferGeometry(); rg.setAttribute("position",new T.Float32BufferAttribute(x[0],3)); g.add(new T.LineSegments(rg,new T.LineBasicMaterial({color:css("--road"),transparent:true,opacity:x[1]}))); });
+  var pa=[],pe=[]; c.buildings.forEach(function(b){ extrudeInto(b.e?pe:pa,b.p,b.h); });
+  [[pa,.78],[pe,.42]].forEach(function(x){ var bg=new T.BufferGeometry(); bg.setAttribute("position",new T.Float32BufferAttribute(x[0],3)); bg.computeVertexNormals(); g.add(new T.Mesh(bg,new T.MeshLambertMaterial({color:css("--bld"),transparent:true,opacity:x[1],side:T.DoubleSide}))); });
+  var gn=new T.Group(), ga=new T.Group(); g.add(gn); g.add(ga); g.userData.near=gn; g.userData.area=ga;
+  c.labels.forEach(function(l){ var sp=label(l.t,26), h=.0125; sp.position.set(l.x,l.z+(l.far?40:26),-l.y); sp.scale.set(h*sp.userData.aspect,h,1); (l.far?ga:gn).add(sp); });
+  (c.areas||[]).forEach(function(l){ var sp=label(l.t,26), h=.0135; sp.position.set(l.x,14,-l.y); sp.scale.set(h*sp.userData.aspect,h,1); sp.material.opacity=.85; ga.add(sp); });
+  c.far.forEach(function(f){ var sp=label(f.t+" · "+(f.d/1000).toFixed(1).replace(".",",")+" км",30), h=.017, k=f.t.indexOf("Море")===0?1.22:1; sp.position.set(f.x*k,30,-f.y*k); sp.scale.set(h*sp.userData.aspect,h,1); g.add(sp); });
   scene.add(g); needs=true;
 }
-function ground(){
-  var g=new T.Mesh(new T.CircleGeometry(1080,96),new T.MeshBasicMaterial({color:css("--ground")})); g.rotation.x=-Math.PI/2; g.position.y=-0.5; scene.add(g); scene.userData.ground=g;
-  [["С",0],["В",90],["Ю",180],["З",270]].forEach(function(d){ var c=document.createElement("canvas"); c.width=c.height=64; var x=c.getContext("2d"); x.font="800 44px Montserrat,Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillStyle="#8d877e"; x.fillText(d[0],32,34);
-    var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false})); var b=d[1]*Math.PI/180; sp.position.set(Math.sin(b)*1040,10,-Math.cos(b)*1040); sp.scale.set(70,70,1); scene.add(sp); });
-}
+function ground(){ drawContext(); }
 function prism(c,pos){
   var P=c.pts, z0=c.lv.z0, z1=c.lv.z1-(c.lv.cat==="spire"?0:0.4), j, a, b;
   function v(x,y,z){pos.push(x,z,-y)}
@@ -493,7 +500,7 @@ function paneSrc(){
   var m=D.meta, q=D.qa, h='<div><h2>Источники и границы достоверности</h2></div>';
   if(q) h+='<div><h3>Контроль качества · '+esc(q.date)+'</h3><table><tr><th>Проверка</th><th>Итог</th></tr>'+q.checks.map(function(c){return '<tr><td>'+esc(c.name)+'</td><td>'+(c.ok?'✓ ':'✗ ')+esc(c.result)+'</td></tr>'}).join("")+'</table></div>';
   h+='<div><h3>Юниты</h3><div>'+esc(m.registry.name)+'. '+esc(m.registry.check)+'. '+link(m.registry.url)+'</div><div class="src" style="margin-top:4px">Не вошли в модель: '+num(m.excluded_other_building)+' юнитов соседнего здания «The Residence | Burj Khalifa» на том же участке. Отель зарегистрирован одним объёмом.</div></div>';
-  h+='<div><h3>Район вокруг башни</h3><div>Вода, парки, дороги и здания в радиусе 1 км — OpenStreetMap (© участники OSM, ODbL), выгрузка 29.11.2026. Высота здания взята из тега height или этажности; где тегов нет, здание показано условной высотой 10 м и полупрозрачным. Расстояния и азимуты до ориентиров посчитаны от центра башни: Dubai Fountain ≈ 255 м на юг, Dubai Mall ≈ 390 м на восток, Dubai Opera ≈ 280 м на юго-запад, Boulevard Plaza ≈ 340 м на север, море ≈ 3,3 км на северо-запад, DIFC ≈ 1,9 км на север — северо-восток.</div></div>';
+  h+='<div><h3>Район вокруг башни и море</h3><div>Карта — OpenStreetMap (© участники OSM, ODbL), выгрузка 29.11.2026: участок примерно 6,9 × 7,3 км от Business Bay до побережья Джумейры. Море построено по береговой линии OSM, пляжи, каналы и озёра — по полигонам OSM. В радиусе 1,6 км показаны все здания; дальше — только те, у которых в OSM указана высота от 45 м (поэтому малоэтажная Джумейра выглядит пустой: её виллы не нарисованы, и вид на море они не закрывают). Где высота здания в OSM не указана, оно показано условной высотой 10 м и полупрозрачным. От центра башни: Dubai Fountain ≈ 255 м на юг, Dubai Mall ≈ 390 м на восток, Dubai Opera ≈ 280 м на юго-запад, Boulevard Plaza ≈ 340 м на север, DIFC ≈ 1,9 км на север — северо-восток, открытый берег моря ≈ 3,3 км на северо-запад (азимут ≈ 298°).</div><div class="note" style="margin-top:6px">Кнопка «Вид из окна» ставит камеру у фасада выбранной квартиры на высоте её этажа. Это геометрическая прикидка по реконструкции раскладки и объёмам OSM, а не фотография: фактический вид проверяйте на объекте.</div></div>';
   h+='<div><h3>Форма башни</h3>'+m.geometry_sources.map(function(s){return '<div>'+esc(s.t)+' — '+link(s.u)+'</div>'}).join("")+'<div class="note" style="margin-top:6px">График уступов по уровням нигде не опубликован. Какое крыло отступает и на сколько — оценка картографов OSM (высоты округлены до 5 м). На этажах 19–111 уровень каждого уступа уточнён по реестру DLD: это этаж, где меняется число квартир (26, 34, 43, 53, 64, 76, 87, 99); с высотами OSM это сходится в пределах 1–2 этажей. Ширина крыла (24 м) и глубина ячеек — допущение модели.</div><img class="planimg" style="margin-top:8px" src="plans/som_tiers.jpg" alt="Диаграмма SOM: ярусы башни и типовые формы этажей" loading="lazy"><div class="src">Диаграмма SOM из вашей папки: ярусы 0–27 и формы этажей на уровнях 7, 19, 43, 76, 99, 122, 124, 144, 156.</div></div>';
   h+='<div><h3>Высоты уровней</h3><table><tr><th>Уровень</th><th class="n">м</th><th>Источник</th></tr>'+m.anchors.slice(1).map(function(a){return '<tr><td>'+a.level+'</td><td class="n">'+num(a.m,1)+'</td><td>'+(a.url?link(a.url,a.what):esc(a.what))+'</td></tr>'}).join("")+'</table><div class="src">Между опорными отметками — линейная интерполяция. Поэтажные высоты не опубликованы.</div></div>';
   var vf=m.view_fit;
@@ -546,6 +553,11 @@ $("#fbeds").addEventListener("change",function(e){state.fbeds=e.target.value; pa
 $("#bslice").addEventListener("click",function(){ state.slice=!state.slice; if(state.slice&&!state.sel){state.slice=false; return;} applySlice(); });
 $("#btop").addEventListener("click",function(){ var c=state.sel&&cellByKey[state.sel]; if(c){state.slice=true; applySlice(); fly(c.lv.z1,330,true);} else fly(380,2600,true); });
 $("#breset").addEventListener("click",function(){resetView();});
+$("#bwin").addEventListener("click",function(){ var c=state.sel&&cellByKey[state.sel]; if(!c||!c.unit){ $("#tip").hidden=true; state.tab="obj"; $("#pane").insertAdjacentHTML("afterbegin",'<div class="note">Сначала выберите квартиру — кликом по башне или поиском по номеру.</div>'); return; }
+  var P=c.pts, m=P[Math.floor(P.length/2)], b=facingOf(c)*Math.PI/180, z=(c.lv.z0+c.lv.z1)/2+0.4, dx=Math.sin(b), dy=Math.cos(b);
+  state.slice=false; applySlice(); lateral=0; $("#panX").value=0;
+  camera.position.set(m.x+dx*3,z,-(m.y+dy*3)); controls.target.set(m.x+dx*900,Math.max(0,z-150),-(m.y+dy*900)); needs=true; });
+$("#barea").addEventListener("click",function(){ if(!CTX) return; state.slice=false; applySlice(); lateral=0; $("#panX").value=0; var f=CTX.far[0]||{x:-2800,y:1500}; controls.target.set(f.x*0.45,0,-f.y*0.45); camera.position.set(1900,3000,2600); needs=true; });
 $("#panY").addEventListener("input",function(e){ panTo(Number(e.target.value),lateral); });
 $("#panX").addEventListener("input",function(e){ panTo(controls.target.y,Number(e.target.value)); });
 

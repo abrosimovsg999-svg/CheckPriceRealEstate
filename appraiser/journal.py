@@ -30,8 +30,17 @@ def _now() -> str:
 
 
 def _card_dict(card: UnitCard) -> dict:
+    """Only unit facts are persisted. `evidence` (verbatim document snippets) and free text from the
+    document are dropped: a snippet can contain an owner's name, and nothing downstream needs it."""
     d = card.to_dict()
     d.pop("source_file", None)
+    d.pop("evidence", None)
+    if card.building_key:
+        d["building_raw"] = card.building_key
+        d["extraction_warnings"] = list(card.extraction_warnings)
+    else:
+        d["building_raw"] = " ".join((card.building_raw or "").split())[:60]
+        d["extraction_warnings"] = [w for w in card.extraction_warnings if (card.building_raw or "\0") not in w]
     return d
 
 
@@ -49,9 +58,14 @@ def _unit_path(building_key: str, uid: str) -> Path:
 def _atomic_write(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
 
 
 def _read(path: Path) -> Optional[dict]:
@@ -65,6 +79,7 @@ def _summary(est: Estimate, ts: str) -> dict:
     return {
         "ts": ts, "status": est.status, "method": est.method,
         "low_aed": est.low_aed, "mid_aed": est.mid_aed, "high_aed": est.high_aed,
+        "wide_low_aed": est.wide_low_aed, "wide_high_aed": est.wide_high_aed,
         "comps": [c.transaction.transaction_number for c in est.comps],
         "period_from": est.period_from.isoformat() if est.period_from else None,
         "period_to": est.period_to.isoformat() if est.period_to else None,
@@ -120,6 +135,8 @@ def record_sale(unit_number: str, price: float, sale_date: Optional[date] = None
             sale.update(estimate_ts=est["ts"], mid_aed=est["mid_aed"],
                         error_pct=round((est["mid_aed"] - price) / price * 100, 2),
                         in_range=est["low_aed"] <= price <= est["high_aed"])
+            if est.get("wide_low_aed") is not None and est.get("wide_high_aed") is not None:
+                sale["in_wide_range"] = est["wide_low_aed"] <= price <= est["wide_high_aed"]
         rec.setdefault("sales", []).append(sale)
         _atomic_write(path, rec)
         log_dir = Path(config.LOG_DIR)
@@ -131,7 +148,7 @@ def record_sale(unit_number: str, price: float, sale_date: Optional[date] = None
 
 
 def accuracy_report() -> dict:
-    errs, in_range, total_sales = [], [], 0
+    errs, in_range, in_wide, total_sales = [], [], [], 0
     for path in sorted(Path(config.UNITS_DIR).glob("*/*.json")):
         rec = _read(path) or {}
         for s in rec.get("sales", []):
@@ -139,11 +156,14 @@ def accuracy_report() -> dict:
             if "error_pct" in s:
                 errs.append(abs(s["error_pct"]))
                 in_range.append(bool(s["in_range"]))
+                if "in_wide_range" in s:
+                    in_wide.append(bool(s["in_wide_range"]))
     n = len(errs)
     return {"sales": total_sales, "evaluated": n,
             "mean_abs_error_pct": round(sum(errs) / n, 2) if n else None,
             "median_abs_error_pct": round(statistics.median(errs), 2) if n else None,
-            "in_range_pct": round(100 * sum(in_range) / n, 1) if n else None}
+            "in_range_pct": round(100 * sum(in_range) / n, 1) if n else None,
+            "in_wide_pct": round(100 * sum(in_wide) / len(in_wide), 1) if in_wide else None}
 
 
 def format_accuracy(r: dict) -> str:
@@ -151,4 +171,5 @@ def format_accuracy(r: dict) -> str:
         return "Пока нет закрытых сделок для сверки. Добавляйте их командой /sold <юнит> <цена>."
     return (f"Сверка с реальными сделками: {r['evaluated']} шт.\n"
             f"Среднее отклонение середины от факта: {r['mean_abs_error_pct']}% (медиана {r['median_abs_error_pct']}%)\n"
-            f"Цена попала в диапазон: {r['in_range_pct']}% случаев")
+            f"Цена попала в основной диапазон: {r['in_range_pct']}% случаев"
+            + (f", в возможный: {r['in_wide_pct']}%" if r.get("in_wide_pct") is not None else ""))

@@ -8,3 +8,4 @@ units/*
 log/*
 !log/.gitkeep
 inbox/
+backup/

@@ -24,6 +24,14 @@ def parse_bedrooms(rooms: Optional[str]) -> Optional[int]:
     return int(m.group(1)) if m else None
 
 
+def _float(v) -> Optional[float]:
+    try:
+        x = float(v)
+        return x if x == x and x > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+
 def _int(v) -> Optional[int]:
     try:
         return int(float(v))
@@ -52,6 +60,7 @@ def load_transactions(building_key: str, data_dir: Path = DATA_DIR) -> list[Tran
                 prop_type_en=r["prop_type_en"],
                 prop_sub_type_en=r["prop_sub_type_en"],
                 usage_id=_int(r["usage_id"]),
+                procedure_area_sqm=_float(r.get("procedure_area_sqm")),
             ))
     out.sort(key=lambda t: (t.date, t.transaction_number))
     return out

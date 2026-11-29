@@ -14,7 +14,10 @@
 6. Напишите боту: он ответит вашим chat id. Впишите его в `ALLOWED_CHAT_IDS` в `.env`.
 7. `sudo systemctl restart appraiser-bot`
 8. Логи: `journalctl -u appraiser-bot -f`. Обновление: `bash deploy/update.sh`.
-9. Данные DLD обновляются раз в неделю (`appraiser-dld.timer`); вручную: `python -m appraiser.dld.fetch`.
+9. Данные DLD обновляются каждую ночь (`appraiser-dld.timer`); вручную: `python -m appraiser.dld.fetch`.
+   API DLD отдаёт только текущий год, поэтому файл `data/dld/*.csv` на сервере — единственная копия
+   прошлых сделок: обновляйте код только через `deploy/update.sh` (он сохраняет копию в `backup/` и
+   объединяет данные) и включите `data/dld/` и `backup/` в резервное копирование сервера.
 
 ## Как добавить брокера
 
@@ -28,7 +31,7 @@
 
 ## Бэктест
 
-`python -m appraiser.backtest` прогоняет метод по прошлым сделкам и пишет `data/calibration.json`;
+`python -m appraiser.backtest --write` прогоняет метод по прошлым сделкам и пишет `data/calibration.json`;
 бот показывает эти цифры в ответе. Метод меняется только если новый вариант лучше (`docs/BACKTEST.md`).
 
 ## Без Telegram

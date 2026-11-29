@@ -138,3 +138,99 @@ def test_send_failure_swallowed(tmp_path):
         raise TelegramError("x")
     api.send_message = bad
     b.handle_update(msg(1, text="/help"))
+
+
+# ---------------------------------------------------------------- robustness
+
+def test_download_crash_frees_chat_and_leaves_no_file(tmp_path, monkeypatch):
+    b, api = make(tmp_path)
+
+    def half_written(file_id, dest, max_bytes):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(b"partial")
+        raise RuntimeError("disk / protocol error that is not a TelegramError")
+    api.download_file = half_written
+    b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.pdf"}))
+    assert 1 not in b.busy                                    # was: chat stuck in "ещё в обработке" until restart
+    assert not list((tmp_path / "inbox").glob("*"))
+    assert "Не удалось" in api.sent[-1][1] and not any(ch.isdigit() for ch in api.sent[-1][1])
+    api.download_file = lambda f, dest, m: (_ for _ in ()).throw(TelegramError("x"))
+    b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.pdf"}))
+    assert 1 not in b.busy and "скачать" in api.sent[-1][1]
+
+
+def test_file_removed_even_if_pipeline_crashes_or_forgets(tmp_path, monkeypatch):
+    b, api = make(tmp_path)
+    monkeypatch.setattr(pipeline, "process_document", lambda p, c: (_ for _ in ()).throw(RuntimeError("boom")))
+    b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.pdf"}))
+    assert not list((tmp_path / "inbox").glob("*")) and 1 not in b.busy
+    assert "Не удалось сформировать" in api.sent[-1][1]
+    monkeypatch.setattr(pipeline, "process_document", lambda p, c: pipeline.PipelineResult("answer", "OK", card()))
+    b.handle_update(msg(1, photo=[{"file_id": "s", "file_size": 1}]))
+    assert not list((tmp_path / "inbox").glob("*")) and api.sent[-1][1] == "OK"
+
+
+def test_leftover_inbox_files_purged_on_start(tmp_path):
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    (inbox / "1_deadbeef.pdf").write_bytes(b"owner passport scan")
+    (inbox / ".gitkeep").write_text("")
+    make(tmp_path)
+    assert [p.name for p in inbox.iterdir()] == [".gitkeep"]
+
+
+def test_stranger_gets_one_reply_not_one_per_message(tmp_path):
+    b, api = make(tmp_path, allowed=())
+    for _ in range(5):
+        b.handle_update(msg(55, text="hi"))
+        b.handle_update(msg(55, document={"file_id": "f", "file_name": "a.pdf"}))
+    assert len(api.sent) == 1 and not list((tmp_path / "inbox").glob("*")) if (tmp_path / "inbox").exists() else len(api.sent) == 1
+    b.handle_update({"update_id": 1, "message": {"chat": {"id": -100, "type": "group"}, "text": "/start"}})
+    assert len(api.sent) == 1                                 # groups are ignored silently
+
+
+def test_polling_loop_survives_anything(tmp_path, monkeypatch):
+    b, api = make(tmp_path)
+    monkeypatch.setattr(botmod.time, "sleep", lambda s: None)
+    seq = [RuntimeError("not a TelegramError"), TelegramError("net"), "garbage",
+           [None, {"no_id": 1}, {"update_id": 7, "callback_query": {"id": "c"}},
+            {"update_id": 8, "message": {"chat": {"id": 1, "type": "private"}, "text": "/help"}}]]
+    offsets = []
+
+    def get_updates(offset):
+        offsets.append(offset)
+        item = seq.pop(0)
+        if isinstance(item, Exception):
+            raise item
+        return item
+    api.get_updates = get_updates
+    b.run(once=True)          # garbage -> returns after the first non-failing poll
+    b.run(once=True)
+    assert "Oqood" in api.sent[-1][1] and not seq
+    api.get_updates = lambda offset: offsets.append(offset) or []
+    b.run(once=True)
+
+
+def test_concurrent_jobs_bounded_by_worker_pool(tmp_path, monkeypatch):
+    import threading, time
+    api = FakeAPI()
+    b = botmod.Bot(api, allowed_ids=set(range(1, 9)), inbox=tmp_path / "inbox", workers=2)
+    state = {"now": 0, "max": 0}
+    lock = threading.Lock()
+
+    def slow(p, c):
+        with lock:
+            state["now"] += 1
+            state["max"] = max(state["max"], state["now"])
+        time.sleep(0.05)
+        with lock:
+            state["now"] -= 1
+        return pipeline.PipelineResult("answer", "OK", card())
+    monkeypatch.setattr(pipeline, "process_document", slow)
+    for chat in range(1, 9):
+        b.handle_update(msg(chat, document={"file_id": "f", "file_name": "a.pdf"}))
+        b.handle_update(msg(chat, document={"file_id": "f", "file_name": "b.pdf"}))   # second one refused while busy
+    b.pool.shutdown(wait=True)
+    assert state["max"] <= 2 and sum(1 for s in api.sent if s[1] == "OK") == 8
+    assert sum(1 for s in api.sent if "ещё в обработке" in s[1]) == 8
+    assert not b.busy and not list((tmp_path / "inbox").glob("*"))

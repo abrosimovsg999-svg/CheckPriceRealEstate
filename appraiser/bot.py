@@ -19,6 +19,7 @@ log = logging.getLogger("appraiser.bot")
 
 ALLOWED_EXT = {".pdf", ".jpg", ".jpeg", ".png", ".webp"}
 MAX_LEN = 4096
+DENY_REPLY_EVERY_S = 3600
 HELP = ("Пришлите Oqood или Title Deed (PDF или фото) — через 1–2 минуты пришлю предварительный "
         "диапазон цены и список того, что дослать для более точной оценки.\n\n"
         "Команды:\n/sold <юнит> <цена> [ГГГГ-ММ-ДД] — записать реальную цену сделки\n"
@@ -59,6 +60,22 @@ class Bot:
         self.busy: set = set()
         self.pending: dict = {}      # chat_id -> UnitCard awaiting bedrooms
         self.lock = threading.Lock()
+        self.denied_at: dict = {}    # stranger chat_id -> time of the last "access denied" reply
+        self.purge_inbox()
+
+    def purge_inbox(self) -> int:
+        """Delete documents left over from a previous run (killed mid-job). They hold owner data."""
+        n = 0
+        try:
+            for p in self.inbox.glob("*"):
+                if p.is_file() and p.name != ".gitkeep":
+                    p.unlink(missing_ok=True)
+                    n += 1
+        except OSError:
+            log.exception("inbox purge failed")
+        if n:
+            log.warning("removed %d leftover file(s) from inbox", n)
+        return n
 
     # --- sending
     def say(self, chat_id, text: str, markup=None) -> None:
@@ -66,7 +83,7 @@ class Bot:
         for i, p in enumerate(parts):
             try:
                 self.api.send_message(chat_id, p, markup if i == len(parts) - 1 else None)
-            except TelegramError:
+            except Exception:  # noqa: BLE001 - a failed send must never take a worker or the loop down
                 log.exception("send failed")
 
     # --- updates
@@ -82,6 +99,15 @@ class Bot:
     def _allowed(self, chat_id) -> bool:
         if chat_id in self.allowed:
             return True
+        # strangers get their chat id, but at most once per DENY_REPLY_EVERY_S: no reply to every message
+        now = time.monotonic()
+        with self.lock:
+            last = self.denied_at.get(chat_id)
+            if last is not None and now - last < DENY_REPLY_EVERY_S:
+                return False
+            if len(self.denied_at) >= 1000:
+                self.denied_at.clear()
+            self.denied_at[chat_id] = now
         self.say(chat_id, f"Доступ закрыт. Ваш chat id: {chat_id}. Передайте его владельцу бота, чтобы вас добавили.")
         return False
 
@@ -131,20 +157,35 @@ class Bot:
             if chat_id in self.busy:
                 return self.say(chat_id, "Предыдущий документ ещё в обработке, подождите.")
             self.busy.add(chat_id)
+            self.pending.pop(chat_id, None)
+        dest = self.inbox / f"{chat_id}_{uuid.uuid4().hex}{ext}"
+        self.say(chat_id, "Документ получен, читаю… обычно 1–2 минуты")
         try:
-            dest = self.api.download_file(file_id, self.inbox / f"{chat_id}_{uuid.uuid4().hex}{ext}", self.max_bytes)
-        except TelegramError:
-            log.exception("download failed")
+            self.pool.submit(self._job, chat_id, lambda: self._download_and_process(chat_id, file_id, dest))
+        except Exception:  # noqa: BLE001 - e.g. pool shut down
+            log.exception("submit failed")
             with self.lock:
                 self.busy.discard(chat_id)
-            return self.say(chat_id, "Не удалось скачать файл, пришлите ещё раз.")
-        self.pending.pop(chat_id, None)
-        self.say(chat_id, "Документ получен, читаю… обычно 1–2 минуты")
-        self.pool.submit(self._job, chat_id, lambda: pipeline.process_document(dest, chat_id))
+            self.say(chat_id, pipeline.render.FALLBACK)
+
+    def _download_and_process(self, chat_id, file_id: str, dest: Path):
+        """Runs in a worker (the polling loop never waits for a download). The file never outlives the job."""
+        try:
+            try:
+                self.api.download_file(file_id, dest, self.max_bytes)
+            except TelegramError:
+                log.exception("download failed")
+                return pipeline.PipelineResult("error", "Не удалось скачать файл, пришлите ещё раз.")
+            return pipeline.process_document(dest, chat_id)
+        finally:
+            try:
+                dest.unlink(missing_ok=True)
+            except OSError:
+                log.exception("could not delete %s", dest.name)
 
     def _callback(self, cb: dict) -> None:
-        chat_id = cb["message"]["chat"]["id"]
-        if chat_id not in self.allowed:
+        chat_id = ((cb.get("message") or {}).get("chat") or {}).get("id")
+        if chat_id is None or chat_id not in self.allowed:
             return
         try:
             self.api.answer_callback_query(cb["id"])
@@ -152,14 +193,14 @@ class Bot:
             pass
         data = cb.get("data", "")
         m = re.fullmatch(r"bd:([0-4])", data)
-        card = self.pending.get(chat_id)
-        if not m or card is None:
-            return self.say(chat_id, "Этот вопрос уже неактуален. Пришлите документ заново.")
         with self.lock:
             if chat_id in self.busy:
                 return
-            self.busy.add(chat_id)
-        self.pending.pop(chat_id, None)
+            card = self.pending.pop(chat_id, None) if m else None
+            if card is not None:
+                self.busy.add(chat_id)
+        if card is None:
+            return self.say(chat_id, "Этот вопрос уже неактуален. Пришлите документ заново.")
         card.bedrooms = int(m.group(1))
         self.say(chat_id, "Принято, считаю…")
         self.pool.submit(self._job, chat_id, lambda: pipeline.process_card(card, chat_id))
@@ -169,32 +210,40 @@ class Bot:
             res = fn()
         except Exception:  # noqa: BLE001
             log.exception("job crashed")
-            res = pipeline.PipelineResult("error", "Не удалось сформировать оценку, попробуйте позже.")
+            res = pipeline.PipelineResult("error", pipeline.render.FALLBACK)
         finally:
             with self.lock:
                 self.busy.discard(chat_id)
-        if res.kind == "ask_bedrooms":
-            self.pending[chat_id] = res.card
+        if res.kind == "ask_bedrooms" and res.card is not None:
+            with self.lock:
+                self.pending[chat_id] = res.card
             self.say(chat_id, res.text, BEDROOM_KEYBOARD)
         else:
             self.say(chat_id, res.text)
 
     # --- loop
-    def run(self) -> None:
+    def run(self, once: bool = False) -> None:
         offset, delay = None, 1
         log.info("bot started; whitelisted chats: %d", len(self.allowed))
         while True:
             try:
                 updates = self.api.get_updates(offset)
                 delay = 1
-            except TelegramError as e:
+            except Exception as e:  # noqa: BLE001 - nothing may end the polling loop
+                if not isinstance(e, TelegramError):
+                    log.exception("getUpdates crashed")
                 log.warning("getUpdates failed: %s; retry in %ss", e, delay)
                 time.sleep(delay)
                 delay = min(delay * 2, 60)
                 continue
-            for u in updates:
-                offset = u["update_id"] + 1
+            for u in updates if isinstance(updates, list) else []:
+                try:
+                    offset = u["update_id"] + 1
+                except (TypeError, KeyError):
+                    continue
                 self.handle_update(u)
+            if once:
+                return
 
 
 def main() -> int:

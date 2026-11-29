@@ -89,8 +89,11 @@ def _bedrooms(v: Any) -> Optional[int]:
 def _unit(v: Any) -> Optional[str]:
     if v is None or isinstance(v, bool):
         return None
-    s = str(v).strip().upper()
-    return s if re.fullmatch(r"[A-Z0-9][A-Z0-9\-/ ]{0,11}", s) else None
+    s = " ".join(str(v).split()).upper()
+    # short token only: a unit number must not be able to carry a price-like figure into the answer
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9\-/ ]{0,9}", s) or sum(ch.isdigit() for ch in s) > 6:
+        return None
+    return s
 
 
 def _text(v: Any, limit: int = 80) -> Optional[str]:

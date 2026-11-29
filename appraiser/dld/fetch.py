@@ -1,14 +1,26 @@
 """Pull Dubai Land Department sales and keep the ones that belong to a registered building.
 
-    python -m appraiser.dld.fetch [--building burj_khalifa] [--months 60]
+    python -m appraiser.dld.fetch [--building burj_khalifa] [--months 60] [--full] [--merge-from old.csv]
 
 The open-data endpoint cannot filter by project (P_AREA_ID is not discoverable and AREA_EN is the
 whole Downtown district), so every month of all-Dubai sales is pulled page by page and filtered
-client-side. Re-runs are incremental: the last 60 days are re-pulled and merged by transaction number.
+client-side. Re-runs are incremental: the last 60 days are re-pulled and merged by transaction number
+(`--full` re-pulls the whole period).
+
+Facts about the API checked live (2026-11-29), which the code relies on:
+  * It serves ONLY the current calendar year. A window in a previous year returns HTTP 200 with zero
+    rows. So rows already stored are never dropped: the file is the only copy of past years, and every
+    run writes old + new merged by transaction number. In January the pull legitimately brings almost
+    nothing and that is not an error.
+  * The date filter is not INSTANCE_DATE: a "day" runs from the previous working day's close (~15:15,
+    Friday ~11:45) to this day's close, and a window that STARTS on a non-working day silently loses
+    the sales registered between the last close and that day (seen: a window starting Sat 2026-08-01
+    lost a Burj Khalifa sale of Fri 2026-07-31 18:43). Windows therefore overlap by OVERLAP_DAYS so
+    every boundary lies inside a neighbouring window.
 
 DATA GATE (exit code 1 on any failure, the old file is never touched):
-  * every raw row must carry the expected schema,
-  * the merged file must not have fewer rows than the existing one,
+  * every raw row must carry the expected schema, and a window must return as many rows as it announced,
+  * no stored row may disappear (merged = old + new),
   * written to a temp file then atomically renamed; <key>.meta.json written the same way.
 """
 from __future__ import annotations
@@ -33,6 +45,7 @@ from appraiser.dld.store import parse_bedrooms
 API_URL = "https://gateway.dubailand.gov.ae/open-data/transactions"
 PAGE = 2000
 REFETCH_DAYS = 60
+OVERLAP_DAYS = 7
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "dld"
 
 HEADERS = {
@@ -86,6 +99,7 @@ def fetch_window(d_from: date, d_to: date, pace: float = 1.0,
     """All sales rows (all of Dubai) between two dates inclusive."""
     rows: list[dict] = []
     skip = 0
+    announced: Optional[int] = None
     while True:
         body = {
             "P_FROM_DATE": d_from.strftime("%m/%d/%Y"), "P_TO_DATE": d_to.strftime("%m/%d/%Y"),
@@ -95,20 +109,28 @@ def fetch_window(d_from: date, d_to: date, pace: float = 1.0,
         }
         page = post(body)
         validate_rows(page)
+        if announced is None and page:
+            try:
+                announced = int(page[0]["TOTAL"])
+            except (TypeError, ValueError):
+                announced = None
         rows.extend(page)
         if len(page) < PAGE:
             break
         skip += PAGE
         time.sleep(pace)
+    if announced is not None and len(rows) < announced:
+        raise DataGateError(f"window {d_from}..{d_to}: got {len(rows)} rows, API announced {announced}")
     return rows
 
 
-def month_windows(start: date, end: date) -> list[tuple[date, date]]:
+def month_windows(start: date, end: date, overlap_days: int = 0) -> list[tuple[date, date]]:
+    """Calendar-month windows; with overlap_days each window starts that many days early."""
     out = []
     cur = date(start.year, start.month, 1)
     while cur <= end:
         nxt = date(cur.year + (cur.month == 12), cur.month % 12 + 1, 1)
-        out.append((max(cur, start), min(nxt - timedelta(days=1), end)))
+        out.append((max(cur, start) - timedelta(days=overlap_days), min(nxt - timedelta(days=1), end)))
         cur = nxt
     return out
 
@@ -211,10 +233,13 @@ def _atomic_write(path: Path, writer: Callable) -> None:
 
 
 def write_dataset(key: str, merged: dict[str, dict], old_count: int, data_dir: Path = DATA_DIR,
-                  now: Optional[datetime] = None) -> dict:
+                  now: Optional[datetime] = None, required_ids: Optional[Iterable[str]] = None) -> dict:
     """Gate + atomic replace. Raises DataGateError and leaves the old files alone."""
     if len(merged) < old_count:
         raise DataGateError(f"new dataset has fewer rows ({len(merged)}) than existing ({old_count}); refusing to replace")
+    if required_ids is not None and not set(required_ids) <= set(merged):
+        lost = sorted(set(required_ids) - set(merged))
+        raise DataGateError(f"{len(lost)} stored transactions would disappear (e.g. {lost[:3]}); refusing to replace")
     if not merged:
         raise DataGateError("no rows for building; refusing to write an empty dataset")
     rows = sorted(merged.values(), key=lambda r: (r["date"], r["transaction_number"]))
@@ -244,21 +269,22 @@ def write_dataset(key: str, merged: dict[str, dict], old_count: int, data_dir: P
 
 def run(key: str, months: int = 60, today: Optional[date] = None, data_dir: Path = DATA_DIR,
         fetcher: Callable[[date, date], list[dict]] = fetch_window, workers: int = 3,
-        dump_area_rows: Optional[Path] = None, log=print) -> dict:
+        dump_area_rows: Optional[Path] = None, log=print, full: bool = False) -> dict:
     if key not in buildings.BUILDINGS:
         raise DataGateError(f"unknown building {key}")
     today = today or date.today()
     old = read_existing(key, data_dir)
-    if old:
-        start = max(date.fromisoformat(max(r["date"] for r in old.values())) - timedelta(days=REFETCH_DAYS),
-                    today - timedelta(days=months * 31))
-        # a shallow existing file (fewer months than requested) triggers a full pull
-        if date.fromisoformat(min(r["date"] for r in old.values())) > today - timedelta(days=months * 30 - 40):
-            start = today - timedelta(days=months * 31)
+    full_start = today - timedelta(days=months * 31)
+    if old and not full:
+        # incremental: re-pull the tail. (The API has no history before 1 January of this year, so a
+        # "shallow" file is normal and must not trigger a full pull on every run.)
+        start = max(date.fromisoformat(max(r["date"] for r in old.values())) - timedelta(days=REFETCH_DAYS), full_start)
+        start = min(start, today)
     else:
-        start = today - timedelta(days=months * 31)
-    windows = month_windows(start, today)
-    log(f"pulling {len(windows)} windows {start}..{today}, existing rows: {len(old)}")
+        # nothing before 1 January of the current year can be served: do not ask for it
+        start = max(full_start, date(today.year, 1, 1))
+    windows = month_windows(start, today, OVERLAP_DAYS)
+    log(f"pulling {len(windows)} windows {windows[0][0]}..{today}, existing rows: {len(old)}")
 
     def one(w):
         raw = fetcher(*w)
@@ -276,8 +302,27 @@ def run(key: str, months: int = 60, today: Optional[date] = None, data_dir: Path
     if dump_area_rows:
         dump_area_rows.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in area_rows))
     merged = merge(old, new)
-    meta = write_dataset(key, merged, len(old), data_dir)
-    log(f"wrote {meta['row_count']} rows {meta['min_date']}..{meta['max_date']}")
+    meta = write_dataset(key, merged, len(old), data_dir, required_ids=old.keys())
+    log(f"wrote {meta['row_count']} rows {meta['min_date']}..{meta['max_date']} "
+        f"(new: {len(merged) - len(old)}, pulled for the building: {len(new)})")
+    return meta
+
+
+def merge_from(key: str, other_csv: Path, data_dir: Path = DATA_DIR, log=print) -> dict:
+    """Union the current file with another copy (e.g. a backup taken before `git pull` replaced it).
+    Rows present in both keep the current file's version. Nothing is ever dropped."""
+    cur = read_existing(key, data_dir)
+    with Path(other_csv).open(newline="", encoding="utf-8") as f:
+        other = {r["transaction_number"]: {k: r.get(k, "") or "" for k in CSV_COLUMNS} for r in csv.DictReader(f)
+                 if r.get("transaction_number") and r.get("building_key") == key}
+    merged = {**other, **cur}
+    fetched = None   # a merge is not a fetch: keep the recorded refresh time
+    try:
+        fetched = datetime.fromisoformat(json.loads((data_dir / f"{key}.meta.json").read_text())["fetched_at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    meta = write_dataset(key, merged, len(cur), data_dir, now=fetched, required_ids=set(cur) | set(other))
+    log(f"merged {other_csv}: {len(cur)} + {len(set(other) - set(cur))} restored = {meta['row_count']} rows")
     return meta
 
 
@@ -287,9 +332,15 @@ def main(argv=None) -> int:
     ap.add_argument("--months", type=int, default=60)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dump-area-rows", type=Path, default=None, help="debug: save all raw rows of the DLD area")
+    ap.add_argument("--full", action="store_true", help="re-pull everything the API still serves (this calendar year)")
+    ap.add_argument("--merge-from", type=Path, default=None,
+                    help="no network: union the current file with another copy of the CSV, then exit")
     a = ap.parse_args(argv)
     try:
-        run(a.building, a.months, workers=a.workers, dump_area_rows=a.dump_area_rows)
+        if a.merge_from:
+            merge_from(a.building, a.merge_from)
+            return 0
+        run(a.building, a.months, workers=a.workers, dump_area_rows=a.dump_area_rows, full=a.full)
     except DataGateError as e:
         print(f"DATA GATE FAILED: {e}", file=sys.stderr)
         return 1

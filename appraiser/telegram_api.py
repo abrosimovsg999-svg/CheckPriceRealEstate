@@ -1,6 +1,7 @@
 """Minimal Telegram Bot API client over urllib (stdlib only)."""
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -27,10 +28,10 @@ class TelegramAPI:
                 data = json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
             raise TelegramError(f"{method}: HTTP {e.code}") from None
-        except (urllib.error.URLError, OSError, ValueError) as e:
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
             raise TelegramError(f"{method}: {type(e).__name__}") from None  # never leak token in URLs
-        if not data.get("ok"):
-            raise TelegramError(f"{method}: {data.get('description')}")
+        if not isinstance(data, dict) or not data.get("ok") or "result" not in data:
+            raise TelegramError(f"{method}: {data.get('description') if isinstance(data, dict) else 'bad response'}")
         return data["result"]
 
     def get_updates(self, offset: Optional[int], timeout: int = 30) -> list:
@@ -50,16 +51,22 @@ class TelegramAPI:
 
     def download_file(self, file_id: str, dest: Path, max_bytes: int) -> Path:
         info = self.call("getFile", {"file_id": file_id})
-        if info.get("file_size", 0) > max_bytes:
+        if not isinstance(info, dict) or not isinstance(info.get("file_path"), str):
+            raise TelegramError("getFile: no file_path")
+        if (info.get("file_size") or 0) > max_bytes:
             raise TelegramError("file too large")
         url = f"{self.base}/file/bot{self.token}/{info['file_path']}"
         try:
             with self._open(urllib.request.Request(url), timeout=60) as r:
                 body = r.read(max_bytes + 1)
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
             raise TelegramError(f"download: {type(e).__name__}") from None
         if len(body) > max_bytes:
             raise TelegramError("file too large")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(body)
+        try:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(body)
+        except OSError as e:
+            dest.unlink(missing_ok=True)
+            raise TelegramError(f"download: cannot store file ({type(e).__name__})") from None
         return dest

@@ -1,8 +1,11 @@
 [Unit]
-Description=Weekly DLD refresh
+Description=Daily DLD refresh
 
+# Daily, not weekly: the DLD API serves the current calendar year only, so a sale registered in the
+# last days of December that is not pulled before 1 January can never be pulled again.
 [Timer]
-OnCalendar=weekly
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=20min
 Persistent=true
 
 [Install]

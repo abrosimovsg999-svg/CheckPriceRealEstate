@@ -1,6 +1,7 @@
 """Comparable selection. Pure functions over Transaction lists."""
 from __future__ import annotations
 
+import calendar
 import statistics
 from datetime import date, timedelta
 from typing import Optional
@@ -19,13 +20,17 @@ SAME_LAYOUT_PCT = 1.5       # same_layout: +-1.5 %
 # Gifts/grants/inheritance are separate DLD groups and never appear in group 1, but the guard
 # below also rejects any procedure containing those words.
 ELIGIBLE_PROCEDURES = frozenset({"sale", "delayed sell", "sale on payment plan"})
+# A sale whose PROCEDURE_AREA is clearly below the unit's ACTUAL_AREA transfers only a share of the
+# unit (seen live: 175.4 m2 unit, procedure area 87.7 m2, price exactly half of its neighbours).
+# The price is for the share, so price / full area is not a market price per sq ft: not a comp.
+# Tiny differences (152.23 vs 152.27) are survey rounding and stay.
+MIN_PROCEDURE_AREA_SHARE = 0.95
 _EXCLUDE_WORDS = ("gift", "grant", "inherit", "mortgage", "pre registration", "development", "lease")
 
 
 def months_before(d: date, months: int) -> date:
     y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
     m += 1
-    import calendar
     return date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
 
 
@@ -41,8 +46,15 @@ def is_eligible_sale(t: Transaction, building_key: str) -> bool:
         return False
     if not (t.price_aed > 0 and t.area_sqm > 0):
         return False
+    if is_partial_share(t):
+        return False
     lo, hi = buildings.ppsf_bounds(building_key)
     return lo <= t.ppsf <= hi
+
+
+def is_partial_share(t: Transaction) -> bool:
+    pa = t.procedure_area_sqm
+    return pa is not None and pa > 0 and pa < MIN_PROCEDURE_AREA_SHARE * t.area_sqm
 
 
 def eligible_pool(transactions: list[Transaction], building_key: str, as_of: date) -> list[Transaction]:

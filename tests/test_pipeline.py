@@ -19,7 +19,7 @@ def env(tmp_path, monkeypatch):
 
 def test_answer_and_journal(tmp_path):
     r = pipeline.process_card(card(), 7)
-    assert r.kind == "answer" and "Оценка: низ" in r.text
+    assert r.kind == "answer" and "Середина:" in r.text and "Возможный диапазон:" in r.text
     assert (tmp_path / "log/estimates.jsonl").exists()
 
 
@@ -70,3 +70,42 @@ def test_listings_included_when_ready(monkeypatch):
     assert "Сейчас в продаже" in pipeline.process_card(card(), 1).text
     monkeypatch.setattr(pipeline.listings_mod, "fetch_listings", lambda k, b: None)
     assert "Сейчас в продаже" not in pipeline.process_card(card(), 1).text
+
+
+def test_no_listings_process_unless_a_number_exists(monkeypatch):
+    calls = []
+    monkeypatch.setattr(config, "LISTINGS_ENABLED", True)
+    monkeypatch.setattr(pipeline.listings_mod, "fetch_listings", lambda k, b: calls.append(k))
+    monkeypatch.setattr(pipeline, "_estimate", lambda c, t, d, m: Estimate(status="insufficient_data", unit=c, as_of=d, reasons=["мало"]))
+    assert pipeline.process_card(card(), 1).kind == "answer" and calls == []
+    monkeypatch.setattr(pipeline, "_estimate", lambda c, t, d, m: Estimate(status="rejected", unit=c, as_of=d, reasons=["нет"]))
+    pipeline.process_card(card(building_key=None), 1)
+    assert calls == []
+    monkeypatch.setattr(pipeline, "_estimate", lambda c, t, d, m: ok(unit=c))
+    pipeline.process_card(card(), 1)
+    assert calls == ["burj_khalifa"]
+
+
+def test_listings_crash_does_not_break_answer(monkeypatch):
+    monkeypatch.setattr(config, "LISTINGS_ENABLED", True)
+    monkeypatch.setattr(pipeline.listings_mod, "fetch_listings", lambda k, b: (_ for _ in ()).throw(RuntimeError("x")))
+    r = pipeline.process_card(card(), 1)
+    assert r.kind == "answer" and "Сейчас в продаже" not in r.text
+
+
+def test_estimate_failure_never_sends_a_number(monkeypatch):
+    import re
+    for bad in (lambda *a: ok(mid_aed=None), lambda *a: ok(wide_low_aed=None), lambda *a: ok(high_aed=1),
+                lambda *a: ok(period_from=None), lambda *a: None):
+        monkeypatch.setattr(pipeline, "_estimate", bad)
+        r = pipeline.process_card(card(), 7)
+        assert r.kind == "error" and not re.search(r"\d", r.text)
+
+
+def test_journal_stores_no_document_text(tmp_path):
+    c = card(building_raw="Burj Khalifa, owner Mr John Smith passport P1234567",
+             evidence={"unit_number": "Owner: John Smith, Unit 4506", "area_sqm": "101.82"})
+    assert pipeline.process_card(c, 7).kind == "answer"
+    stored = (tmp_path / "log/estimates.jsonl").read_text() + (tmp_path / "units/burj_khalifa/4506.json").read_text()
+    assert "Smith" not in stored and "P1234567" not in stored and "evidence" not in stored
+    assert '"unit_number": "4506"' in stored and "101.82" in stored

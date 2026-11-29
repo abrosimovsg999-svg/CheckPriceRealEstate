@@ -1,9 +1,13 @@
 [Unit]
 Description=Refresh DLD transactions
 After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=oneshot
 User=__USER__
 WorkingDirectory=__REPO__
-ExecStart=/usr/bin/python3 -m appraiser.dld.fetch
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__PYTHON__ -m appraiser.dld.fetch
+TimeoutStartSec=45min
+NoNewPrivileges=true

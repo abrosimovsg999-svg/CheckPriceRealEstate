@@ -30,6 +30,9 @@ class Transaction:
     prop_type_en: str                # "Unit" expected
     prop_sub_type_en: str            # "Flat" expected
     usage_id: Optional[int] = None   # 1 = residential
+    # PROCEDURE_AREA: the area the registered procedure covers. Smaller than area_sqm when only a
+    # share of the unit changed hands (price is then for the share, not for the whole unit).
+    procedure_area_sqm: Optional[float] = None
 
     @property
     def ppsf(self) -> float:
@@ -69,7 +72,7 @@ class Estimate:
     """Result of the deterministic calculation.
 
     status:
-      "ok"                 -> low/mid/high are set
+      "ok"                 -> low/mid/high (core range) and wide_low/wide_high (possible range) are set
       "insufficient_data"  -> fewer than MIN_COMPS analogues even on the widened period; NO numbers
       "rejected"           -> unit card failed validation (see reasons); NO numbers
     """
@@ -80,6 +83,12 @@ class Estimate:
     low_aed: Optional[float] = None
     mid_aed: Optional[float] = None
     high_aed: Optional[float] = None
+    # low/high = core range (P25-P75 of comps' price per sq ft x area): the middle half of similar sales.
+    # wide_low/wide_high = possible range (P10-P90): low/high always lie inside it.
+    wide_low_aed: Optional[float] = None
+    wide_high_aed: Optional[float] = None
+    core_floored: bool = False       # core range widened to the minimum half-width (comps nearly identical)
+    wide_floored: bool = False
     ppsf_low: Optional[float] = None
     ppsf_mid: Optional[float] = None
     ppsf_high: Optional[float] = None
@@ -91,6 +100,7 @@ class Estimate:
     confidence: str = ""             # "A" | "B" | "C"
     confidence_reasons: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)       # e.g. stale data, wide spread
+    notes: list[str] = field(default_factory=list)          # method notes (not warnings), e.g. weighting
     reasons: list[str] = field(default_factory=list)        # why insufficient / rejected
     data_last_transaction: Optional[date] = None            # newest sale in the dataset
     data_fetched_at: Optional[str] = None                   # ISO timestamp of the last DLD refresh

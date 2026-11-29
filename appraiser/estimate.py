@@ -18,6 +18,22 @@ STALE_TX_DAYS = 45
 WIDE_SPREAD = 0.35
 INDEX_MIN_BUCKET = 5  # min sales per half-year bucket for a stable price index
 
+# Two ranges are reported (see docs/BACKTEST.md, "Диапазоны"):
+#   core  = P25-P75 of comps' price per sq ft (P20-P80 for v1_p20_p80): the middle half of similar sales;
+#   wide  = P10-P90: the "possible" range. On the backtest the actual price fell inside the core range
+#           in under half of the cases, inside the wide one in about two thirds.
+WIDE_Q = (10, 90)
+# Sanity floors, not tuned parameters: with a handful of near-identical comps the percentiles collapse
+# (e.g. 9.50-9.55M on 5 sales) and would claim a precision the backtest (median error ~10 %) never had.
+MIN_CORE_HALF_WIDTH = 0.05
+MIN_WIDE_HALF_WIDTH = 0.10
+# Backtest: estimates built on fewer than 10 comps miss far more often (docs/BACKTEST.md).
+FEW_COMPS = 10
+
+
+NON_APARTMENT_WORDS = ("office", "shop", "retail", "villa", "land", "plot", "hotel", "commercial",
+                       "warehouse", "townhouse", "офис", "вилла", "магазин", "участок")
+
 
 def _reject(unit: UnitCard, as_of: date, method: str, reasons: list[str]) -> Estimate:
     return Estimate(status="rejected", unit=unit, as_of=as_of, method=method, reasons=reasons)
@@ -29,6 +45,10 @@ def validate_unit(unit: UnitCard) -> list[str]:
     if not key or key not in buildings.BUILDINGS:
         reasons.append("Здание не распознано: оценка возможна только для зданий из реестра.")
         return reasons
+    ptype = (unit.property_type or "").casefold()
+    if any(w in ptype for w in NON_APARTMENT_WORDS):
+        # sales of offices / shops / villas are not in the comps (only Unit/Flat): no basis for a number
+        reasons.append("Тип объекта в документе — не квартира: бот оценивает только квартиры.")
     if unit.bedrooms is None:
         reasons.append("Не указано количество спален.")
     if unit.area_sqm is None or unit.area_sqm <= 0:
@@ -37,7 +57,7 @@ def validate_unit(unit: UnitCard) -> list[str]:
         lo, hi = buildings.area_bounds(key, unit.bedrooms)
         if not lo <= unit.area_sqm <= hi:
             reasons.append(f"Площадь {unit.area_sqm:g} м² вне допустимого диапазона {lo:g}–{hi:g} м² "
-                           f"для {unit.bedrooms} спален: проверьте единицы (м² или фут²) и документ.")
+                           f"для этого числа спален ({unit.bedrooms}): проверьте единицы (м² или фут²) и документ.")
     return reasons
 
 
@@ -62,7 +82,7 @@ def price_index(pool: list[Transaction], as_of: date) -> Optional[dict]:
 
 
 def _calc(method: str, comps: list[Comp], unit: UnitCard, pool: list[Transaction], as_of: date):
-    """Return (p_low, p_mid, p_high) in ppsf, plus notes."""
+    """Return ((p_wide_low, p_low, p_mid, p_high, p_wide_high) in ppsf, notes)."""
     notes: list[str] = []
     ppsf = [c.transaction.ppsf for c in comps]
     if method == "v3_time_adjusted":
@@ -82,11 +102,11 @@ def _calc(method: str, comps: list[Comp], unit: UnitCard, pool: list[Transaction
         n_same = sum(1 for c in comps if c.tier == "same_layout")
         if n_same >= 3:
             weights = [3.0 if c.tier == "same_layout" else 1.0 for c in comps]
-            notes.append("аналоги с той же планировкой взяты с весом 3")
+            notes.append("сделки с той же планировкой (площадь ±1.5%) учтены с весом 3")
+    qs = (WIDE_Q[0], lo_q, 50, hi_q, WIDE_Q[1])
     if any(w != 1.0 for w in weights):
-        return (weighted_percentile(ppsf, weights, lo_q), weighted_percentile(ppsf, weights, 50),
-                weighted_percentile(ppsf, weights, hi_q), notes)
-    return percentile(ppsf, lo_q), percentile(ppsf, 50), percentile(ppsf, hi_q), notes
+        return tuple(weighted_percentile(ppsf, weights, q) for q in qs), notes
+    return tuple(percentile(ppsf, q) for q in qs), notes
 
 
 def _staleness(meta: Optional[dict], pool_all: list[Transaction], as_of: date) -> list[str]:
@@ -134,17 +154,25 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
                         reasons=[f"Найдено {len(comps)} подходящих сделок за 24 месяца "
                                  f"(нужно минимум {MIN_COMPS}): данных недостаточно для цифры."])
 
-    p_lo, p_mid, p_hi, notes = _calc(method, comps, unit, pool, as_of)
+    (p_wlo, p_lo, p_mid, p_hi, p_whi), notes = _calc(method, comps, unit, pool, as_of)
+    floored = p_lo > p_mid * (1 - MIN_CORE_HALF_WIDTH) or p_hi < p_mid * (1 + MIN_CORE_HALF_WIDTH)
+    wide_floored = p_wlo > p_mid * (1 - MIN_WIDE_HALF_WIDTH) or p_whi < p_mid * (1 + MIN_WIDE_HALF_WIDTH)
+    p_lo, p_hi = min(p_lo, p_mid * (1 - MIN_CORE_HALF_WIDTH)), max(p_hi, p_mid * (1 + MIN_CORE_HALF_WIDTH))
+    p_wlo, p_whi = min(p_wlo, p_mid * (1 - MIN_WIDE_HALF_WIDTH)), max(p_whi, p_mid * (1 + MIN_WIDE_HALF_WIDTH))
+    if floored:
+        notes.append(f"сделки-аналоги почти совпадают по цене, поэтому основной диапазон расширен "
+                     f"минимум до ±{MIN_CORE_HALF_WIDTH:.0%} от середины")
     area_ft = unit.area_sqm * SQFT_PER_SQM
     low, mid, high = p_lo * area_ft, p_mid * area_ft, p_hi * area_ft
-    assert 0 < low <= mid <= high, "estimate invariant violated"
+    wide_low, wide_high = p_wlo * area_ft, p_whi * area_ft
+    assert 0 < wide_low <= low <= mid <= high <= wide_high, "estimate invariant violated"
 
     spread = (high - low) / mid
     n_same = sum(1 for c in comps if c.tier == "same_layout")
     newest_age = (as_of - comps[0].transaction.date).days
     share_same = n_same / len(comps)
     reasons_c = [f"аналогов: {len(comps)}", f"с той же планировкой: {n_same} ({share_same:.0%})",
-                 f"самая свежая сделка {newest_age} дн. назад", f"разброс диапазона {spread:.0%}"]
+                 f"самая свежая сделка {newest_age} дн. назад", f"ширина основного диапазона {spread:.0%}"]
     score = 0
     score += 2 if len(comps) >= 10 else (1 if len(comps) >= 7 else 0)
     score += 2 if share_same >= 0.5 else (1 if n_same >= 2 else 0)
@@ -154,11 +182,16 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
         score -= 1
         reasons_c.append("период расширен до 24 месяцев")
     confidence = "A" if score >= 6 else ("B" if score >= 3 else "C")
+    if len(comps) < FEW_COMPS:
+        confidence = "C"   # a narrow spread on a few comps is not evidence of precision
 
     warnings = _staleness(meta, transactions, as_of)
+    if len(comps) < FEW_COMPS:
+        warnings.append(f"Мало аналогов ({len(comps)}, меньше {FEW_COMPS}): на проверке по прошлым сделкам такие "
+                        "оценки ошибались заметно чаще. Используйте как ориентир, не как цену.")
     if spread > WIDE_SPREAD:
-        warnings.append(f"Очень широкий диапазон ({spread:.0%} от середины): цена сильно зависит от этажа, вида и состояния.")
-    warnings.extend(notes)
+        warnings.append(f"Очень широкий основной диапазон ({spread:.0%} от середины): цена сильно зависит от этажа, вида и состояния.")
     return Estimate(status="ok", **base, low_aed=low, mid_aed=mid, high_aed=high,
+                    wide_low_aed=wide_low, wide_high_aed=wide_high, core_floored=floored, wide_floored=wide_floored,
                     ppsf_low=p_lo, ppsf_mid=p_mid, ppsf_high=p_hi, comps=comps,
-                    confidence=confidence, confidence_reasons=reasons_c, warnings=warnings)
+                    confidence=confidence, confidence_reasons=reasons_c, warnings=warnings, notes=notes)

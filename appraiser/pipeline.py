@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import json
 import logging
-import threading
 from dataclasses import dataclass
 from datetime import date
 from typing import Optional
@@ -56,25 +55,25 @@ def process_document(file_path, chat_id) -> PipelineResult:
 def process_card(card: UnitCard, chat_id) -> PipelineResult:
     if card.bedrooms is None:
         return PipelineResult("ask_bedrooms", ASK_BEDROOMS, card)
-    box: dict = {}
-    th = None
-    if card.building_key and config.LISTINGS_ENABLED:
-        def _work():
-            box["v"] = listings_mod.fetch_listings(card.building_key, card.bedrooms)
-        th = threading.Thread(target=_work, daemon=True)
-        th.start()
     try:
         transactions, meta = ([], None)
         if card.building_key:
             transactions, meta = _load_data(card.building_key)
         est = _estimate(card, transactions, date.today(), meta)
+        if not isinstance(est, Estimate) or est.status not in ("ok", "insufficient_data", "rejected"):
+            raise TypeError(f"estimator returned {type(est).__name__}")
     except Exception:  # noqa: BLE001
         log.exception("estimate stage failed")
         return PipelineResult("error", render.FALLBACK, card)
+    # Listings are fetched only once a number exists (the estimate itself takes milliseconds), and in
+    # the calling worker thread: no extra `claude` process is ever started for an answer without a price,
+    # and the number of concurrent `claude` processes stays bounded by the bot's worker pool.
     listings = None
-    if th is not None and est.status == "ok":
-        th.join(timeout=config.LISTINGS_TIMEOUT_S + 5)
-        listings = box.get("v")
+    if est.status == "ok" and card.building_key and config.LISTINGS_ENABLED:
+        try:
+            listings = listings_mod.fetch_listings(card.building_key, card.bedrooms)
+        except Exception:  # noqa: BLE001 - best effort
+            log.exception("listings failed")
     try:
         text = render.render_answer(est, listings, _calibration())
         problems = render.validate_answer(text, est)

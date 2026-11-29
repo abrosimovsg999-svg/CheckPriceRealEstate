@@ -137,3 +137,10 @@ def test_prompt_contains_safety_rules(tmp_path):
 def test_card_from_manual():
     c = card_from_manual("Burj Khalifa", 101.82, 1, "4506")
     assert c.building_key == "burj_khalifa" and c.floor == 45 and c.doc_type == "manual"
+
+
+def test_unit_number_cannot_carry_a_price():
+    from appraiser.extract import _unit
+    assert _unit("4506") == "4506" and _unit(" p-102 ") == "P-102" and _unit("A/1203") == "A/1203"
+    assert _unit("99000000") is None and _unit("99 000 000") is None and _unit("AED 99,000,000") is None
+    assert _unit("UNIT 4506 VALUE 99M") is None

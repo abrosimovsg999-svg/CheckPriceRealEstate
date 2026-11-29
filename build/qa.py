@@ -126,6 +126,13 @@ mf = (vf.get("market") or {})
 check("Раскладка проверена независимо по объявлениям без номера", all(mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 0])[0] * 2 > mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 1])[1] for z in D["meta"]["layout_zones"] if mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 0])[1] >= 5),
       "; ".join("ур. %s: %d из %d" % (k, v["ESW"[next(z for z in D["meta"]["layout_zones"] if z["id"] == k)["start"]] + "+"][0], v["ESW"[next(z for z in D["meta"]["layout_zones"] if z["id"] == k)["start"]] + "+"][1]) for k, v in mf.items() if k in [z["id"] for z in D["meta"]["layout_zones"]]))
 
+# 8c. Листы целого этажа: привязка к позициям с совпадающей площадью
+pl2 = [u for u in units if u.get("plan2")]
+OFF = {"01": 1138, "02": 2036, "03": 2663, "04": 2923, "05": 2728, "06": 2033, "07": 1868}
+bad = [u["u"] for u in pl2 if abs(u["sqft"] - OFF[u["p"]]) > 6 or not (88 <= u["f"] <= 98)]
+check("Листы целого этажа привязаны только к квартирам с совпадающей позицией и площадью", pl2 and not bad,
+      "%d квартир на уровнях 88–98, расхождений площади больше 6 sq ft: %d" % (len(pl2), len(bad)))
+
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""
 for fn in glob.glob(os.path.join(ROOT, "site", "*")):

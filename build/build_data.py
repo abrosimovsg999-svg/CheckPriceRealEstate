@@ -214,6 +214,9 @@ def main():
             u["kp"] = {"wing": q.get("wing")}
             if pos in pimg["armani"]:
                 u["kp"]["img"] = "plans/armani/suite%s.jpg" % pos
+        OFFER = {"01": 1138, "02": 2036, "03": 2663, "04": 2923, "05": 2728, "06": 2033, "07": 1868}
+        if kind == "flat" and 88 <= f <= 98 and pos in OFFER and abs(sqft - OFFER[pos]) <= 6:
+            u["plan2"] = "plans/offer/Unit_%s.jpg" % pos
         if un in pimg["emaar"]:
             u["plan"] = "plans/emaar/%s.jpg" % un
         # данные брокера

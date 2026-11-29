@@ -1,0 +1,50 @@
+{
+  "method": "v2_layout_priority",
+  "generated_at": "2026-11-29T09:44:22+00:00",
+  "n_tested": 86,
+  "mdape_pct": 10.25,
+  "in_range_pct": 45.0,
+  "insufficient_pct": 30.2,
+  "by_bedrooms": {
+    "1": {
+      "n_tested": 37,
+      "n_ok": 27,
+      "insufficient_pct": 27.0,
+      "mdape_pct": 10.1,
+      "mape_pct": 14.41,
+      "in_range_pct": 44.4,
+      "median_range_width_pct": 19.3
+    },
+    "2": {
+      "n_tested": 43,
+      "n_ok": 33,
+      "insufficient_pct": 23.3,
+      "mdape_pct": 10.28,
+      "mape_pct": 18.66,
+      "in_range_pct": 45.5,
+      "median_range_width_pct": 18.5
+    },
+    "3": {
+      "n_tested": 5,
+      "n_ok": 0,
+      "insufficient_pct": 100.0,
+      "mdape_pct": null,
+      "mape_pct": null,
+      "in_range_pct": null,
+      "median_range_width_pct": null
+    },
+    "4": {
+      "n_tested": 1,
+      "n_ok": 0,
+      "insufficient_pct": 100.0,
+      "mdape_pct": null,
+      "mape_pct": null,
+      "in_range_pct": null,
+      "median_range_width_pct": null
+    }
+  },
+  "data_range": [
+    "2026-01-02",
+    "2026-11-16"
+  ]
+}

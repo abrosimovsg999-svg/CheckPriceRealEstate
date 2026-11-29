@@ -1,0 +1,101 @@
+"""Comparable selection. Pure functions over Transaction lists."""
+from __future__ import annotations
+
+import statistics
+from datetime import date, timedelta
+from typing import Optional
+
+from appraiser import buildings
+from appraiser.models import Comp, Transaction, UnitCard
+
+MIN_COMPS = 5
+AREA_WINDOW_PCT = 15.0      # similar_area: +-15 %
+SAME_LAYOUT_PCT = 1.5       # same_layout: +-1.5 %
+
+# Arm's-length open-market sale procedures in DLD group "Sales".
+# Seen in the data: "Sale", "Delayed Sell" (a sale registered late), "Sale On Payment Plan"(seen rarely).
+# Excluded: "Sell - Pre registration" (off-plan Oqood), "Sell Development*", "Lease to Own*",
+# "Development Registration*", "Adding Land By Sell" - not a resale of a finished unit.
+# Gifts/grants/inheritance are separate DLD groups and never appear in group 1, but the guard
+# below also rejects any procedure containing those words.
+ELIGIBLE_PROCEDURES = frozenset({"sale", "delayed sell", "sale on payment plan"})
+_EXCLUDE_WORDS = ("gift", "grant", "inherit", "mortgage", "pre registration", "development", "lease")
+
+
+def months_before(d: date, months: int) -> date:
+    y, m = divmod(d.year * 12 + d.month - 1 - months, 12)
+    m += 1
+    import calendar
+    return date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
+
+
+def is_eligible_sale(t: Transaction, building_key: str) -> bool:
+    p = (t.procedure_en or "").strip().lower()
+    if p not in ELIGIBLE_PROCEDURES or any(w in p for w in _EXCLUDE_WORDS):
+        return False
+    if t.building_key != building_key or t.is_offplan:
+        return False
+    if (t.prop_type_en or "").lower() != "unit" or (t.prop_sub_type_en or "").lower() != "flat":
+        return False
+    if t.usage_id is not None and t.usage_id != 1:
+        return False
+    if not (t.price_aed > 0 and t.area_sqm > 0):
+        return False
+    lo, hi = buildings.ppsf_bounds(building_key)
+    return lo <= t.ppsf <= hi
+
+
+def eligible_pool(transactions: list[Transaction], building_key: str, as_of: date) -> list[Transaction]:
+    return [t for t in transactions if t.date <= as_of and is_eligible_sale(t, building_key)]
+
+
+def select_comps(pool: list[Transaction], unit: UnitCard, as_of: date, months: int) -> list[Comp]:
+    """Same bedrooms, area within +-15 %, last `months` months up to and including as_of."""
+    start = months_before(as_of, months)
+    out = []
+    for t in pool:
+        if not (start < t.date <= as_of) or t.bedrooms != unit.bedrooms:
+            continue
+        diff = (t.area_sqm - unit.area_sqm) / unit.area_sqm * 100.0
+        if abs(diff) > AREA_WINDOW_PCT:
+            continue
+        tier = "same_layout" if abs(diff) <= SAME_LAYOUT_PCT else "similar_area"
+        out.append(Comp(t, tier, round(diff, 2)))
+    out.sort(key=lambda c: (c.transaction.date, c.transaction.transaction_number), reverse=True)
+    return out
+
+
+def percentile(values: list[float], q: float) -> float:
+    """Linear-interpolation percentile (same as numpy default), q in [0,100]."""
+    xs = sorted(values)
+    if not xs:
+        raise ValueError("empty")
+    k = (len(xs) - 1) * q / 100.0
+    f = int(k)
+    c = min(f + 1, len(xs) - 1)
+    return xs[f] + (xs[c] - xs[f]) * (k - f)
+
+
+def weighted_median(values: list[float], weights: list[float]) -> float:
+    pairs = sorted(zip(values, weights))
+    total = sum(w for _, w in pairs)
+    acc = 0.0
+    for i, (v, w) in enumerate(pairs):
+        acc += w
+        if acc > total / 2:
+            return v
+        if acc == total / 2:
+            return (v + pairs[i + 1][0]) / 2
+    return pairs[-1][0]
+
+
+def weighted_percentile(values: list[float], weights: list[float], q: float) -> float:
+    """Percentile over a sample where each value is repeated `weight` times (integer weights)."""
+    expanded: list[float] = []
+    for v, w in zip(values, weights):
+        expanded.extend([v] * int(round(w)))
+    return percentile(expanded, q)
+
+
+def median(values: list[float]) -> float:
+    return statistics.median(values)

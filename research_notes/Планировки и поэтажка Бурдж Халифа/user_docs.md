@@ -163,3 +163,8 @@ These are broker claims, not developer documents.
 - No residential plans of any kind in the folder.
 - Service charges are not stated anywhere.
 - Terrace location on the corporate floors is not marked on the plans.
+
+## Дополнение: просмотр обоих PDF из папок Brochure и All units Just Data (после открытия доступа)
+
+- «The Residences Burj Khalifa EN.pdf» (26 стр.): маркетинговая брошюра соседнего здания «The Residence | Burj Khalifa». Планов этажей и квартир нет. В модель не вносилось.
+- «Burj Khalifa Brochure.pdf» (12 стр., Emaar Factsheet 2013): все страницы просмотрены как изображения, планов этажей нет. Подтверждает уже учтённое: 900 квартир на уровнях 19–108, Armani Residences — уровни 9–16, 144 сьюта; Corporate Suites — 37 этажей, верхние три объединены, вход на Concourse, лаунж на уровне 123; Armani Hotel — 160 номеров; 3 000 мест парковки на четырёх уровнях. Новое: «The Offices» — 12-этажный аннекс с прямым входом в башню и Dubai Mall (в реестре DLD уровни аннекса не относятся к башне).

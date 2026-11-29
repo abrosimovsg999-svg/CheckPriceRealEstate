@@ -1,0 +1,283 @@
+{
+ "sectors": {
+  "BLVD": {
+   "what": "Boulevard Plaza / Address Sky View / Sheikh Zayed Road (север — северо-восток)",
+   "from": 325,
+   "to": 85
+  },
+  "FOUNT": {
+   "what": "чаша Dubai Fountain, Souk Al Bahar, Address Downtown (юго-восток — юг)",
+   "from": 95,
+   "to": 200
+  },
+  "OPERA": {
+   "what": "Dubai Opera, остров Burj Park, башни Opera District (юго-запад — запад)",
+   "from": 200,
+   "to": 290
+  },
+  "SEA": {
+   "what": "береговая линия и море (северо-запад)",
+   "from": 275,
+   "to": 350
+  }
+ },
+ "evidence": [
+  {
+   "unit": "1317",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "1408",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "1906",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2002",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "2023",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "2121",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "2207",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2213",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "2309",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2415",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "2505",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2509",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2512",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "2704",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "2713",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "2804",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "3004",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "3104",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "3109",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "3209",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "3311",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "3404",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "3411",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "3605",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "4401",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "4408",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "4508",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "4610",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "4709",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "4710",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "4814",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "5004",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "5205",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "5301",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "5704",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "5807",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "5809",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "5812",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "5906",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "5912",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "6001",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "6112",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "6505",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "6607",
+   "sector": "BLVD"
+  },
+  {
+   "unit": "6707",
+   "sector": "SEA"
+  },
+  {
+   "unit": "6710",
+   "sector": "FOUNT"
+  },
+  {
+   "unit": "6807",
+   "sector": "OPERA"
+  },
+  {
+   "unit": "7705",
+   "sector": "BLVD"
+  }
+ ],
+ "zones": {
+  "9-16": {
+   "n": 2,
+   "best": "E+",
+   "best_ok": 2,
+   "best_miss": [],
+   "all": {
+    "E+": 2,
+    "S-": 1,
+    "W-": 1,
+    "E-": 0,
+    "S+": 0,
+    "W+": 0
+   }
+  },
+  "19-37": {
+   "n": 22,
+   "best": "W+",
+   "best_ok": 21,
+   "best_miss": [
+    "2415"
+   ],
+   "all": {
+    "W+": 21,
+    "E-": 12,
+    "S-": 5,
+    "W-": 5,
+    "E+": 2,
+    "S+": 0
+   }
+  },
+  "43-72": {
+   "n": 23,
+   "best": "S+",
+   "best_ok": 19,
+   "best_miss": [
+    "4508",
+    "4610",
+    "6807",
+    "6707"
+   ],
+   "all": {
+    "S+": 19,
+    "E-": 9,
+    "W-": 7,
+    "S-": 6,
+    "E+": 2,
+    "W+": 1
+   }
+  },
+  "76-107": {
+   "n": 1,
+   "best": "S+",
+   "best_ok": 1,
+   "best_miss": [],
+   "all": {
+    "S+": 1,
+    "S-": 1,
+    "E+": 0,
+    "E-": 0,
+    "W+": 0,
+    "W-": 0
+   }
+  }
+ }
+}

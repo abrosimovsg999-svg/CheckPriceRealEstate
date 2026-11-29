@@ -18,7 +18,7 @@
   "furnishing": "furnished",
   "occupancy": "vacant",
   "floor_plan_url": "https://images.bayut.com/thumbnails/600735696-600x450.jpeg",
-  "floor_plan_notes": null,
+  "floor_plan_notes": "Bayut generic 3D rendered plan of a studio (no unit type label, no area, no dimensions, no key plan, no north arrow); \"ENTRANCE\" arrow at one end, curved glazed facade at the opposite end, bathroom by the entrance, kitchenette along one wall.",
   "photo_urls": [
    "https://images.bayut.com/thumbnails/817894814-800x600.jpeg",
    "https://images.bayut.com/thumbnails/817894897-800x600.jpeg",
@@ -26,7 +26,7 @@
    "https://images.bayut.com/thumbnails/817898435-800x600.jpeg",
    "https://images.bayut.com/thumbnails/817898436-800x600.jpeg"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view: Address Sky View twin towers with sky bridge, the \"noon\"-signed curved glass towers (Boulevard Plaza), Sheikh Zayed Road towers in the distance, boulevard road and covered pedestrian link bridge below. No lake/fountain visible.",
   "registry": {
    "beds": 0,
    "sqft": 546
@@ -62,7 +62,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/E933TYDFAPXWPDYQQZCRXFDTMM/0df9c0c8-c8e8-494e-a8ad-37945dd15231/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/E933TYDFAPXWPDYQQZCRXFDTMM/afc86471-fa51-4c8a-8fa4-937880a6ee55/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "no identifiable view in photos (3 interior photos, no window view shown)",
   "registry": {
    "beds": 1,
    "sqft": 986
@@ -96,7 +96,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/FQ9R680714TCJV71BY8P55D3HR/977c9474-0288-43f0-a733-1407129dfd00/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/FQ9R680714TCJV71BY8P55D3HR/277601ad-ee58-4142-821b-a1377b71d7dd/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Low-level window view: entrance roundabout with fountain and palm-lined drive directly below, Address Sky View twin towers with sky bridge, two tall towers with patterned facades, a spire-topped tower in the background, covered pedestrian link bridge. No lake visible.",
   "registry": {
    "beds": 1,
    "sqft": 1185
@@ -133,7 +133,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/01JQ687DR8EJTYM352XH7M1ZYV/28611097-51a2-46d9-b3d7-de5afaf04b81/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/01JQ687DR8EJTYM352XH7M1ZYV/af0dbff8-4e5f-4caf-9880-f84ebbddccaf/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view looking down: Burj lake (turquoise water), Burj Park green island, Dubai Opera building, Opera District high-rise towers; second photo shows a tower with EMAAR sign and a spire-topped tower in the distance.",
   "registry": {
    "beds": 1,
    "sqft": 1096
@@ -169,7 +169,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/2XAS9ANFNXX7EFHCTPHPP0ST04/1b36cc5f-3f8b-420a-8791-4ffbcb710eb2/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/2XAS9ANFNXX7EFHCTPHPP0ST04/fbf14900-df50-4d41-8826-f14ac8899f96/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view: Burj Park green island surrounded by Burj lake, Dubai Opera building, Opera District / Downtown high-rise towers behind.",
   "registry": {
    "beds": 1,
    "sqft": 1103
@@ -199,7 +199,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/DCQVSHCDKEKVCGQBQH1EGF4QVM/d72a3f57-d425-4a1e-be2b-dd6db630b562/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/DCQVSHCDKEKVCGQBQH1EGF4QVM/06d50c69-d36c-4354-a1f0-db8ee9a23f14/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Windows show nearby dark patterned-facade towers with EMAAR signs and hazy skyline; no lake, sea or other identifiable landmark visible.",
   "registry": {
    "beds": 1,
    "sqft": 1096
@@ -233,7 +233,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/XATV1H7FGV02NTW5P57078SKBC/fe52ed8e-1062-448f-808c-db671a2e82e9/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/XATV1H7FGV02NTW5P57078SKBC/8183bb64-ecb5-4ba9-8a70-2f0a6ce1dd5f/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "no identifiable view in photos (only blurred high-rise towers through living-room window)",
   "registry": {
    "beds": 1,
    "sqft": 1133
@@ -263,7 +263,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/85B16M8E1NB1XVRV40RT4X3JFG/5d9fcf30-5d31-4313-83c7-8e1cf699e29b/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/85B16M8E1NB1XVRV40RT4X3JFG/1b11b698-1573-47b6-b8a6-4ead8eed0335/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Low-level window view: a tower with EMAAR sign, other Downtown towers, landscaped ground/roads below; a strip of water appears in one photo but not clearly identifiable. Interior is Armani-style finish.",
   "registry": {
    "beds": 1,
    "sqft": 1044
@@ -300,7 +300,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/84SHXNTWPXCQXHHD5067QSWPEC/1fdef8b5-d344-47a4-aaba-dcc2ca48698d/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/84SHXNTWPXCQXHHD5067QSWPEC/f83bad1c-6cff-4139-8da1-0f087ac79269/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "no identifiable view in photos (windows overexposed/frosted)",
   "registry": {
    "beds": 1,
    "sqft": 1378
@@ -340,7 +340,7 @@
    "https://images.bayut.com/thumbnails/874574839-800x600.jpeg",
    "https://images.bayut.com/thumbnails/874574840-800x600.jpeg"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window photo: Dubai Opera building, Burj lake, Opera District towers including three with EMAAR signs, a spire-topped tower in the distance, plaza and roundabout below.",
   "registry": {
    "beds": 1,
    "sqft": 1378
@@ -372,7 +372,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/MCCYDB7Y9NFP0K9FB6JKPQG5X0/d571fb39-e5cb-4a5d-874c-79591990f011/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/MCCYDB7Y9NFP0K9FB6JKPQG5X0/d85c49ee-ab51-4c44-be8e-4977a38495cd/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Hazy long-distance window view from very high floor: flat land with roads and a body of water/coastline in the distance, a few towers at right. No fountain or Burj lake visible in the photos (listing text says \"Full Fountain View\").",
   "registry": {
    "beds": 1,
    "sqft": 1133
@@ -408,7 +408,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/2W7QC1QJB03MVJQACZM8DCF9V8/5ffd6ea8-32d6-45fc-a660-61585b712cdf/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/2W7QC1QJB03MVJQACZM8DCF9V8/77628230-55e4-43b4-b750-9c5b3686bba7/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "no identifiable view in photos (windows overexposed)",
   "registry": {
    "beds": 1,
    "sqft": 1133
@@ -443,7 +443,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/ABN2FVNCK3CXEAR33TQNZ0ER0C/48681356-9e6a-4e15-b210-d7e6ba21450e/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/ABN2FVNCK3CXEAR33TQNZ0ER0C/1c8ae1a7-c2ea-4856-972a-d7218a9309dd/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Windows of living room and bedroom show Burj lake (turquoise water) directly below at low level with Downtown high-rise towers beyond. Interior is Armani-style finish.",
   "registry": {
    "beds": 1,
    "sqft": 1181
@@ -477,7 +477,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/MNQG9GEBK538WMX9VHNHJ8C98C/073e6dac-23cb-40b8-abb9-3f062633ab56/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/MNQG9GEBK538WMX9VHNHJ8C98C/5b620f31-fe33-44f6-b0ca-90ab970dcd30/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view: the \"noon\"-signed curved glass tower (Boulevard Plaza) and distant Sheikh Zayed Road towers.",
   "registry": {
    "beds": 2,
    "sqft": 1639
@@ -507,7 +507,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/SE7Q4SS2R0ZTB2GTTWAKN92EY0/bb3a308f-2ff5-44f7-9bf1-a71c460c3eac/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/SE7Q4SS2R0ZTB2GTTWAKN92EY0/a15bdeb0-8311-4b14-944a-f12feb2c531e/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window shows towers with EMAAR signs and skyline; no specific landmark identifiable. Listing states photos are illustrative only.",
   "registry": {
    "beds": 2,
    "sqft": 1716
@@ -540,7 +540,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/G5JKB5GY1G617VC7CCZBM61ZVM/6c87124b-9c7e-4168-9f53-8a550d423848/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/G5JKB5GY1G617VC7CCZBM61ZVM/5440ffc1-3386-49fa-b3de-b5fb4eba2a37/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Bedroom window: curved blue glass tower (appears to be Boulevard Plaza) and distant Sheikh Zayed Road skyline; not fully certain. No lake/fountain visible.",
   "registry": {
    "beds": 2,
    "sqft": 1639
@@ -574,7 +574,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/A10RH2GHVZEY706HBJM8BVMV30/18b1c851-ff53-46f3-a93a-782d98e04d8d/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/A10RH2GHVZEY706HBJM8BVMV30/f4e9cc4b-4728-459a-a990-e3bf4b07fb00/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view: Address Sky View twin towers with sky bridge, the two \"noon\"-signed curved glass towers (Boulevard Plaza), Address Boulevard tower, Sheikh Zayed Road towers in the distance, Dubai Mall roof edge and boulevard road below.",
   "registry": {
    "beds": 2,
    "sqft": 1639
@@ -606,7 +606,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/RMAME8X0YT47TEVQSEF40CPC9R/d76082db-2612-4b39-88f8-1dec1f85272c/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/RMAME8X0YT47TEVQSEF40CPC9R/4e458491-feca-4ab1-a56a-cb7de71a1060/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Living-room window: high-rise towers including a blue curved glass tower and distant skyline; not clearly identifiable. No lake visible.",
   "registry": {
    "beds": 2,
    "sqft": 1639
@@ -645,7 +645,7 @@
    "https://images.bayut.com/thumbnails/866645200-800x600.jpeg",
    "https://images.bayut.com/thumbnails/866645201-800x600.jpeg"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window views at sunset: Dubai Opera and part of Burj lake below, Opera District towers (several with EMAAR signs), tall slender tower in front, spire-topped tower and sea/coastline on the horizon with the setting sun.",
   "registry": {
    "beds": 2,
    "sqft": 1888
@@ -680,7 +680,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/BMQF534Y3VPKM5CXDEAF4GFDG8/cff40554-2e13-402b-8662-ff560408585b/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/BMQF534Y3VPKM5CXDEAF4GFDG8/9fc05f9b-a943-4b08-8976-f55eb52f3061/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window view looking down: Burj lake / Dubai Fountain basin with fountain ring installations, Dubai Mall waterfront, Address Downtown tower, Downtown towers.",
   "registry": {
    "beds": 2,
    "sqft": 1716
@@ -716,7 +716,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/WYCA5N21ZV43WNDK2SXGBAT8H4/c1955b55-4213-4e5b-b80e-8a0490196fb3/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/WYCA5N21ZV43WNDK2SXGBAT8H4/eb3ff68c-39b4-495d-8320-fef840a1f96a/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Hazy window view: spire-topped tower, a tower with EMAAR sign, another under construction; nothing else identifiable (no sea clearly visible).",
   "registry": {
    "beds": 2,
    "sqft": 2038
@@ -750,7 +750,7 @@
    "https://static.shared.propertyfinder.ae/media/images/listing/HVCVKHQQY64FC340X3HABFWKP8/c04089bc-a0f8-49ec-8e5b-3ef9d1e5607c/668x452.webp",
    "https://static.shared.propertyfinder.ae/media/images/listing/HVCVKHQQY64FC340X3HABFWKP8/4b9ee966-d514-4dd9-a724-d709b2eaec6e/668x452.webp"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Panoramic curved windows: Address Sky View twin towers with sky bridge, Sheikh Zayed Road towers, other Downtown towers; hazy.",
   "registry": {
    "beds": 2,
    "sqft": 2053
@@ -779,7 +779,7 @@
   "furnishing": "unfurnished",
   "occupancy": "rented (per title)",
   "floor_plan_url": "https://images.bayut.com/thumbnails/269512468-600x450.jpeg",
-  "floor_plan_notes": null,
+  "floor_plan_notes": "Bayut generic 3D rendered plan of a 2-bedroom unit (no unit type label, no area, no dimensions, no key plan, no north arrow); \"ENTRANCE\" arrow at top centre, curved glazed facade along the bottom, bedrooms at the two ends with living/dining and kitchen in the middle.",
   "photo_urls": [
    "https://images.bayut.com/thumbnails/763969479-800x600.jpeg",
    "https://images.bayut.com/thumbnails/763969480-800x600.jpeg",
@@ -787,7 +787,7 @@
    "https://images.bayut.com/thumbnails/763969500-800x600.jpeg",
    "https://images.bayut.com/thumbnails/763969503-800x600.jpeg"
   ],
-  "photo_view_observation": "PENDING - photos not yet reviewed",
+  "photo_view_observation": "Window views looking down: Burj lake / Dubai Fountain basin, Dubai Mall roof and waterfront, Address Downtown tower, Old Town low-rise, Downtown towers beyond.",
   "registry": {
    "beds": 2,
    "sqft": 1428

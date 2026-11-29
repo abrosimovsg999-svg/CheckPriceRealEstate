@@ -1,0 +1,20 @@
+176033648|Apartment|1|1378|3600000|Largest Size | High Floor | Spacious | Furnished
+167902985|Apartment|2|1888|5500000|Vacant - Competitive Price - Panoramic
+174185368|Apartment|2|1778|9990000|Famous Type F - No Pillars - Fully Renovated
+161399595|Apartment|2|2038|5900000|High Floor - Sunset + Sea View - with Maids
+161401867|Apartment|2|1888|18000000|Prime Renovation Opportunity
+115940091|Apartment|2|2036|9000000|Full Fountain View | High Floor | Multiple Options
+149572459|Apartment|2|1716|4914000|High Floor 2BR | Spacious Layout | Stunning Views
+168338576|Apartment|1|1103|3000000|Spacious 1BR | Burj Khalifa | Vacant
+168335315|Apartment|2|1778|7999999|Vacant | Type F | 2BR | Full Fountain Views
+161864834|Apartment|2|1716|5999999|Iconic Furnished 2 Bedroom | Fountain View
+156904569|Apartment|2|2036|6950000|Rare Type I |Vacant |In Demand layout| Maids Room
+149080497|Apartment|1|1096|3200000|Motivated seller| Vacant | In demand
+179615529|Apartment|2|2056|5950000|Sea & DIFC View I High Floor I Large Layout
+176470054|Apartment|2|1639|5500000|Vacant | 2BR | Mid Floor | Full Fountain View
+168807072|Apartment|3|2728|10499000|High Floor l Fully Furnished l Motivated
+167893530|Apartment|2|2056|5000000|2+Maids | Largest Layout | Vacant | High Floor
+177350042|Apartment|2|2056|5400000|BURJ KHALIFA | 2 BED + MAID | HIGH FLOOR
+172891311|Apartment|2|1926|6750000|TYPE O | PANORAMIC | VACANT | MULTIPLE OPTIONS
+179615713|Apartment|1|1096|3500000|High Floor |Opera View |Multiple Options
+179615426|Apartment|2|2056|5500000|Motivated Seller|2+ Maid|Spacious|Multiple Options

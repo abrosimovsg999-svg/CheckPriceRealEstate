@@ -1,0 +1,9 @@
+156012325|Apartment|1|968|180000|High Floor | Fountain View | Best Price
+175590175|Apartment|2|1778|350000|Premium Living | Burj Khalifa | High Floor
+168344402|Apartment|Studio|546|130000|Stay in the ICONIC Burj Khalifa| Furnished Studio
+166539923|Apartment|1|1096|220000|Elegant 1 Bedroom | High Floor | Downtown Living
+166538010|Apartment|2|1639|330000|Luxury 2BR + Study | Burj Khalifa | Multiple Units
+122438640|Apartment|2|1546|250000|Exclusive 2BR | Burj Khalifa | Vacant
+110976055|Apartment|3|2333|540000|Panoramic Burj Khalifa Views | 3BR + Maid | Luxury
+167897052|Apartment|2|2038|330000|Burj Khalifa | Fully Furnished | Spacious 2BR
+149087268|Apartment|1|986|170000|Furnished w/ Jacuzzi | Direct Dubai Mall Access

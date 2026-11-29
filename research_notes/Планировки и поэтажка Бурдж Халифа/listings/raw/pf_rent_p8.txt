@@ -1,0 +1,21 @@
+158695540|Apartment|2|2036|540000|UPGRADED | FULLY FURNISHED | FOUNTAIN VIEW FACING
+131556620|Apartment|1|1051|250000|Prime Location | Vacant | Fully Furnished
+160118774|Apartment|2|1639|329999|Iconic Burj Khalifa Living | Downtown Views
+16102054|Apartment|3|2333|540000|Iconic Living | 3BR | Burj Khalifa
+135168498|Apartment|3|2333|500000|One Lift | Blvd and Park View | 3BHK
+131560576|Apartment|1|1183|250000|Prime Location | Fully Furnished | Available Now
+165490923|Apartment|1|1102|160000|GuestReady - Elegant Burj Khalifa Living
+16246288|Apartment|3|2332|600000|Luxury 3BR + Maid | Fully Furnished | Burj Khalifa
+162805731|Apartment|2|1716|360000|Prime Location | Family Living | Great Amenities
+162801576|Apartment|2|1778|360000|Modern Layout | Great Amenities | Prime Location
+176062419|Apartment|2|2056|380000|Upgraded | Fully Furnished | Ready To Move
+166547665|Apartment|2|1716|360000|Fully Upgraded | Full Fountain View | Prime Unit
+177366869|Apartment|1|1096|190000|PRIME 1BR | SEA + OPERA VIEW | BURJ KHALIFA
+172425840|Apartment|2|1888|280000|High-Rise Home | Fountain View | Premium Address
+175102623|Apartment|1|1098|219999|Mid Floor | 1BHK + Study | Fully Furnished
+175558616|Apartment|1|936|200000|Large One Bedroom | Direct Fountain View
+165051987|Apartment|2|1716|360000|Premium Living | 2 Spacious Bedrooms | Iconic
+132512729|Apartment|2|1778|379999|Fountain View | Unfurnished | Panoramic Views
+114150900|Apartment|2|1926|650000|Luxury Upgraded 2-Bedroom Residence | Burj Khalifa
+173756320|Apartment|2|1546|220000|2 BR Apartment with Water Views in Downtown Dubai
+105124838|Apartment|1|1098|180000|Luxury | Burj Khalifa | Furnished

@@ -1,0 +1,25 @@
+178715597|Apartment|2|2038|300000|Fully Furnished | High Floor | 2Br+Maids
+145964197|Apartment|1|986|175000|Classic Style | Fully Furnished | One-lift Access
+172419584|Apartment|1|1098|189999|Luxurious 1BR | Burj Khalifa | Furnished
+146459694|Apartment|2|1716|290000|Burj Khalifa | Full Fountain View | High Floor
+166052662|Apartment|2|1888|345000|High Floor | Burj Khalifa | Prime Location
+141442050|Apartment|2|1926|440000|2BR | 3 Bath | 1,926 Sqft | Water Views | Downtown
+139667292|Apartment|2|2056|340000|2BR | Skyline View | High Floor | Prime Downtown
+168342708|Apartment|3|2333|600000|DIFC VIEW | 3BR + MAIDS APARTMENT
+168342657|Apartment|1|1096|220000|OPERA VIEW | 1 BR APARTMENT | HIGH FLOOR
+155997919|Apartment|2|1639|285000|Ready to Move in | Sea View | Study Room
+151900135|Apartment|2|2036|540000|HIGH FLOOR l PANORAMIC FULL FOUNTAIN VIEW l VACANT
+162331818|Apartment|3|2332|460000|Mid Floor | DIFC Views | Multiple Options
+83241036|Apartment|2|2388|390000|High Floor | Huge Layout | Luxurious Living
+165024822|Apartment|2|2053|309990|Unfurnished | Vacant Now | Prime Downtown Location
+169279426|Penthouse|4|4278|670000|Unique Living Experience | Very High Floor
+101269370|Apartment|2|1716|320000|Fountain View | Option to Rent as Unfurnished
+158261949|Apartment|2|2038|330000|Burj Khalifa | Fully Furnished | Ready to Move
+158684815|Apartment|1|1096|195000|High Floor | Burj Khalifa Living | Vacant
+154628253|Apartment|2|2056|250000|Panoramic Fountain View | Unfurnished | 1 Lift
+150006951|Apartment|1|1098|190000|Fully Furnished | Opera View | 1 Lift
+174636452|Apartment|1|1051|190000|Negotiable | Partial Fountain View for Rent
+141909263|Apartment|2|1926|480000|Very High Floor | Fountain View | Panoramic Views
+148649186|Apartment|1|1098|209989|Opera Views | Tastefully Upgraded | Furnished
+142355300|Apartment|2|1546|270000|Sea View | Unfurnished | Large Size
+165594543|Apartment|2|2038|330000|Spacious Layout | Fully Furnished | Opera View

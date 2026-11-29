@@ -1,0 +1,30 @@
+17313817|Apartment|2|1888|350000|Luxury 2BR | Fountain Views | Prime Location
+17348030|Apartment|1|986|160000|Lowest price 1br in burj khalifa below 30th floor
+17354278|Apartment|1|1133|220000|Vacant | Large Unit | Opera View
+17349974|Apartment|1|1133|180000|76 + | Full Fountain View | Rare Layout |Type F
+17340415|Apartment|1|936|185000|Furnished 1BR | Full Fountain View | Burj Khalifa
+17295859|Apartment|1|1096|190000|PRIME 1BR | SEA + OPERA VIEW | BURJ KHALIFA
+17354213|Apartment|2|1639|330000|Fountain View | Single Lift | Exclusive
+17356313|Apartment|2|2056|340000|Luxury Living | Large Layout | Vacant
+17271912|Apartment|1|986|139999|Burj Khalifa 1BR | Downtown Skyline View | Ready To Move
+15237294|Apartment|2|1546|270000|Fountain & Opera Views | Vacant
+17345825|Apartment|2|1926|380000|Panoramic Fountain View | Type O | High Floor
+17296140|Apartment|Studio|548|144999|Furnished | DIFC & Sea View | Premium Location
+17292167|Apartment|2|1968|280000|Vacant Luxury Home | Fountain View | Furnished
+17268637|Apartment|1|1148|220000|High-Floor | Unfurnished | Downtown Views
+8557960|Apartment|2|1639|260000|Ready to move in / 2 BR+ Study room / Fully Furnished
+17323024|Apartment|2|1888|280000|High Floor | Burj Khalifa | Unfurnished
+17266065|Apartment|2|1639|349999|Luxury Furnished | Opera View | Luxury Living
+17332562|Apartment|2|2056|270000|2 Bed+Maids | Large Size | With DIFC and Sea View
+17331993|Apartment|1|1096|165000|Opera View | Vacant | Prime Location
+17265145|Apartment|2|1887|399999|Limited Fountain View | Furnished | Luxury Living
+17289799|Apartment|2|1968|279999|Semi Furnished | Full Fountain View | High Floor
+17266033|Apartment|2|1926|380000|2BR Apartment | Full Fountain & City Views | Burj Khalifa
+17239096|Apartment|2|1639|300000|Renovated n Furnished | 2 Bed w Study | Full View
+17306967|Apartment|1|985|190000|1BR - Burj Khalifa | Stunning View | Luxury Living
+12434351|Apartment|2|1968|279988|Fountain Views | High Floor | Vacant
+17292949|Apartment|2|1968|280000|Burj Khalifa | High Floor | Exclusive
+17249226|Apartment|1|877|90000|Huge Layout 1BR Apartment | Boulevard View | Bellevue Towers 1 Downtown
+17222037|Apartment|1|1103|170000|1BR +Study |Burj Khalifa | Iconic Location
+17244795|Apartment|1|1098|219999|Mid Floor | 1BHK + Study | Fully Furnished
+17230337|Apartment|1|936|179000|High Floor | Fountain view | Fully furnished & Upgraded

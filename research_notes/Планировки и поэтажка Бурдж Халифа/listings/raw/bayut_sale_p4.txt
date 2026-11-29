@@ -1,0 +1,20 @@
+16935523|Apartment|1|1103|3300000|Spacious 1BR / Type 2B / Opera view / Rented
+17000847|Apartment|3|2663|10500000|Above 95th Floor | IN DEMAND | DIFC Views
+17009777|Apartment|3|2663|10000000|High Floor | Sheikh Zayed View | Furnished
+16999731|Apartment|2|1546|4600000|Premium 2 Bedroom | Luxury Living | Best Layout
+16950002|Apartment|2|2036|9500000|Fountain View | High Floor | 2 Bed plus Maid
+17000843|Apartment|2|1778|6250000|No pillar | Panoramic views | Type F
+16844892|Apartment|1|1133|3400000|Burj Khalifa | Fully Furnished 1BR | Multiple Opti
+17000844|Apartment|2|1639|4600000|2 bed + study | DIFC view | Spacious
+17006111|Apartment|2|1453|4770000|Vast Corner Unit | Exceptional Layout | Best Deal
+16953883|Apartment|1|1098|5000000|1 BR | Fully Furnished | Burj Garden View
+16878046|Penthouse|2|2358|16999999|Elite Sky Living | 2BR Penthouse | Burj Khalifa
+17003000|Apartment|2|2036|9000000|VACANT | IN DEMAND | ABOVE 95th Floor
+16760170|Apartment|4|3941|28000000|4 BR Penthouse | Fully Renovated | Rare Unit
+16843125|Apartment|1|1406|4500000|Prime Location | Spacious 1 Bed+Kid's Room | High Floor
+17178957|Apartment|1|1103|3400000|Downtown Skyline and Fountain View | Burj Khalifa Zone B2
+16758161|Apartment|3|2333|8500000|Vacant | Multiple Options | Single Elevator
+16779044|Apartment|2|1828|4700000|Burj Khalifa View | Mid Floor | Elegant Unit
+16761005|Apartment|2|1639|4700000|2BR Vacant | Prime Location | DIFC View
+16635590|Apartment|2|1639|4600000|Luxurious 2BR | Fountain views | Furnished
+16761602|Apartment|2|2056|5500000|Very high floor | Sea view | Unfurnished | Vacant

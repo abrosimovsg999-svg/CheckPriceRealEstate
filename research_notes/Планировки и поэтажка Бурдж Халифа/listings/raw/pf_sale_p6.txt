@@ -1,0 +1,11 @@
+175117031|Apartment|2|2053|26000000|2x2BR Merged | Brand New Renovation | Vacant
+162777647|Apartment|Studio|546|2400000|Skyline Views | High Floor | Vacant | Furnished
+174204456|Apartment|4|4493|35000000|180 degree views | Vacant | Fully upgraded
+174205587|Apartment|3|2332|8500000|Exclusive | Vacant | Single elevator access
+174204227|Apartment|2|2056|5200000|Vacant | City Views | Maids Room | Spacious
+158713277|Apartment|2|1778|6250000|Furnished | Panoramic | No Pillar
+163232087|Apartment|2|2038|6999000|High Floor | No Pillars | Study + Maid's
+162343996|Apartment|3|2333|8500000|Vacant | Fully Furnished | Multiple Options
+174184648|Apartment|3|2663|10500000|3 Bedrooms Ensuites I Burj Khalifa Lovers Vacant
+114604828|Apartment|2|2036|9000000|2-Bedroom| Full Fountain View | Vacant
+114600232|Apartment|Studio|548|3000000|Luxury Furnished Studio | Burj Khalifa | Vacant

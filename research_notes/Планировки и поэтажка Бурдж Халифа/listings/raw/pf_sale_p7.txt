@@ -1,0 +1,12 @@
+172449011|Apartment|2|1888|5500000|EXCLUSIVE | High Floor | Vacant | 2BR
+162790559|Apartment|2|2056|6500000|Motivated Seller | Huge Layout | Vacant Unit
+169731759|Apartment|2|1778|7950000|The Famous Type F |No Columns| Full Fountain View
+169281562|Apartment|2|1888|6500000|Full Fountain View | Exclusive Unit | Lavish 2BR
+171501312|Apartment|2|2056|5950000|Mid Higher Floor| Fully Furnished | VOT
+148628216|Apartment|2|1968|5500000|High-Floor | 2BR + Maid | Fountain View
+167866266|Apartment|3|2323|8495000|No Columns | Unique Layout | Only 10 in the Bldg
+146463522|Apartment|1|1098|3200000|Exclusive 1BR | High Floor | Opera View
+128364040|Apartment|2|1428|6000000|FULL FOUNTAIN VIEW | VACANT ON TRANSFER
+15184310|Apartment|2|1428|5800000|FULL FOUNTAIN VIEW I VACANT ON TRANSFER
+161397565|Apartment|2|2008|6500000|No Pillars | 1 Lift Access | Tenanted
+160104545|Apartment|2|1716|6000000|2 Bedrooms | Vacant Now | Fountain Facing

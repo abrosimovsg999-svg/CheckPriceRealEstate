@@ -106,6 +106,7 @@ img.planimg{border:1px solid var(--line);border-radius:var(--r-md);background:#f
       <option value="stock">Мой сток</option>
       <option value="market">На порталах (мои файлы)</option>
       <option value="ppsf">Цена сделки, AED/sq ft</option>
+      <option value="view">Вид по фото из объявлений</option>
     </select></div>
   <div class="ctl"><label for="fbeds">Фильтр</label>
     <select id="fbeds">
@@ -151,7 +152,7 @@ function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){re
 function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r==null?null:JSON.parse(r)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 
 var D=null, U={}, L={}, cells=[], cellByKey={}, state={sel:null,tab:"obj",mode:"zone",fbeds:"",slice:false,stockLine:null};
-var layout=ls("bk_layout")||{start:2,dir:1};       // схема раскладки жилых этажей: с какого крыла и в какую сторону
+var layoutOv=ls("bk_layout2")||{};                 // ручные поправки раскладки по зонам (в этом браузере)
 var stock={}, stockBackend="none", db=null;
 
 var CAT={hotel:["Armani Hotel","#6b4f3a"],armani_residence:["Armani Residences","#3f4a55"],residence:["The Residences","#c9b08a"],
@@ -161,6 +162,7 @@ var CAT={hotel:["Armani Hotel","#6b4f3a"],armani_residence:["Armani Residences",
 var UZ={armani:"armani_residence",residence:"residence",office:"corporate",shop:"observation"};
 var BEDS=["#ead9bd","#d9bf96","#c09a6b","#a0734a","#7a5234","#4f3422"];
 var BEDN=["Студия","1 BR","2 BR","3 BR","4 BR","5 BR"];
+var VS={BLVD:["Boulevard / DIFC / Sheikh Zayed Rd","#56707d"],FOUNT:["Фонтан","#3f7350"],OPERA:["Опера / Burj Park","#a8624c"],SEA:["Море","#c9a13a"]};
 var MUTE="#b9b2a8", STOCK="#3f7350", CAND="#c9a13a", MARKET="#a8624c", SEL="#ffffff";
 var WN=["E","S","W"], WRU={E:"восточное (≈66°)",S:"южное (≈186°)",W:"западное (≈306°)"};
 
@@ -187,7 +189,8 @@ function cut(path,a,b){
     return {x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,ix:p.ix+(q.ix-p.ix)*t,iy:p.iy+(q.iy-p.iy)*t,s:s,w:t<.5?p.w:q.w}}}return P[P.length-1]}
   out.push(at(a)); for(i=0;i<P.length;i++) if(P[i].s>a+1e-6&&P[i].s<b-1e-6) out.push(P[i]); out.push(at(b)); return out;
 }
-function layoutFor(lv){ return lv.cat==="armani_residence"?{start:0,dir:1}:layout; }
+function lzone(lv){ var z=D.meta.layout_zones; for(var i=0;i<z.length;i++) if(lv.k>=z[i].from&&lv.k<=z[i].to) return z[i]; return z[z.length-1]; }
+function layoutFor(lv){ var z=lzone(lv), o=layoutOv[z.id]; return {start:(!z.fixed&&o!=null)?o:z.start,dir:1}; }
 function corePoly(lv){ var w=Math.min(12,lv.hub*0.65), u0=w*Math.tan(Math.PI/6), o=[]; [66,186,306].forEach(function(b){ var r=b*Math.PI/180, m=(b+60)*Math.PI/180; o.push([Math.sin(r)*u0,Math.cos(r)*u0]); o.push([Math.sin(m)*w/Math.cos(Math.PI/6),Math.cos(m)*w/Math.cos(Math.PI/6)]); }); return o; }
 
 function buildCells(){
@@ -222,6 +225,7 @@ function colorOf(c){
   if(m==="stock"){ if(stock[u.u]) return STOCK; if(state.stockLine&&state.stockLine.cand.indexOf(u.u)>=0) return CAND; return MUTE; }
   if(m==="market") return u.lst?MARKET:MUTE;
   if(m==="ppsf"){ var p=ppsf(u); return p?ramp((p.v-1500)/4500):MUTE; }
+  if(m==="view") return u.vs?VS[u.vs][1]:MUTE;
   return MUTE;
 }
 function legend(){
@@ -231,6 +235,7 @@ function legend(){
   if(m==="stock"){ it.push([STOCK,"В моём стоке"]); it.push([CAND,"Кандидаты выбранной строки"]); it.push([MUTE,"Остальные"]); }
   if(m==="market"){ it.push([MARKET,"Есть объявление в моих файлах"]); it.push([MUTE,"Нет"]); }
   if(m==="ppsf"){ it.push([ramp(0),"≤ 1 500"]); it.push([ramp(.5),"≈ 3 750"]); it.push([ramp(1),"≥ 6 000 AED/sq ft"]); it.push([MUTE,"Нет сделки в моих таблицах"]); }
+  if(m==="view"){ Object.keys(VS).forEach(function(k){it.push([VS[k][1],VS[k][0]])}); it.push([MUTE,"Нет опознанного вида на фото"]); }
   $("#legend").innerHTML=it.map(function(x){return '<span><i class="sw" style="background:'+x[0]+'"></i>'+esc(x[1])+'</span>'}).join("");
 }
 
@@ -341,11 +346,12 @@ function planSvg(lv){
 function placementNote(lv){
   if(lv.units.length===1) return '<div class="note">Один зарегистрированный юнит занимает весь этаж (реестр DLD).</div>';
   if(lv.cat==="armani_residence") return '<div class="note"><b>Положение на этаже — по key plan Emaar.</b> Порядок сьютов и стороны света взяты с листа «Burj Dubai, typical floor levels 9 to 16»: 01–05 — восточное крыло, 06–07 — между восточным и южным, 08–11 — южное, 12–18 — западное. Стрелка севера на листе даёт те же направления крыльев, что и контур OpenStreetMap (расхождение около 1°). Границы ячеек — доля фасада по площади, не точные стены.</div><img class="planimg" src="plans/armani/keyplan.jpg" alt="Key plan уровней 9–16 с номерами сьютов 01–18 и стрелкой севера" loading="lazy"><div class="src">Key plan с листа сьюта 09 · '+srcList(D.meta.armani_plate.sources)+'</div>';
-  return '<div class="note warn"><b>Положение на этаже — реконструкция, не план Emaar.</b> Поэтажный план жилых этажей с позициями не найден ни в открытых источниках, ни в вашей папке. Ячейки идут в порядке номеров позиций, ширина — доля фасада по площади из DLD. С какого крыла начинается нумерация — рабочая гипотеза (см. «Источники»), её можно изменить там же.</div>';
+  var z=lzone(lv), f=D.meta.view_fit&&D.meta.view_fit.zones[z.id];
+  return '<div class="note warn"><b>Положение на этаже — реконструкция, не план Emaar.</b> Поэтажный план жилых этажей с позициями не найден. Ячейки идут в порядке номеров позиций по часовой стрелке, ширина — доля фасада по площади из DLD. Первое крыло для уровней '+esc(z.id)+' — '+esc(WRU[WN[layoutFor(lv).start]])+': '+esc(z.basis)+(f&&f.n>1?' (сходится '+f.best_ok+' из '+f.n+' квартир с опознанным видом)':'')+'. Границы ячеек внутри крыла приблизительны.</div>';
 }
 function unitCard(u,lv){
   var z=zoneOf(lv), h='', sc=charge(u), st=stack(u), p=ppsf(u), kindRu=u.kind==="flat"?(u.zone==="armani"?"Armani Residence":"Квартира"):u.kind==="office"?"Corporate Suite":"Коммерческий юнит";
-  h+='<div><div class="tags"><span class="tag">'+esc(kindRu)+'</span>'+(u.kind==="flat"&&u.beds!=null?'<span class="tag soft">'+esc(BEDN[Math.min(5,u.beds)])+'</span>':'')+(stock[u.u]?'<span class="tag soft">в моём стоке</span>':'')+(u.lst?'<span class="tag soft">на порталах</span>':'')+'</div>'
+  h+='<div><div class="tags"><span class="tag">'+esc(kindRu)+'</span>'+(u.kind==="flat"&&u.beds!=null?'<span class="tag soft">'+esc(BEDN[Math.min(5,u.beds)])+'</span>':'')+(stock[u.u]?'<span class="tag soft">в моём стоке</span>':'')+(u.lst?'<span class="tag soft">есть объявление</span>':'')+'</div>'
     +'<h2 style="margin-top:8px">'+esc(u.u)+'</h2><div class="sub">Уровень '+esc(lv.label)+' · позиция '+esc(u.p)+' · ≈ '+num(lv.z0)+' м над землёй (интерполяция)</div></div>';
   h+='<div><h3>Реестр DLD</h3><dl>'
     +'<dt>Площадь</dt><dd>'+num(u.sqft)+' sq ft · '+num(u.sqm,2)+' м²</dd>'
@@ -367,7 +373,15 @@ function unitCard(u,lv){
   if(u.tx){ h+='<div><h3>Процедуры DLD из ваших таблиц</h3><table><tr><th>Дата</th><th>Тип</th><th class="n">AED</th><th class="n">AED/sq ft</th></tr>'
     +u.tx.map(function(t){var ps=(t.t==="Sale"&&t.aed)?t.aed/u.sqft:null;return '<tr><td>'+esc(t.d||"—")+'</td><td>'+esc(t.t||"—")+'</td><td class="n">'+num(t.aed)+'</td><td class="n">'+(ps?num(ps):"")+'</td></tr>'}).join("")
     +'</table><div class="src">Сумма — сумма процедуры: для ипотек это размер ипотеки, не цена. AED/sq ft считается только для типа Sale.</div></div>'; }
-  if(u.lst) h+='<div><h3>Объявления (ваши файлы 0-50 / 51-100 / 100-150)</h3>'+u.lst.map(function(l){return '<div>'+link(l.url)+' <span class="src">дата в файле: '+esc(l.date||"—")+'</span></div>'}).join("")+'</div>';
+  if(u.lv){ h+='<div><h3>Вид и объявление (ссылки из ваших файлов)</h3>'+(u.vs?'<div class="tags" style="margin-bottom:6px"><span class="tag" style="background:'+VS[u.vs][1]+';color:#fff">на фото: '+esc(VS[u.vs][0])+'</span></div>':'')+u.lv.map(function(l){
+      if(!l.ok) return '<div class="note">'+link(l.url)+' — страница не открылась.</div>';
+      return '<div class="note">'+(l.title?'<b>'+esc(l.title)+'</b><br>':'')+(l.live===true?'Активно':l.live===false?'Снято с публикации':'Статус неясен')+(l.deal?' · '+(l.deal==="rent"?"аренда":"продажа"):'')+(l.aed?' · '+num(l.aed)+' AED':'')+(l.sqft?' · '+num(l.sqft)+' sq ft':'')
+        +(l.views.length?'<br><span class="src">Слова брокера о виде:</span> '+l.views.map(esc).join(" · "):'')
+        +(l.photo?'<br><span class="src">Что видно на фото из окна:</span> '+esc(l.photo):'')
+        +(l.match===false?'<br><b>Площадь или спальни в объявлении не сходятся с реестром: возможно, ссылка привязана не к той квартире.</b>':'')
+        +'<br><span class="src">'+link(l.url)+'</span></div>'; }).join("")
+      +'<div class="src">Описание фото составлено при просмотре снимков из объявления; слова брокера и фото расходятся нередко, поэтому они показаны раздельно.</div></div>'; }
+  else if(u.lst) h+='<div><h3>Объявления (ваши файлы 0-50 / 51-100 / 100-150)</h3>'+u.lst.map(function(l){return '<div>'+link(l.url)+' <span class="src">дата в файле: '+esc(l.date||"—")+'</span></div>'}).join("")+'</div>';
   h+=stockForm(u);
   h+='<div><h3>Этаж '+esc(lv.label)+'</h3>'+planSvg(lv)+'</div>'+placementNote(lv);
   return h;
@@ -424,8 +438,11 @@ function paneSrc(){
   h+='<div><h3>Юниты</h3><div>'+esc(m.registry.name)+'. '+esc(m.registry.check)+'. '+link(m.registry.url)+'</div><div class="src" style="margin-top:4px">Не вошли в модель: '+num(m.excluded_other_building)+' юнитов соседнего здания «The Residence | Burj Khalifa» на том же участке. Отель зарегистрирован одним объёмом.</div></div>';
   h+='<div><h3>Форма башни</h3>'+m.geometry_sources.map(function(s){return '<div>'+esc(s.t)+' — '+link(s.u)+'</div>'}).join("")+'<div class="note" style="margin-top:6px">График уступов по уровням нигде не опубликован. Какое крыло отступает и на сколько — оценка картографов OSM (высоты округлены до 5 м). На этажах 19–111 уровень каждого уступа уточнён по реестру DLD: это этаж, где меняется число квартир (26, 34, 43, 53, 64, 76, 87, 99); с высотами OSM это сходится в пределах 1–2 этажей. Ширина крыла (24 м) и глубина ячеек — допущение модели.</div><img class="planimg" style="margin-top:8px" src="plans/som_tiers.jpg" alt="Диаграмма SOM: ярусы башни и типовые формы этажей" loading="lazy"><div class="src">Диаграмма SOM из вашей папки: ярусы 0–27 и формы этажей на уровнях 7, 19, 43, 76, 99, 122, 124, 144, 156.</div></div>';
   h+='<div><h3>Высоты уровней</h3><table><tr><th>Уровень</th><th class="n">м</th><th>Источник</th></tr>'+m.anchors.slice(1).map(function(a){return '<tr><td>'+a.level+'</td><td class="n">'+num(a.m,1)+'</td><td>'+(a.url?link(a.url,a.what):esc(a.what))+'</td></tr>'}).join("")+'</table><div class="src">Между опорными отметками — линейная интерполяция. Поэтажные высоты не опубликованы.</div></div>';
-  h+='<div><h3>Раскладка квартир по крыльям</h3><div class="note"><b>Armani 9–16 — по документу.</b> Key plan Emaar с номерами 01–18 и стрелкой севера: восток → юг → запад по часовой стрелке, 01 у ядра на северной стороне восточного крыла.</div><div class="note warn" style="margin-top:6px"><b>Жилые этажи 19–107 — гипотеза.</b> Достоверно известно из реестра DLD: позиции идут группами по крыльям (на уровнях 35–37 три одинаковые четвёрки площадей, на 27–33 две четвёрки и восьмёрка, на 20–25 семёрка и две восьмёрки). Не доказано, с какого крыла начинается счёт. По умолчанию стоит запад → восток → юг: так получается, если верить массингу OSM в том, какое крыло короче на каждом ярусе. Вариант «как у Armani» (восток → юг → запад) тоже возможен; отдельные формулировки брокеров о видах поддерживают то один, то другой. Границы ячеек внутри крыла приблизительны. Один лист SPA с key plan любого жилого этажа закрыл бы вопрос.</div>'
-    +'<div class="form" style="margin-top:8px"><label>Первое крыло (позиция 01)<select id="lay-start">'+WN.map(function(w,i){return '<option value="'+i+'"'+(layout.start===i?" selected":"")+'>'+WRU[w]+'</option>'}).join("")+'</select></label><label>Направление нумерации<select id="lay-dir"><option value="1"'+(layout.dir===1?" selected":"")+'>по часовой стрелке</option><option value="-1"'+(layout.dir===-1?" selected":"")+'>против часовой</option></select></label></div><div class="src">Настройка хранится в этом браузере и применяется к жилым этажам 19–107 и выше; Armani 9–16 зафиксированы по key plan.</div></div>';
+  var vf=m.view_fit;
+  h+='<div><h3>Раскладка квартир по крыльям</h3><div class="note"><b>Armani 9–16 — по документу.</b> Key plan Emaar с номерами 01–18 и стрелкой севера: 01 у ядра на северной стороне восточного крыла, дальше по часовой стрелке (восток → юг → запад).</div>'
+    +'<div class="note warn" style="margin-top:6px"><b>Жилые этажи — реконструкция по фотографиям.</b> По ссылкам из ваших файлов открыты 92 объявления с известным номером квартиры; на фото из окон у '+(vf?vf.evidence.length:0)+' квартир уверенно опознан ориентир (чаша фонтана, Опера и Burj Park, Boulevard Plaza и Address Sky View, море). Для каждой зоны проверены все шесть вариантов «первое крыло × направление»: лучший вариант и число совпадений — в таблице. Вариант подбирался по этим же фото, независимой проверки нет; границы ячеек внутри крыла приблизительны.</div>'
+    +(vf?'<table style="margin-top:8px"><tr><th>Уровни</th><th>Первое крыло</th><th class="n">Совпало</th><th>Не сошлись</th></tr>'+m.layout_zones.map(function(z){var f=vf.zones[z.id]||{n:0,best_ok:0,best_miss:[]};return '<tr><td>'+esc(z.id)+'</td><td>'+esc(WRU[WN[z.start]])+'</td><td class="n">'+f.best_ok+' из '+f.n+'</td><td>'+esc((f.best_miss||[]).join(", ")||"—")+'</td></tr>'}).join("")+'</table><div class="src">Для уровней 76–107 фото почти нет: раскладка принята как в зоне 43–72 и подтверждена слабо. Позиции идут группами по крыльям и в реестре DLD: на уровнях 35–37 три одинаковые четвёрки площадей.</div>':'')
+    +'<div class="form" style="margin-top:8px">'+m.layout_zones.filter(function(z){return !z.fixed}).map(function(z){var cur=layoutOv[z.id]!=null?layoutOv[z.id]:z.start;return '<label>Первое крыло, ур. '+esc(z.id)+'<select class="lay" data-zone="'+esc(z.id)+'">'+WN.map(function(w,i){return '<option value="'+i+'"'+(cur===i?" selected":"")+'>'+WRU[w]+'</option>'}).join("")+'</select></label>'}).join("")+'</div><div class="src">Если по объекту знаете иначе — поменяйте здесь; настройка хранится в этом браузере.</div></div>';
   h+='<div><h3>Чего в модели нет</h3><div class="note">Планировок отдельных квартир с привязкой к номеру (кроме 10 листов Emaar для уровней 91, 104, 105 и каталога Bayut по площади); видов по каждой квартире; распределения номеров отеля по этажам; уровней 108–111 и технических этажей как юнитов; имён и контактов собственников — они намеренно не перенесены из ваших таблиц.</div></div>';
   h+='<div><h3>Сверка с вашими таблицами</h3><div>Сравнено площадей: '+num(m.broker_area_check.compared)+', расхождений больше 0,5 м²: '+num(m.broker_area_check.mismatch_gt_0_5_sqm)+' ('+m.broker_area_check.examples.map(function(e){return esc(e[0])}).join(", ")+').</div></div>';
   return h;
@@ -461,7 +478,7 @@ $("#pane").addEventListener("click",function(e){
 });
 $("#pane").addEventListener("submit",function(e){ if(e.target.id!=="sf") return; e.preventDefault(); var un=e.target.dataset.unit, price=Number($("#sf-price").value)||null;
   saveStock(un,{unit:un,price:price,status:$("#sf-status").value,note:$("#sf-note").value.slice(0,500),updated:new Date().toISOString()}).then(function(){var m=$("#sf-msg"); if(m) m.textContent="Сохранено";}).catch(function(){$("#sf-msg").textContent="Не сохранено: нет прав на запись в базу."}); });
-$("#pane").addEventListener("change",function(e){ if(e.target.id==="lay-start"||e.target.id==="lay-dir"){ layout={start:Number($("#lay-start").value),dir:Number($("#lay-dir").value)}; ls("bk_layout",layout); buildCells(); buildMesh(); markSel(); } });
+$("#pane").addEventListener("change",function(e){ if(e.target.classList.contains("lay")){ layoutOv[e.target.dataset.zone]=Number(e.target.value); ls("bk_layout2",layoutOv); buildCells(); buildMesh(); markSel(); } });
 function find(){ var v=$("#q").value.trim().toUpperCase(); if(!v) return; if(!select(v)){ if(L[v]&&L[v].k>=0){ var lv=L[v]; select(lv.units.length?lv.units[0]:"L"+lv.k); } else { state.tab="obj"; state.sel=null; markSel(); $("#pane").innerHTML='<div><h2>'+esc(v)+' нет в реестре</h2><p class="sub">В реестре DLD по башне нет юнита с таким номером. Формат: этаж + двузначная позиция, например 7802 или 10405. Уровня 108 как юнита в реестре нет.</p></div>'; } } }
 $("#go").addEventListener("click",find); $("#q").addEventListener("keydown",function(e){if(e.key==="Enter")find()});
 $("#mode").addEventListener("change",function(e){state.mode=e.target.value; paint(); render();});

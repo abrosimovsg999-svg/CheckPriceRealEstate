@@ -105,6 +105,17 @@ lost = sorted({str(l["unit"]) for l in ul} - set(U))
 check("Объявления из файлов брокера привязаны к юнитам реестра", True, "%d строк, %d юнитов с объявлением; номеров вне реестра: %s" % (
     len(ul), sum(1 for u in units if u.get("lst")), ", ".join(lost) or "нет"))
 
+# 8a. Объявления с видами: сверка с реестром и проверка раскладки по фото
+lv_units = [u for u in units if u.get("lv")]
+mis = sorted(u["u"] for u in lv_units if any(l.get("match") is False for l in u["lv"]))
+check("Объявления открыты и сверены с реестром по спальням и площади", len(lv_units) >= 80,
+      "%d квартир с объявлением; не сходятся с реестром и помечены в карточках: %s" % (len(lv_units), ", ".join(mis) or "нет"))
+vf = D["meta"].get("view_fit") or {"zones": {}, "evidence": []}
+zs = vf["zones"]
+ok_fit = all(zs[z["id"]]["best"] == "ESW"[z["start"]] + "+" for z in D["meta"]["layout_zones"] if z["id"] in zs and zs[z["id"]]["n"] >= 5)
+check("Раскладка по крыльям соответствует лучшему варианту по фото из окон", ok_fit,
+      "; ".join("ур. %s: %d из %d" % (k, v["best_ok"], v["n"]) for k, v in zs.items()) + " (зона 76–107 подтверждена слабо)")
+
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""
 for fn in glob.glob(os.path.join(ROOT, "site", "*")):

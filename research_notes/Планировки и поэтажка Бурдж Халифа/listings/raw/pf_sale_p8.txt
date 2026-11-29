@@ -1,0 +1,20 @@
+175133632|Apartment|4|4493|35000000|Penthouse | Above 100th Floor | Vacant
+159157281|Apartment|2|1868|7500000|High Floor 2 BR + Maid | Furnished | Fountain View
+159156683|Apartment|2|1888|6750000|Sun-Filled 2BR | Fountain View | Fully Furnished
+166524706|Apartment|2|1715|5500000|Full fountain view | Vacant | Spacious
+165056731|Apartment|2|2036|9000000|VACANT | IN DEMAND | ABOVE 95th Floor
+165046326|Apartment|3|2663|10500000|Above 95th Floor | IN DEMAND | DIFC Views
+165045059|Apartment|2|1639|4600000|2 bed + study | DIFC view | Spacious
+165044393|Apartment|2|1778|6250000|No pillar | Panoramic views | Type F
+165043624|Apartment|3|2333|8300000|Panoramic views| In demand layout| one lift access
+166552396|Apartment|1|1378|3750000|1BR + Study |Partial Sea View | Rare Layout
+168349555|Apartment|2|1778|7999999|Full Fountain View | Panoramic Views | Type F
+168347703|Apartment|2|1716|5999999|Full Fountain View | Fully Upgraded | Vacant
+165590245|Apartment|2|1887|26000000|4 Bedrooms | Brand New Luxury Renovation | Vacant
+145970554|Apartment|2|1716|4914000|High Floor | Spacious 2 Bed | Rented
+161888780|Apartment|1|1102|3300000|Stunning Full Fountain View | Large Layout
+179163639|Apartment|4|4493|52000000|Below Market Price I Penthouse Furnished I Vacant
+144629079|Apartment|2|1888|5750000|Exclusive | 2 Bed D-Type | Opera View | Vacant
+155997187|Apartment|1|1378|3400000|Desirable layout | Spacious | Study area
+155555622|Apartment|2|1639|5500000|FULLY Upgraded | Brand New | TURNKEY
+142850282|Apartment|1|1096|2900000|Lake view | Generous Space | Rented

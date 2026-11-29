@@ -162,6 +162,14 @@ def main():
             armani_plate = {k: p.get(k) for k in ("numbering_direction", "orientation_note", "sources", "units_per_floor_basis")}
 
     pimg = json.load(open(os.path.join(ROOT, "build", "plan_images.json")))
+    # объявления с видами (собраны по ссылкам из файлов брокера) и проверка раскладки по фото
+    lres = collections.defaultdict(list)
+    for fn in sorted(glob.glob(os.path.join(RN, "listings", "result*.json"))):
+        for r in json.load(open(fn, encoding="utf-8")):
+            lres[str(r["unit"])].append(r)
+    vf_path = os.path.join(RN, "listings", "view_fit.json")
+    vfit = json.load(open(vf_path, encoding="utf-8")) if os.path.exists(vf_path) else None
+    sect = {e["unit"]: e["sector"] for e in vfit["evidence"]} if vfit else {}
     units, specials = [], []
     area_checks = []
     for x in tower:
@@ -220,6 +228,15 @@ def main():
                     u["bk_sqm"] = b["area_sqm"]
         if un in lst:
             u["lst"] = lst[un]
+        if un in lres:
+            u["lv"] = [{"url": r["url"], "ok": bool(r.get("fetched")), "live": r.get("live"), "title": r.get("title"),
+                        "deal": r.get("deal"), "aed": r.get("price_aed") if isinstance(r.get("price_aed"), (int, float)) else None,
+                        "sqft": r.get("size_sqft") if isinstance(r.get("size_sqft"), (int, float)) else None,
+                        "views": [str(v)[:160] for v in (r.get("view_phrases") or [])[:4]], "vf": r.get("view_field"),
+                        "photo": r.get("photo_view_observation"), "furn": r.get("furnishing"), "occ": r.get("occupancy"),
+                        "match": r.get("matches_registry")} for r in lres[un]]
+        if un in sect:
+            u["vs"] = sect[un]
         units.append(u)
         if f in lv:
             lv[f]["units"].append(un)
@@ -273,6 +290,13 @@ def main():
                 {"t": "CTBUH Skyscraper Center: 828 м, 163 этажа", "u": "https://www.skyscrapercenter.com/building/burj-khalifa/3"},
             ],
             "armani_plate": armani_plate,
+            "view_fit": vfit,
+            "layout_zones": [
+                {"id": "9-16", "from": 0, "to": 18, "start": 0, "fixed": True, "basis": "key plan Emaar с номерами сьютов и стрелкой севера"},
+                {"id": "19-37", "from": 19, "to": 42, "start": 2, "basis": "фото из окон в объявлениях + группы площадей в реестре DLD"},
+                {"id": "43-72", "from": 43, "to": 75, "start": 1, "basis": "фото из окон в объявлениях"},
+                {"id": "76-107", "from": 76, "to": 163, "start": 1, "basis": "по аналогии с зоной 43–72; своих фото почти нет"},
+            ],
             "service_charges": [{"group": c["property_group"], "usage": c["usage"], "year": c["year"], "aed_sqft": c["total_aed_per_sqft"]}
                                 for c in charges],
             "service_charges_src": "https://dubailand.gov.ae/en/eservices/service-charge-index-overview/",

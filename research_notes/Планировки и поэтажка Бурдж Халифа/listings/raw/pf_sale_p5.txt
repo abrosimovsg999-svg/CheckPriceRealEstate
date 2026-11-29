@@ -1,0 +1,17 @@
+159153985|Apartment|2|1639|4700000|Vacant | Multiple Options | Full Sea View
+161879200|Apartment|2|1639|4950000|Genuine Resale | Study Room | Opera View | Rented
+156936575|Apartment|2|2038|5900000|Vacant | High Floor | Ample Storage | Spacious
+176005074|Apartment|2|1778|6249000|Enhanced Type F | Panoramic Sea & Fountain Views
+153756097|Apartment|2|1887|6250000|Panoramic Full Fountain View | Vacant Apt
+153311245|Apartment|2|1428|5150000|Fountain View | Ample Storage | Multiple Options
+153297536|Apartment|4|4492|35000000|Fully Upgraded | Fountain and Sea View | Vacant
+149539679|Apartment|2|1715|5500000|Full Fountain View | Vacant | Walk in Closet
+147332442|Apartment|1|1102|3200000|Built In Storage | Vacant | Opera and Lake View
+178709597|Apartment|1|1405|4100000|High Floor | DIFC View | Trophy Asset
+175103711|Apartment|2|2056|5300000|Unfurnished | Type 2G | Well Maintained Unit
+159655794|Penthouse|2|2358|16999999|Elite Sky Living | 2BR Penthouse | Burj Khalifa
+172867672|Apartment|3|2332|8200000|Furnished Home | Maid Room | Family Living
+126120155|Apartment|3|2333|7600000|Exclusive | Best Price | Great Condition
+165059167|Apartment|2|2203|7700000|Largest Layout | Maid's | Sea View | Exclusive
+174219076|Apartment|2|1639|5299999|Burj Khalifa / 2 BR / Stunning View / DIFC View
+158719465|Apartment|1|1133|3400000|Burj Khalifa | Fully Furnished 1BR | Multiple Opti

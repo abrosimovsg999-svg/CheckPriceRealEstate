@@ -1,0 +1,16 @@
+128830147|Apartment|1|826|3650000|Single Lift Access | Fountain View | Renovated
+169272873|Apartment|2|1715|5500000|Full Fountain View | High Floor | Spacious Layout
+175096936|Apartment|Studio|548|2350000|Move-in ready | Vacant | Furnished | DIFC View
+168807346|Apartment|2|2056|5500000|DIFC View | Spacious Layout | Maid's Room
+161441137|Apartment|2|1778|6450000|Type F I Vacant on Transfer | No Pillar I Vastu
+176032476|Apartment|1|1148|3650000|Prime Location | High Floor | Downtown Views
+173323236|Apartment|1|986|3000000|Opera View | Spacious 1 BR | Fully Furnished
+145965613|Apartment|2|2053|6000000|Type H - Vacant - Panoramic
+161861618|Apartment|2|1639|6500000|Luxe Apt plus Study Room | Vacant | Fountain View
+161861613|Apartment|3|2333|8500000|Exclusive Apt plus Maids Room | Furnished | Vacant
+177353425|Apartment|2|1716|5599999|Most Affordable | Luxurious | Fountain View
+169736799|Apartment|2|2056|5500000|One Elevator | Maids | Vacant | DIFC & Sea View
+169736792|Apartment|1|985|3149888|Branded | ARMANI Residence | Furnished | Serviced
+161401779|Apartment|2|2057|11950000|Fully Renovated | Rare High Ceiling | Vacant
+161400307|Apartment|4|3941|26500000|Luxury Living | Custom Built | Fully Upgraded
+160530485|Apartment|2|1639|4600000|Ready to Move in | Study Room | Walk in Closet

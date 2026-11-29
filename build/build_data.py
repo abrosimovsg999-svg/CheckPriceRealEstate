@@ -262,7 +262,7 @@ def main():
     market = []
     mc_path = os.path.join(RN, "listings", "market_cards.json")
     mres = {}
-    for fn in sorted(glob.glob(os.path.join(RN, "listings", "mresult*.json"))):
+    for fn in sorted(glob.glob(os.path.join(RN, "listings", "[mp]result*.json"))):
         for r in json.load(open(fn, encoding="utf-8")):
             mres[r["id"]] = r
     flat_sq = collections.defaultdict(list)

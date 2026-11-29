@@ -96,10 +96,11 @@ sqft_idx = collections.defaultdict(list)
 for u in D["units"]:
     if u["kind"] == "flat": sqft_idx[u["sqft"]].append(u)
 mev, seen = [], set()
-for fn in sorted(glob.glob(os.path.join(RN, "listings", "mresult*.json"))):
+EXCLUDE = {"m588", "m543", "m375", "m352"}   # фото другого здания, ИИ-рендеры, чужие проекты
+for fn in sorted(glob.glob(os.path.join(RN, "listings", "[mp]result*.json"))):
     for r in json.load(open(fn, encoding="utf-8")):
         sec = r.get("photo_sector")
-        if sec not in SECT or r.get("photo_confidence") not in ("high", "medium") or r["id"] not in mk: continue
+        if sec not in SECT or r.get("photo_confidence") not in ("high", "medium") or r["id"] not in mk or r["id"] in EXCLUDE: continue
         sq = round(mk[r["id"]]["size_sqft"] if "size_sqft" in mk[r["id"]] else mk[r["id"]]["sqft"])
         cands = [u for k in (sq - 1, sq, sq + 1) for u in sqft_idx.get(k, [])]
         if not cands: continue

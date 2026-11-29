@@ -140,10 +140,18 @@ if os.path.exists(cpath):
     L = {l["t"]: l for l in C["labels"] + C["far"]}
     sect = (vf.get("sectors") or {})
     def inr(b, s): return s["from"] <= b <= s["to"] if s["from"] <= s["to"] else (b >= s["from"] or b <= s["to"])
-    pairs = [("Dubai Fountain", "FOUNT"), ("Souk Al Bahar", "FOUNT"), ("Dubai Opera", "OPERA"), ("Burj Park", "FOUNT"), ("Boulevard Plaza", "BLVD"), ("Море (Персидский залив)", "SEA")]
+    pairs = [("Dubai Fountain", "FOUNT"), ("Souk Al Bahar", "FOUNT"), ("Dubai Opera", "OPERA"), ("Burj Park", "FOUNT"), ("Boulevard Plaza", "BLVD"), ("Море", "SEA")]
     bad = [n for n, s in pairs if n in L and s in sect and not inr(L[n]["b"], sect[s])]
     check("Ориентиры на карте OSM лежат в тех секторах, которые использовались при разборе фото", not bad and all(n in L for n, _ in pairs),
           "; ".join("%s %d° / %d м" % (n, L[n]["b"], L[n]["d"]) for n, _ in pairs if n in L) + ("; вне сектора: " + ", ".join(bad) if bad else ""))
+
+    ms = sorted((C.get("metro") or {}).get("stations", []), key=lambda x: x["d"])
+    metro = [x for x in ms if x["kind"] == "метро"]
+    check("Метро и школы рядом взяты из OpenStreetMap с расстоянием по прямой", bool(metro) and metro[0]["d"] < 1500 and len(C.get("schools", [])) > 5,
+          "ближайшая станция метро: %s, %d м; учебных заведений в радиусе 4 км: %d" % (metro[0]["t"] if metro else "нет", metro[0]["d"] if metro else -1, len(C.get("schools", []))))
+    bx = C["box"]
+    check("Карта охватывает Дубай от Marina до аэропорта, море собрано по береговой линии", len(C.get("sea", [])) >= 1 and (bx[2] - bx[0]) > 30000 and len(C.get("islands", [])) > 50,
+          "кадр %.0f × %.0f км, островов %d, зданий %d (из них с высотой из OSM %d)" % ((bx[2] - bx[0]) / 1000, (bx[3] - bx[1]) / 1000, len(C["islands"]), len(C["buildings"]), sum(1 for b in C["buildings"] if not b["e"])))
 
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""

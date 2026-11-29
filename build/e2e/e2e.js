@@ -34,6 +34,8 @@ const {chromium}=require('playwright');
   ok('Район вокруг башни загружен из OpenStreetMap',cx.w>5&&cx.b>300&&cx.l.includes('Dubai Fountain')&&cx.l.includes('Dubai Opera'),`${cx.b} зданий, ${cx.w} водных контуров, ${cx.l.length} подписанных ориентиров`);
   const sea=await p.evaluate(async()=>{const c=await (await fetch('context.json')).json(); const f=c.far.find(x=>x.t.indexOf('Море')===0); return {n:(c.sea||[]).length,b:f&&f.b,d:f&&f.d}});
   ok('Море нарисовано по береговой линии OSM и лежит к северо-западу',sea.n>0&&sea.b>270&&sea.b<330&&sea.d>2500&&sea.d<4500,`${sea.n} полигона моря; ближайший открытый берег ${sea.d} м, азимут ${sea.b}°`);
+  await p.click('[data-tab=near]'); await p.waitForTimeout(150); const nr=await p.evaluate(()=>({rows:document.querySelectorAll('#pane tr[data-poi]').length,txt:document.querySelector('#pane').innerText})); await p.click('#pane tr[data-poi]'); await p.waitForTimeout(200);
+  ok('Вкладка «Рядом»: метро, школы и ориентиры с расстояниями',nr.rows>20&&/Burj Khalifa \/ Dubai Mall/.test(nr.txt)&&!/Персидский/.test(nr.txt),`${nr.rows} строк; клик по строке поворачивает вид`);
   await p.evaluate(()=>window.__bk.select('9603')); await p.click('#bwin'); await p.waitForTimeout(300); await p.click('#barea'); await p.waitForTimeout(300); await p.click('#breset');
   ok('Кнопки «Вид из окна» и «Район и море» работают без ошибок',errs.length===0,'камера переставлена, ошибок в консоли нет');
   ok('Нет ошибок в консоли и незагруженных файлов',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');

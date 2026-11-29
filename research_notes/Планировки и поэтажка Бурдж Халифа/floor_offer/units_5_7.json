@@ -1,0 +1,367 @@
+{
+ "units": [
+  {
+   "unit_folder": "Unit_05",
+   "type_label": "3 Bedroom + Maids room (ghost text: Type C)",
+   "total_area_sqft": 2728,
+   "total_area_sqm": null,
+   "printed_unit_number": "Unit No 05",
+   "floor_number": null,
+   "key_plan": {
+    "present": false,
+    "description": "No key plan on the sheet; right 18% of image is a decorative curtain photo.",
+    "north_arrow": "none",
+    "highlighted_position": "n/a"
+   },
+   "geometry_notes": "Plan drawn rotated: long axis runs top-left to bottom-right. Big convex curved glazed arc on the right/east side of the drawing from top tip (dining, narrow pointed end at top-left) sweeping down through living and Bedroom 3; at bottom right a flat/angled straight glazed segment (Bedroom 2, master bedroom, en-suite) angling out to the SE. Core/entrance side is the left/west edge: kitchen, maid's room, ENT LOBBY door at left-centre, powder room stub projecting SW. Fan/wedge shape, curved front plus short flat side - consistent with a wing end. No wing labels, no compass. Mirroring cannot be determined without a key plan. Faint ghost caption text (Type C 2728 SQF) barely legible.",
+   "rooms": [
+    {
+     "name": "DINING",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "LIVING",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "KITCHEN",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "D/W",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "MAID'S ROOM",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "READING",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "ENT LOBBY",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "BEDROOM 3",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "EN SUITE (x3)",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "BEDROOM 2",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "POWDER ROOM",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "W/D",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "MASTER BEDROOM",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "WALK IN",
+     "area_sqm": null,
+     "dimensions": null
+    }
+   ],
+   "rooms_note": "No room dimensions printed on this plan, only names.",
+   "photos": [
+    {
+     "file": "Unit_05_Photo_01_4K.jpg",
+     "what_visible": "Living/dining space, round column, curved glass at right; only steep downward haze/tower tops through glass, nothing identifiable.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "living room",
+     "facade_part": "curved glazing (right side)"
+    },
+    {
+     "file": "Unit_05_Photo_02_4K.jpg",
+     "what_visible": "Corner of a bedroom with flat glass: DIFC/Sheikh Zayed Road towers, long boulevard of towers, green parks and low-rise to far haze. High, hazy.",
+     "sector": "BLVD",
+     "confidence": "medium",
+     "room": "bedroom (flat-side corner)",
+     "facade_part": "flat angled glazing"
+    },
+    {
+     "file": "Unit_05_Photo_03_4K.jpg",
+     "what_visible": "Aerial through glass: Sheikh Zayed Road interchange, DIFC / Sheikh Zayed skyline, Emaar Boulevard-area towers and Address Downtown (gold, lower right), Boulevard Plaza-type twin towers upper right, villas/low-rise beyond. Very high, hazy.",
+     "sector": "BLVD",
+     "confidence": "high",
+     "room": "unknown (pane photo)",
+     "facade_part": "unknown"
+    },
+    {
+     "file": "Unit_05_Photo_04_4K.jpg",
+     "what_visible": "Bedroom with 3-panel curved glass; DIFC/Sheikh Zayed Road towers, twin-mast tower, green low-rise and Zabeel/desert flats at right.",
+     "sector": "BLVD",
+     "confidence": "medium",
+     "room": "bedroom 3 (curved glass)",
+     "facade_part": "curved glazing"
+    },
+    {
+     "file": "Unit_05_Photo_05_4K.jpg",
+     "what_visible": "Bedroom interior with wardrobe; window sliver at far right shows only city far below.",
+     "sector": "NONE",
+     "confidence": "low",
+     "room": "bedroom",
+     "facade_part": "flat glass at right edge"
+    },
+    {
+     "file": "Unit_05_Photo_06_4K.jpg",
+     "what_visible": "Empty bedroom, corner window: hazy flat low-rise city to the horizon, a coastline/creek-like line in haze, a tower top below.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "bedroom (flat-side corner)",
+     "facade_part": "flat angled glazing"
+    },
+    {
+     "file": "Unit_05_Photo_07_4K.jpg",
+     "what_visible": "Bedroom interior with large wardrobe wall and corridor door.",
+     "sector": "NONE",
+     "confidence": "high",
+     "room": "bedroom",
+     "facade_part": "none"
+    }
+   ],
+   "floor_number_note": "Not shown on plan, filenames or photos"
+  },
+  {
+   "unit_folder": "Unit_06",
+   "type_label": "2 Bedroom + Maids room (ghost text partly legible, maybe Type L)",
+   "total_area_sqft": 2033,
+   "total_area_sqm": null,
+   "printed_unit_number": "Unit No 06",
+   "floor_number": null,
+   "key_plan": {
+    "present": false,
+    "description": "No key plan; right strip is curtain image.",
+    "north_arrow": "none",
+    "highlighted_position": "n/a"
+   },
+   "geometry_notes": "Drawn as a quarter-disc: big convex curved glazed arc on the upper-left/west side from top tip (near centre-top, small flat facet at top-right with bedroom 2 walk-in) down to the bottom-left (master bedroom). Straight core/entrance side on the right and bottom: ENT LOBBY at bottom centre-right, powder room, maid's room, kitchen, bedroom 2 and en suite on right. Stepped notch on right (service area). Overall a wing 'nose' with a wide curved face and only a tiny flat facet. No wing labels, no compass; mirroring undeterminable.",
+   "rooms": [
+    {
+     "name": "DINING",
+     "area_sqm": null,
+     "dimensions": "4.6M X 3.7M"
+    },
+    {
+     "name": "LIVING",
+     "area_sqm": null,
+     "dimensions": "6.7M X 4.4M"
+    },
+    {
+     "name": "KITCHEN",
+     "area_sqm": null,
+     "dimensions": "2.5M X 5.4M"
+    },
+    {
+     "name": "BEDROOM 2",
+     "area_sqm": null,
+     "dimensions": "4.6M X 3.6M"
+    },
+    {
+     "name": "WALK IN",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "EN SUITE (bed 2)",
+     "area_sqm": null,
+     "dimensions": "3.0M X 2.1M"
+    },
+    {
+     "name": "W.C",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "MAID'S ROOM",
+     "area_sqm": null,
+     "dimensions": "2.4M X 1.7M"
+    },
+    {
+     "name": "POWDER ROOM",
+     "area_sqm": null,
+     "dimensions": "2.5M X 1.8M"
+    },
+    {
+     "name": "MASTER BEDROOM",
+     "area_sqm": null,
+     "dimensions": "4.5M X 3.8M"
+    },
+    {
+     "name": "EN SUITE (master)",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "ENT LOBBY",
+     "area_sqm": null,
+     "dimensions": null
+    }
+   ],
+   "photos": [
+    {
+     "file": "Unit_06_Photo_01_4K.jpg",
+     "what_visible": "Kitchen and living along a long curved glass wall; only hazy downward view of towers through glass.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "kitchen / living",
+     "facade_part": "curved glazing"
+    },
+    {
+     "file": "Unit_06_Photo_02_4K.jpg",
+     "what_visible": "Living room, two window groups: right shows DIFC/Sheikh Zayed skyline with twin-mast tower; left shows flat hazy low-rise city and desert/coast far away.",
+     "sector": "BLVD",
+     "confidence": "medium",
+     "room": "living room",
+     "facade_part": "curved glazing (arc)"
+    },
+    {
+     "file": "Unit_06_Photo_03_4K.jpg",
+     "what_visible": "Steep aerial: Dubai Mall roof and Burj shadow, Dubai Fountain lake (turquoise), Souk Al Bahar / Old Town (right), Address Downtown (right, white), Address Dubai Mall (gold, left), Boulevard Plaza twins (left), Opera District towers (centre-right), Business Bay canal and desert beyond.",
+     "sector": "FOUNT",
+     "confidence": "high",
+     "room": "unknown (pane photo)",
+     "facade_part": "unknown"
+    },
+    {
+     "file": "Unit_06_Photo_04_4K.jpg",
+     "what_visible": "Bedroom with curved glazing on left; looking down to Old Town low-rise, green park, Downtown streets, flat land to coast in haze.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "master bedroom?",
+     "facade_part": "curved glazing (arc end)"
+    },
+    {
+     "file": "Unit_06_Photo_05_4K.jpg",
+     "what_visible": "Living room looking along the curve; window shows hazy flat land and a tower roof far below, canal/desert direction possible.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "living room",
+     "facade_part": "curved glazing"
+    },
+    {
+     "file": "Unit_06_Photo_06_4K.jpg",
+     "what_visible": "Living/kitchen with round column; window at left edge shows only downward tower tops.",
+     "sector": "NONE",
+     "confidence": "medium",
+     "room": "living / kitchen",
+     "facade_part": "curved glazing at edge"
+    },
+    {
+     "file": "Unit_06_Photo_07_4K.jpg",
+     "what_visible": "Kitchen with glass on far wall and living area at left; hazy flat city to horizon with tall tower in far distance.",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "kitchen / living",
+     "facade_part": "curved glazing"
+    }
+   ],
+   "floor_number_note": "Not shown on plan, filenames or photos"
+  },
+  {
+   "unit_folder": "Unit_07",
+   "type_label": "2 Bedroom + Maids room (ghost text: Type M)",
+   "total_area_sqft": 1868,
+   "total_area_sqm": null,
+   "printed_unit_number": "Unit No 07",
+   "floor_number": null,
+   "key_plan": {
+    "present": false,
+    "description": "No key plan; right strip is curtain image.",
+    "north_arrow": "none",
+    "highlighted_position": "n/a"
+   },
+   "geometry_notes": "Plan is a sharp narrow wedge pointing to the top-right: long convex curved glazed arc along the right side from the apex (top, dining) down to bedroom 2; below it a flat angled glazed edge at lower right (master bedroom) separated by a small notch. Core/entrance on the left: ENT LOBBY door upper left, powder room, kitchen, stepped service area, maid's room and W.C at the lower left. Wing tip = the pointed apex with dining/living. No compass, no wing labels. Mirroring undeterminable.",
+   "rooms": [
+    {
+     "name": "DINNING (sic)",
+     "area_sqm": null,
+     "dimensions": "5.3M X 3.1M"
+    },
+    {
+     "name": "LIVING",
+     "area_sqm": null,
+     "dimensions": "5.8M X 5.4M"
+    },
+    {
+     "name": "KITCHEN",
+     "area_sqm": null,
+     "dimensions": "2.5M X 3.6M"
+    },
+    {
+     "name": "POWDER ROOM",
+     "area_sqm": null,
+     "dimensions": "1.8M X 2.4M"
+    },
+    {
+     "name": "EN SUITE (bed 2)",
+     "area_sqm": null,
+     "dimensions": "1.7M X 2.4M"
+    },
+    {
+     "name": "BEDROOM 2",
+     "area_sqm": null,
+     "dimensions": "3.6M X 3.6M"
+    },
+    {
+     "name": "WALK IN",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "MAID'S ROOM",
+     "area_sqm": null,
+     "dimensions": "2.5M X 2.8M"
+    },
+    {
+     "name": "W.C",
+     "area_sqm": null,
+     "dimensions": null
+    },
+    {
+     "name": "MASTER BEDROOM",
+     "area_sqm": null,
+     "dimensions": "4.9M X 4.7M"
+    },
+    {
+     "name": "EN SUITE (master)",
+     "area_sqm": null,
+     "dimensions": "2.6M X 3.8M"
+    },
+    {
+     "name": "ENT LOBBY",
+     "area_sqm": null,
+     "dimensions": null
+    }
+   ],
+   "photos": [],
+   "photos_note": "The Unit_07 Drive folder contains only the floor plan (no photos).",
+   "floor_number_note": "Not shown on plan, filenames or photos"
+  }
+ ]
+}

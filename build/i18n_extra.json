@@ -1,0 +1,22 @@
+{
+"У каждого юнита реестра есть своя ячейка в 3D": "Every registry unit has its own cell in 3D",
+"Каждый надземный уровень G–163 нарисован": "Every above-ground level G–163 is drawn",
+"Клик по модели открывает карточку именно этого юнита или уровня": "Clicking the model opens the card of that exact unit or level",
+"Карточка каждого из юнитов показывает его номер и площадь из реестра": "Each unit card shows its number and registry area",
+"Несуществующий номер (10803) не выдумывается": "A non-existent number (10803) is not invented",
+"Сток: юнит добавляется, виден в списке и убирается": "Stock: a unit can be added, listed and removed",
+"Ползунки сдвига вида вверх-вниз и влево-вправо работают": "View sliders (up/down, left/right) work",
+"Район вокруг башни загружен из OpenStreetMap": "District around the tower is loaded from OpenStreetMap",
+"Море нарисовано по береговой линии OSM и лежит к северо-западу": "The sea is drawn from the OSM coastline and lies to the north-west",
+"Вкладка «Рядом»: метро, школы и ориентиры с расстояниями": "Nearby tab: metro, schools and landmarks with distances",
+"Кнопки «Вид из окна» и «Район и море» работают без ошибок": "“Window view” and “District” buttons work without errors",
+"Суммы показаны в дирхамах и долларах (1 USD = 3,6725 AED)": "Amounts are shown in dirhams and dollars (1 USD = 3.6725 AED)",
+"Английская версия: интерфейс и карточки полностью на английском": "English version: interface and cards are fully in English",
+"Освещение сцены переключается: авто, день, ночь": "Scene lighting switches: auto, day, night",
+"Нет ошибок в консоли и незагруженных файлов": "No console errors or failed files",
+"Метро и школы рядом взяты из OpenStreetMap с расстоянием по прямой": "Nearby metro and schools come from OpenStreetMap with straight-line distance",
+"Карта охватывает Дубай от Marina до аэропорта, море собрано по береговой линии": "The map covers Dubai from the Marina to the airport; the sea is built from the coastline",
+"Вёрстка 400px, тема light: без горизонтальной прокрутки": "Layout at 400px, light theme: no horizontal scroll",
+"Вёрстка 400px, тема dark: без горизонтальной прокрутки": "Layout at 400px, dark theme: no horizontal scroll",
+"Вёрстка 1440px, тема dark: без горизонтальной прокрутки": "Layout at 1440px, dark theme: no horizontal scroll"
+}

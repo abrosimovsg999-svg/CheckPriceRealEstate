@@ -320,6 +320,12 @@ def main():
                 {"t": "CTBUH Skyscraper Center: 828 м, 163 этажа", "u": "https://www.skyscrapercenter.com/building/burj-khalifa/3"},
             ],
             "armani_plate": armani_plate,
+            # Сведения приложения Dubai REST (DLD) по проекту 1462 — со скриншотов брокера; сейчас в приложении этих экранов нет
+            "dld_rest": {"project_no": 1462, "name": "Burj Khalifa Towers", "status": "Finished", "area_sqm": 332636.57, "units": 1080,
+                         "registered": "26-01-2014", "started": "01-01-2004", "completion": "01-01-2012",
+                         "commercial": 40, "residential": 1040, "beds": {"0": 28, "1": 362, "2": 515, "3": 109, "4": 24, "5": 2},
+                         "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)", "manager_no": "556074"},
+            "usd_rate": 3.6725,
             "view_fit": vfit,
             "layout_zones": [
                 {"id": "9-16", "from": 0, "to": 18, "start": 0, "fixed": True, "basis": "key plan Emaar с номерами сьютов и стрелкой севера"},

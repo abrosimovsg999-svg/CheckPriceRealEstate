@@ -3,7 +3,8 @@ const {chromium}=require('playwright');
 (async()=>{
   const out=[]; const ok=(n,c,r)=>{out.push({name:n,ok:!!c,result:String(r)}); console.log((c?'OK   ':'FAIL ')+n+' — '+r)};
   const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const p=await b.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+  const ctxRu=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1}); await ctxRu.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"');localStorage.setItem('bk_sky','"day"')}catch(e){}});
+  const p=await ctxRu.newPage();
   const errs=[]; p.on('console',m=>{if(m.type()==='error')errs.push(m.text())}); p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('requestfailed',r=>errs.push('REQ '+r.url()));
   await p.goto('http://localhost:8765/_preview.html'); await p.waitForTimeout(3500);
   const s=await p.evaluate(()=>{const k=window.__bk; const uc=k.cells.filter(c=>c.unit); const bad=uc.filter(c=>!(c.vn>0)||c.pts.length<2||c.pts.some(q=>!isFinite(q.x)||!isFinite(q.y)));
@@ -38,9 +39,21 @@ const {chromium}=require('playwright');
   ok('Вкладка «Рядом»: метро, школы и ориентиры с расстояниями',nr.rows>20&&/Burj Khalifa \/ Dubai Mall/.test(nr.txt)&&!/Персидский/.test(nr.txt),`${nr.rows} строк; клик по строке поворачивает вид`);
   await p.evaluate(()=>window.__bk.select('9603')); await p.click('#bwin'); await p.waitForTimeout(300); await p.click('#barea'); await p.waitForTimeout(300); await p.click('#breset');
   ok('Кнопки «Вид из окна» и «Район и море» работают без ошибок',errs.length===0,'камера переставлена, ошибок в консоли нет');
+  // деньги: дирхамы и доллары
+  await p.evaluate(()=>window.__bk.select('7802')); await p.waitForTimeout(200); const usdTxt=await p.innerText('#pane');
+  ok('Суммы показаны в дирхамах и долларах (1 USD = 3,6725 AED)',/AED\/sq ft \(\$15[.,]97/.test(usdTxt)&&/\$32\s?510|\$32,509|\$32\s?509/.test(usdTxt.replace(/[\u00a0\u202f]/g,' ')),'service charge 58,64 AED/sq ft → $15,97; годовая сумма пересчитана');
+  // английская версия: ни одной русской строки
+  await p.click('#blang'); await p.waitForTimeout(400); const cyr=/[А-Яа-яЁё]{3,}/; let left=[];
+  for(const u of ['7802','905','13301','9003','L73']){ await p.evaluate(x=>window.__bk.select(x),u); await p.waitForTimeout(120); const t=await p.evaluate(()=>document.querySelector('.bar').innerText+' '+document.querySelector('.stagebtns').innerText+' '+document.querySelector('#legend').innerText+' '+document.querySelector('.tabs').innerText+' '+document.querySelector('#pane').innerText); const m=t.match(cyr); if(m) left.push(u+':'+m[0]); }
+  for(const t of ['floors','market','stock','near','src']){ await p.click(`[data-tab=${t}]`); await p.waitForTimeout(120); const m=(await p.innerText('#pane')).match(cyr); if(m) left.push(t+':'+m[0]); }
+  ok('Английская версия: интерфейс и карточки полностью на английском',left.length===0,left.length?left.join(', '):'5 карточек и 5 вкладок без русского текста');
+  await p.click('#blang'); await p.waitForTimeout(300);
+  // день / ночь
+  await p.click('#bsky'); await p.waitForTimeout(200); const s1=await p.innerText('#bsky'); await p.click('#bsky'); await p.waitForTimeout(300); const s2=await p.innerText('#bsky'); await p.click('#bsky'); await p.waitForTimeout(200); await p.click('#bsky');
+  ok('Освещение сцены переключается: авто, день, ночь',/Ночь/.test(s1)&&/Авто/.test(s2)&&errs.length===0,`День → ${s1} → ${s2}`);
   ok('Нет ошибок в консоли и незагруженных файлов',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');
   await p.screenshot({path:'final_light.png'});
-  for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const q=await b.newPage({viewport:{width:w,height:h},colorScheme:cs}); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500); await q.evaluate(()=>window.__bk.select('905'));
+  for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const cq=await b.newContext({viewport:{width:w,height:h},colorScheme:cs}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"')}catch(e){}}); const q=await cq.newPage(); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500); await q.evaluate(()=>window.__bk.select('905'));
     const sw=await q.evaluate(()=>document.documentElement.scrollWidth); ok(`Вёрстка ${w}px, тема ${cs}: без горизонтальной прокрутки`,sw<=w,`ширина страницы ${sw}px`); await q.close(); }
   require('fs').writeFileSync('e2e.json',JSON.stringify(out));
   await b.close();

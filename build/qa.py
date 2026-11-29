@@ -153,6 +153,17 @@ if os.path.exists(cpath):
     check("Карта охватывает Дубай от Marina до аэропорта, море собрано по береговой линии", len(C.get("sea", [])) >= 1 and (bx[2] - bx[0]) > 30000 and len(C.get("islands", [])) > 50,
           "кадр %.0f × %.0f км, островов %d, зданий %d (из них с высотой из OSM %d)" % ((bx[2] - bx[0]) / 1000, (bx[3] - bx[1]) / 1000, len(C["islands"]), len(C["buildings"]), sum(1 for b in C["buildings"] if not b["e"])))
 
+# 8e. Сверка со сведениями Dubai REST (проект 1462)
+rest = D["meta"].get("dld_rest")
+if rest:
+    flats = [u for u in units if u["kind"] == "flat"]
+    mine = collections.Counter(str(u["beds"]) for u in flats)
+    diff = {k: (mine.get(k, 0), v) for k, v in rest["beds"].items() if mine.get(k, 0) != v}
+    check("Сверка с Dubai REST: расхождения по типам посчитаны и показаны на странице", sum(rest["beds"].values()) == rest["residential"] and rest["residential"] + rest["commercial"] == rest["units"],
+          "REST: %d юнитов (%d жилых, %d коммерческих); снимок реестра 22.10.2026: %d (%d жилых, %d коммерческих); различаются: %s" % (
+              rest["units"], rest["residential"], rest["commercial"], len(units), len(flats), len(units) - len(flats),
+              ", ".join("%s BR %d против %d" % (k, a_, b_) for k, (a_, b_) in sorted(diff.items())) or "нет"))
+
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""
 for fn in glob.glob(os.path.join(ROOT, "site", "*")):

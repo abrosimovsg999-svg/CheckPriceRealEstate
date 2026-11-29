@@ -1,0 +1,633 @@
+<title>Поэтажная модель Burj Khalifa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+/* Макет: одна рабочая поверхность. Слева башня (3D), справа карточка выбранного этажа или юнита. */
+:root{
+  --surface:#f5f1ea; --raised:#ffffff; --tint:#ece3d4; --line:#ddd3c4;
+  --ink:#111111; --muted:#6b635a; --mocha:#6b4f3a; --on-mocha:#f5f1ea; --champagne:#c9b08a;
+  --ok:#3f7350; --warn:#8a5a1c; --scene:#e9e2d6; --ground:#ddd3c4; --water:#9fbcc2; --sea:#7fa6b3; --sand:#e6d6a8; --golf:#a9bd8a; --tree:#6f8f52; --metro:#b0413e; --park:#bfc7a2; --road:#a59c8f; --bld:#c9bfae;
+  --sans:Montserrat,"Helvetica Neue",Arial,sans-serif; --serif:"Playfair Display",Georgia,serif;
+  --r-sm:4px; --r-md:8px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --surface:#111111; --raised:#1b1917; --tint:#2a241c; --line:#2e2924;
+  --ink:#f5f1ea; --muted:#b3a99c; --mocha:#a8846a; --on-mocha:#111111; --champagne:#c9b08a;
+  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --sea:#22404b; --sand:#4b4330; --golf:#35442a; --tree:#56733f; --metro:#d0605c; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --surface:#111111; --raised:#1b1917; --tint:#2a241c; --line:#2e2924;
+  --ink:#f5f1ea; --muted:#b3a99c; --mocha:#a8846a; --on-mocha:#111111; --champagne:#c9b08a;
+  --ok:#7fb48f; --warn:#d9a865; --scene:#161412; --ground:#221e1a; --water:#2c4750; --sea:#22404b; --sand:#4b4330; --golf:#35442a; --tree:#56733f; --metro:#d0605c; --park:#2f3725; --road:#5a5349; --bld:#3b352e; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--surface);color:var(--ink);font:500 14px/1.45 var(--sans);display:flex;flex-direction:column;overflow:hidden}
+*{box-sizing:border-box}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--mocha);outline-offset:2px}
+a{color:var(--mocha)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px;margin-right:auto;white-space:nowrap}
+.brand small{display:block;font:500 11px/1.3 var(--sans);color:var(--muted);text-transform:none;letter-spacing:0}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+select,input[type=text],input[type=number],textarea{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;min-width:0}
+input#q{width:120px}
+.btn{background:var(--mocha);color:var(--on-mocha);border:0;border-radius:var(--r-sm);padding:7px 12px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--mocha);border:1px solid var(--line)}
+.btn.on{background:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 420px}
+.stage{position:relative;min-height:0;background:var(--scene)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.legend{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:70%;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);padding:8px 10px;border-radius:var(--r-md);font-size:11px}
+.legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none}
+.hint{position:absolute;right:12px;bottom:12px;font-size:11px;color:var(--muted);text-align:right;max-width:28%}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);padding:4px 8px;border-radius:var(--r-sm);font-size:12px;font-weight:700;white-space:nowrap;transform:translate(12px,12px)}
+.stagebtns{position:absolute;top:12px;left:max(12px,env(safe-area-inset-left,0px));display:flex;gap:6px;flex-wrap:wrap}
+.stagebtns .btn{background:var(--raised);color:var(--ink);border:1px solid var(--line);font-size:12px;padding:6px 10px}
+.stagebtns .btn.on{background:var(--ink);color:var(--surface)}
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--surface)}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:10px 1px;font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mocha)}
+.pane{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+h2{font:800 22px/1.15 var(--sans);margin:0;text-wrap:balance}
+h3{font:700 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:var(--mocha);color:var(--on-mocha);font:700 11px/16px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:var(--r-sm)}
+.tag.soft{background:var(--tint);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-variant-numeric:tabular-nums}
+dt{color:var(--muted)} dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.note{background:var(--tint);border-radius:var(--r-md);padding:10px 12px;font-size:12.5px}
+.note.warn{color:var(--ink)} .note b{font-weight:700}
+.src{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.src a{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px}
+th{font:700 10.5px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);position:sticky;top:-16px;background:var(--surface)}
+td{padding:5px 6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+tr.row{cursor:pointer} tr.row:hover td{background:var(--tint)}
+tr.sel td{background:var(--tint);font-weight:700}
+.plan{width:100%;max-width:100%;aspect-ratio:1/1;background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md)}
+.plan text{font:700 5px var(--sans);fill:var(--ink);pointer-events:none}
+.plan text.lm{font:700 3.3px var(--sans);fill:var(--muted)}
+.plan .c{stroke:var(--raised);stroke-width:.5;cursor:pointer}
+.plan .c.s{stroke:var(--ink);stroke-width:1.4}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form .full{grid-column:1/-1}
+.form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+img.planimg{border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.quote{font:italic 500 17px/1.35 var(--serif)}
+.empty{color:var(--muted);font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi div{background:var(--raised);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 10px}
+.kpi b{display:block;font:800 18px/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.kpi span{font-size:11px;color:var(--muted)}
+.pan{position:absolute;margin:0;accent-color:var(--mocha);background:transparent}
+#panY{right:10px;top:64px;bottom:70px;height:auto;width:22px;writing-mode:vertical-lr;direction:rtl}
+#panX{left:50%;transform:translateX(-50%);bottom:64px;width:min(46%,360px)}
+.panlab{position:absolute;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
+@media (max-width:860px){
+  body{overflow:auto}
+  .main{grid-template-columns:minmax(0,1fr);grid-template-rows:56vh auto}
+  .side{border-left:0;border-top:1px solid var(--line);min-height:60vh}
+  .pane{overflow:visible}
+  .hint{display:none} .legend{max-width:calc(100% - 24px)}
+}
+</style>
+
+<div class="bar">
+  <div class="brand">Burj Khalifa<small>поэтажная модель · реестр DLD</small></div>
+  <div class="ctl"><label for="q">Юнит</label><input id="q" type="text" inputmode="numeric" placeholder="напр. 7802" autocomplete="off"><button class="btn" id="go">Найти</button></div>
+  <div class="ctl"><label for="mode">Цвет</label>
+    <select id="mode">
+      <option value="zone">Зоны башни</option>
+      <option value="beds">Число спален</option>
+      <option value="stock">Мой сток</option>
+      <option value="market">На порталах (мои файлы)</option>
+      <option value="ppsf">Цена сделки, AED/sq ft</option>
+      <option value="view">Вид по фото из объявлений</option>
+      <option value="cand">Кандидаты выбранного объявления</option>
+    </select></div>
+  <div class="ctl"><button class="btn ghost" id="bsky" type="button"></button><button class="btn ghost" id="blang" type="button"></button></div>
+  <div class="ctl"><label for="fbeds">Фильтр</label>
+    <select id="fbeds">
+      <option value="">Все юниты</option><option value="0">Студии</option><option value="1">1 BR</option><option value="2">2 BR</option>
+      <option value="3">3 BR</option><option value="4">4 BR</option><option value="5">5 BR</option><option value="office">Офисы</option>
+    </select></div>
+</div>
+
+<div class="main">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="3D-модель башни. Тяните, чтобы вращать; колесо — масштаб; клик — выбрать юнит."></canvas>
+    <div id="load">Загружаю реестр башни…</div>
+    <div class="stagebtns">
+      <button class="btn" id="bslice" title="Скрыть всё, что выше выбранного этажа">Срез по этажу</button>
+      <button class="btn" id="btop">Вид сверху</button>
+      <button class="btn" id="breset">Вся башня</button>
+      <button class="btn" id="bwin" title="Встать у окна выбранной квартиры и посмотреть наружу">Вид из окна</button>
+      <button class="btn" id="barea" title="Первый клик — район до моря, второй — весь Дубай">Район · Дубай</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="hint">Вращение — тянуть · сдвиг — ползунки или правая кнопка · масштаб — колесо<br>Башня и карта Дубая — OpenStreetMap; высоты зданий частично оценочные</div>
+    <input class="pan" id="panY" type="range" min="0" max="828" step="1" value="395" aria-label="Сдвиг вида вверх-вниз, метры над землёй" title="Вверх-вниз">
+    <input class="pan" id="panX" type="range" min="-400" max="400" step="1" value="0" aria-label="Сдвиг вида влево-вправо, метры" title="Влево-вправо">
+    <div id="tip" hidden></div>
+  </div>
+  <div class="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="obj" aria-selected="true">Объект</button>
+      <button role="tab" data-tab="floors" aria-selected="false">Этажи</button>
+      <button role="tab" data-tab="market" aria-selected="false">Рынок</button>
+      <button role="tab" data-tab="stock" aria-selected="false">Сток</button>
+      <button role="tab" data-tab="near" aria-selected="false">Рядом</button>
+      <button role="tab" data-tab="src" aria-selected="false">Данные</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(v){ if(LANG==="en"&&typeof v==="string"&&EN.dmap[v]!=null) v=EN.dmap[v]; return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v,d){return v==null||isNaN(v)?"—":Number(v).toLocaleString(LANG==="en"?"en-US":"ru-RU",{maximumFractionDigits:d==null?0:d,minimumFractionDigits:d==null?0:d})}
+function link(u,t){return /^https:\/\//.test(u||"")?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t||host(u))+'</a>':esc(t||u)}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}}
+var LANG=(function(){try{var v=localStorage.getItem("bk_lang");if(v)return JSON.parse(v)}catch(e){}return ((navigator.language||"ru").slice(0,2)==="ru")?"ru":"en"})();
+var EN={js:[],hmap:{},dmap:{}}, USD=3.6725;
+function TR(n,s){ return LANG==="en"&&EN.js[n]!=null?EN.js[n]:s; }
+function B(ru,en){ return LANG==="en"?en:ru; }
+function DT(s){ return LANG==="en"&&EN.dmap[s]!=null?EN.dmap[s]:s; }
+function usd(aed){ return "$"+Math.round(aed/USD).toLocaleString(LANG==="en"?"en-US":"ru-RU"); }
+function addUsd(root){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[]; while((n=w.nextNode())) if(/\d\s*AED/.test(n.nodeValue)&&!n.__usd) list.push(n);
+  list.forEach(function(n){ n.__usd=1; n.nodeValue=n.nodeValue.replace(/(\d[\d\s\u00a0\u202f.,]*\d|\d)(\s*AED)(\/sq ft|\/год|\/year)?/g,function(m,a,b,c){ var v=parseFloat(a.replace(/[\s\u00a0\u202f]/g,"").replace(LANG==="en"?/,/g:/,(?=\d{1,2}$)/,LANG==="en"?"":".").replace(/,/g,"")); if(!isFinite(v)||v<=0) return m; var d=v/USD; return m+" ($"+(d<100?d.toFixed(2):Math.round(d).toLocaleString(LANG==="en"?"en-US":"ru-RU"))+(c||"")+")"; }); }); }
+function applyStatic(){ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null), n; while((n=w.nextNode())){ var pn=n.parentNode; if(!pn||pn.closest("#pane,#legend,script,style")) continue; if(n.__ru==null) n.__ru=n.nodeValue; var k=n.__ru.trim(); n.nodeValue=(LANG==="en"&&k&&EN.hmap[k])?n.__ru.replace(k,EN.hmap[k]):n.__ru; }
+  document.querySelectorAll("[title],[placeholder],[aria-label]").forEach(function(el){ if(el.closest("#pane,#legend")) return; ["title","placeholder","aria-label"].forEach(function(a){ var v=el.getAttribute(a); if(v==null) return; var key="__ru_"+a; if(el[key]==null) el[key]=v; el.setAttribute(a,(LANG==="en"&&EN.hmap[el[key]])?EN.hmap[el[key]]:el[key]); }); });
+  document.documentElement.lang=LANG; $("#blang").textContent=LANG==="en"?"RU":"EN"; $("#blang").title=LANG==="en"?"Переключить на русский":"Switch to English"; skyBtn(); }
+function ls(k,v){try{if(v===undefined){var r=localStorage.getItem(k);return r==null?null:JSON.parse(r)}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+var D=null, U={}, L={}, cells=[], cellByKey={}, state={sel:null,tab:"obj",mode:"zone",fbeds:"",slice:false,stockLine:null};
+var layoutOv=ls("bk_layout2")||{};                 // ручные поправки раскладки по зонам (в этом браузере)
+var stock={}, stockBackend="none", db=null;
+
+var CAT,UZ,BEDS,BEDN,VS,MUTE,STOCK,CAND,MARKET,SEL,WN,WRU;
+function defs(){
+CAT={hotel:["Armani Hotel","#6b4f3a"],armani_residence:["Armani Residences","#3f4a55"],residence:["The Residences","#c9b08a"],
+  mechanical:["Технический","#8d877e"],sky_lobby:["Sky lobby","#7d8a5a"],corporate:["Corporate Suites","#56707d"],
+  observation:["Смотровая / лаунж","#a8624c"],restaurant:["Ресторан","#a8624c"],broadcast:["Связь и вещание","#b3a99c"],
+  parking:["Паркинг","#8d877e"],spire:["Шпиль","#b3a99c"],unknown:["Неизвестно","#b3a99c"],core:["Ядро","#77706a"]};
+UZ={armani:"armani_residence",residence:"residence",office:"corporate",shop:"observation"};
+BEDS=["#ead9bd","#d9bf96","#c09a6b","#a0734a","#7a5234","#4f3422"];
+BEDN=["Студия","1 BR","2 BR","3 BR","4 BR","5 BR"];
+VS={BLVD:["Boulevard / DIFC / Sheikh Zayed Rd","#56707d"],FOUNT:["Фонтан","#3f7350"],OPERA:["Опера / Burj Park","#a8624c"],SEA:["Море","#c9a13a"]};
+MUTE="#b9b2a8"; STOCK="#3f7350"; CAND="#c9a13a"; MARKET="#a8624c"; SEL="#ffffff";
+WN=["E","S","W"]; WRU={E:"восточное (≈66°)",S:"южное (≈186°)",W:"западное (≈306°)"};
+}
+defs();
+
+/* ---------- геометрия этажа: три крыла, обход по периметру ---------- */
+function platePath(lv, opt){
+  var hub=lv.hub, w=Math.min(12,hub*0.65), u0=w*Math.tan(Math.PI/6), pts=[], s=0, last=null;
+  var R=lv.R.map(function(r){return Math.max(r,hub,u0+w+1.5)});
+  var bear=[66,186,306], order=[];
+  for(var i=0;i<3;i++) order.push(((opt.start+opt.dir*i)%3+3)%3);
+  function push(x,y,ix,iy,wing){ if(last) s+=Math.hypot(x-last.x,y-last.y); last={x:x,y:y,ix:ix,iy:iy,s:s,w:wing}; pts.push(last); }
+  order.forEach(function(wi){
+    var b=bear[wi]*Math.PI/180, ax=Math.sin(b), ay=Math.cos(b), cx=Math.cos(b)*opt.dir, cy=-Math.sin(b)*opt.dir, r=R[wi], n, k, u, t;
+    n=Math.max(2,Math.ceil((r-w-u0)/2.5));
+    function bul(u){ return w+1.7*Math.abs(Math.sin(Math.PI*(u-u0)/9)); }
+    n=Math.max(4,Math.ceil((r-w-u0)/1.5));
+    for(k=0;k<=n;k++){u=u0+(r-w-u0)*k/n; var o1=(k===0||k===n)?w:bul(u); push(ax*u-cx*o1, ay*u-cy*o1, ax*u, ay*u, wi);}
+    for(k=1;k<10;k++){t=Math.PI*k/10; push(ax*(r-w)+w*(ax*Math.sin(t)-cx*Math.cos(t)), ay*(r-w)+w*(ay*Math.sin(t)-cy*Math.cos(t)), ax*(r-w), ay*(r-w), wi);}
+    for(k=0;k<=n;k++){u=(r-w)-(r-w-u0)*k/n; var o2=(k===0||k===n)?w:bul(u); push(ax*u+cx*o2, ay*u+cy*o2, ax*u, ay*u, wi);}
+  });
+  var f=pts[0]; push(f.x,f.y,f.ix,f.iy,f.w);
+  return {pts:pts,len:s};
+}
+function cut(path,a,b){
+  var P=path.pts,out=[],i;
+  function at(s){for(var j=1;j<P.length;j++){if(P[j].s>=s){var p=P[j-1],q=P[j],t=(q.s-p.s)>1e-9?(s-p.s)/(q.s-p.s):0;
+    return {x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,ix:p.ix+(q.ix-p.ix)*t,iy:p.iy+(q.iy-p.iy)*t,s:s,w:t<.5?p.w:q.w}}}return P[P.length-1]}
+  out.push(at(a)); for(i=0;i<P.length;i++) if(P[i].s>a+1e-6&&P[i].s<b-1e-6) out.push(P[i]); out.push(at(b)); return out;
+}
+function lzone(lv){ var z=D.meta.layout_zones; for(var i=0;i<z.length;i++) if(lv.k>=z[i].from&&lv.k<=z[i].to) return z[i]; return z[z.length-1]; }
+function layoutFor(lv){ var z=lzone(lv), o=layoutOv[z.id]; return {start:(!z.fixed&&o!=null)?o:z.start,dir:1}; }
+function corePoly(lv){ var w=Math.min(12,lv.hub*0.65), u0=w*Math.tan(Math.PI/6), o=[]; [66,186,306].forEach(function(b){ var r=b*Math.PI/180, m=(b+60)*Math.PI/180; o.push([Math.sin(r)*u0,Math.cos(r)*u0]); o.push([Math.sin(m)*w/Math.cos(Math.PI/6),Math.cos(m)*w/Math.cos(Math.PI/6)]); }); return o; }
+
+function buildCells(){
+  cells=[]; cellByKey={};
+  D.levels.forEach(function(lv){
+    if(lv.k<0) return;
+    var path=platePath(lv,layoutFor(lv)), us=lv.units.map(function(n){return U[n]});
+    if(!us.length){ add({key:"L"+lv.k,lv:lv,unit:null,pts:path.pts}); return; }
+    var net=us.reduce(function(a,u){return a+u.sqm},0), frac=1;
+    if(lv.cat==="sky_lobby"&&us.length>1){ var ref=refNet(lv.k); if(ref) frac=Math.min(1,net/ref); }
+    var s=0;
+    us.forEach(function(u){var d=path.len*frac*u.sqm/net; add({key:u.u,lv:lv,unit:u,pts:cut(path,s,s+d)}); s+=d;});
+    if(frac<0.999) add({key:"L"+lv.k,lv:lv,unit:null,pts:cut(path,s,path.len),common:true});
+  });
+  // шпиль выше уровня 163 (ступени массинга OSM)
+  var z=L[163].z1; D.meta.hub_steps.forEach(function(st){ if(st[0]<=z) return;
+    var lv={k:164,label:"шпиль",z0:z,z1:st[0],cat:"spire",R:[0,0,0],hub:st[1],units:[],zi:-1};
+    add({key:"SP"+st[0],lv:lv,unit:null,pts:platePath(lv,{start:0,dir:1}).pts}); z=st[0]; });
+  function add(c){c.i=cells.length; c.core=!cells.length||cells[cells.length-1].lv!==c.lv; cells.push(c);cellByKey[c.key]=c;}
+  function refNet(k){for(var d=1;d<6;d++){var l=L[k+d]; if(l&&l.cat==="residence"&&l.units.length) return l.units.reduce(function(a,n){return a+U[n].sqm},0)} return 0}
+}
+
+/* ---------- цвета ---------- */
+function ppsf(u){ if(!u||!u.tx) return null; for(var i=u.tx.length-1;i>=0;i--){var t=u.tx[i]; if(t.t==="Sale"&&t.aed>0){var v=t.aed/u.sqft; if(v>300&&v<20000) return {v:v,d:t.d}}} return null }
+function ramp(t){var a=[234,217,189],b=[79,52,34];t=Math.max(0,Math.min(1,t));return "rgb("+a.map(function(x,i){return Math.round(x+(b[i]-x)*t)}).join(",")+")"}
+function colorOf(c){
+  var u=c.unit, m=state.mode;
+  if(u&&state.fbeds!==""){ var ok=state.fbeds==="office"?u.kind==="office":(u.kind==="flat"&&String(u.beds)===state.fbeds); if(!ok) return MUTE; }
+  if(!u) return (m==="zone"&&state.fbeds==="")?(CAT[c.lv.cat]||CAT.unknown)[1]:MUTE;
+  if(m==="zone") return CAT[UZ[u.zone]||"unknown"][1];
+  if(m==="beds") return u.kind==="flat"&&u.beds!=null?BEDS[Math.min(5,u.beds)]:CAT.corporate[1];
+  if(m==="stock"){ if(stock[u.u]) return STOCK; if(state.stockLine&&state.stockLine.cand.indexOf(u.u)>=0) return CAND; return MUTE; }
+  if(m==="market") return u.lst?MARKET:MUTE;
+  if(m==="ppsf"){ var p=ppsf(u); return p?ramp((p.v-1500)/4500):MUTE; }
+  if(m==="view") return u.vs?VS[u.vs][1]:MUTE;
+  if(m==="cand") return state.hl&&state.hl[u.u]?CAND:MUTE;
+  return MUTE;
+}
+function legend(){
+  var m=state.mode, it=[];
+  if(m==="zone") ["hotel","armani_residence","residence","sky_lobby","corporate","observation","mechanical","broadcast"].forEach(function(k){it.push([CAT[k][1],CAT[k][0]])});
+  if(m==="beds"){ BEDN.forEach(function(n,i){it.push([BEDS[i],n])}); it.push([CAT.corporate[1],"Офис / коммерция"]); }
+  if(m==="stock"){ it.push([STOCK,"В моём стоке"]); it.push([CAND,"Кандидаты выбранной строки"]); it.push([MUTE,"Остальные"]); }
+  if(m==="market"){ it.push([MARKET,"Есть объявление в моих файлах"]); it.push([MUTE,"Нет"]); }
+  if(m==="ppsf"){ it.push([ramp(0),"≤ 1 500"]); it.push([ramp(.5),"≈ 3 750"]); it.push([ramp(1),"≥ 6 000 AED/sq ft"]); it.push([MUTE,"Нет сделки в моих таблицах"]); }
+  if(m==="cand"){ it.push([CAND,"Возможные квартиры (та же площадь)"]); it.push([MUTE,"Остальные"]); }
+  if(m==="view"){ Object.keys(VS).forEach(function(k){it.push([VS[k][1],VS[k][0]])}); it.push([MUTE,"Нет опознанного вида на фото"]); }
+  $("#legend").innerHTML=it.map(function(x){return '<span><i class="sw" style="background:'+x[0]+'"></i>'+esc(x[1])+'</span>'}).join("");
+}
+
+/* ---------- 3D ---------- */
+var T=window.THREE, renderer, scene, camera, controls, mesh, selMesh, triCell, clipPlane, needs=true;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function init3d(){
+  var cv=$("#gl");
+  renderer=new T.WebGLRenderer({canvas:cv,antialias:true,logarithmicDepthBuffer:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); renderer.localClippingEnabled=true;
+  scene=new T.Scene(); camera=new T.PerspectiveCamera(32,1,5,140000);
+  controls=new T.OrbitControls(camera,cv); controls.enableDamping=true; controls.dampingFactor=.12; controls.maxPolarAngle=Math.PI*0.52; controls.minDistance=60; controls.maxDistance=60000; controls.screenSpacePanning=true;
+  controls.addEventListener("change",function(){needs=true; syncPan();});
+  var hl=new T.HemisphereLight(0xffffff,0x8a8378,.85); scene.add(hl); var dl=new T.DirectionalLight(0xfff4e0,.7); dl.position.set(-900,1400,900); scene.add(dl); scene.userData.hemi=hl; scene.userData.sun=dl;
+  clipPlane=new T.Plane(new T.Vector3(0,-1,0),9999);
+  buildMesh(); resetView(); theme();
+  new ResizeObserver(resize).observe($("#stage")); resize();
+  var down=null;
+  cv.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY}});
+  cv.addEventListener("pointerup",function(e){ if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){var c=pick(e); if(c) select(c.key,true);} down=null; });
+  var pend=null; cv.addEventListener("pointermove",function(e){ if(e.pointerType==="touch") return; pend=e; requestAnimationFrame(function(){ if(!pend) return; var ev=pend; pend=null; var c=pick(ev), tip=$("#tip");
+    if(c){var r=$("#stage").getBoundingClientRect(); tip.hidden=false; tip.style.left=(ev.clientX-r.left)+"px"; tip.style.top=(ev.clientY-r.top)+"px"; tip.textContent=c.unit?(c.unit.kind==="flat"?"Кв. ":"Юнит ")+c.unit.u:(c.lv.cat==="spire"?"Шпиль":"Уровень "+c.lv.label+" · "+(CAT[c.lv.cat]||CAT.unknown)[0]); cv.style.cursor="pointer";}
+    else {tip.hidden=true; cv.style.cursor="grab";} }); });
+  cv.addEventListener("pointerleave",function(){$("#tip").hidden=true});
+  (function loop(){requestAnimationFrame(loop); controls.update(); if(needs){needs=false; if(ctxGroup&&ctxGroup.userData.near){ var dd=camera.position.distanceTo(controls.target), far=dd>2400||camera.position.y>1500; ctxGroup.userData.near.visible=!far; ctxGroup.userData.area.visible=far||dd>700; ctxGroup.userData.poi.visible=state.poi!==false&&dd<9000; } renderer.render(scene,camera);} })();
+  new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  if(window.matchMedia) matchMedia("(prefers-color-scheme:dark)").addEventListener("change",theme);
+}
+function theme(){ applySky(); }
+function resize(){ var r=$("#stage").getBoundingClientRect(); if(!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); needs=true; }
+var ctxGroup=null, CTX=null, lateral=0, SKY=ls("bk_sky")||"auto";
+var PAL={day:{sky:"#cfe1ee",ground:"#e4dccd",sea:"#7fa6b3",sand:"#e6d6a8",golf:"#a9bd8a",park:"#b7c79a",water:"#9fc0c8",road:"#a59c8f",bld:"#d2c8b6",tree:"#6f8f52",metro:"#b0413e",muted:"#6b635a",lab:"#f5f1ea",ink:"#111111"},
+ night:{sky:"#070b14",ground:"#10151c",sea:"#0a1a26",sand:"#2a2619",golf:"#15231a",park:"#14241a",water:"#0f2a36",road:"#c99a4a",bld:"#1b2330",tree:"#1f3324",metro:"#e0615c",muted:"#8a8f99",lab:"#0d1118",ink:"#f5f1ea"}};
+function isNight(){ if(SKY==="night") return true; if(SKY==="day") return false; var h=new Date().getHours()+new Date().getMinutes()/60; return h>=18.75||h<5.75; }
+function sc(k){ return PAL[isNight()?"night":"day"][k]; }
+function skyBtn(){ var b=$("#bsky"); if(!b) return; b.textContent=SKY==="auto"?B("Авто: ","Auto: ")+(isNight()?B("ночь","night"):B("день","day")):SKY==="day"?B("День","Day"):B("Ночь","Night"); b.title=B("Освещение сцены: авто по вашему времени, день или ночь","Scene lighting: auto by your local time, day or night"); }
+function applySky(){ if(!scene) return; var nt=isNight(); scene.background=new T.Color(sc("sky"));
+  if(scene.userData.hemi){ scene.userData.hemi.intensity=nt?.28:.85; scene.userData.sun.intensity=nt?.12:.7; scene.userData.sun.color.set(nt?0x8fa8ff:0xfff4e0); var hh=new Date().getHours()+new Date().getMinutes()/60, a=(SKY==="auto"&&!nt)?(hh-6)/12*Math.PI:Math.PI*.62; scene.userData.sun.position.set(Math.cos(a)*1600,nt?900:300+Math.sin(a)*1500,700); }
+  if(mesh){ mesh.material.dispose(); var mm=nt?new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clipPlane]}):new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clipPlane],shininess:55,specular:0x555555}); mesh.material=mm; }
+  drawContext(); skyBtn(); needs=true; }
+function label(text,size){ var c=document.createElement("canvas"), x=c.getContext("2d"); x.font="700 "+size+"px Montserrat,Arial"; var w=Math.ceil(x.measureText(text).width)+16; c.width=w; c.height=size+14; x=c.getContext("2d"); x.font="700 "+size+"px Montserrat,Arial"; x.textBaseline="middle";
+  x.fillStyle=sc("lab"); x.globalAlpha=.82; x.fillRect(0,0,w,c.height); x.globalAlpha=1; x.fillStyle=sc("ink"); x.fillText(text,8,c.height/2+1);
+  var sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false})); sp.userData.aspect=w/c.height; return sp; }
+function shapeOf(r){ var sh=new T.Shape(); r.forEach(function(p,i){ if(i) sh.lineTo(p[0],p[1]); else sh.moveTo(p[0],p[1]); }); return sh; }
+function extrudeInto(pos,r,h){ var n=r.length-1, i, a, b; if(n<3) return;
+  for(i=0;i<n;i++){ a=r[i]; b=r[i+1]; pos.push(a[0],0,-a[1], b[0],0,-b[1], b[0],h,-b[1], a[0],0,-a[1], b[0],h,-b[1], a[0],h,-a[1]); }
+  var c=r.slice(0,n).map(function(p){return new T.Vector2(p[0],p[1])}), tr=T.ShapeUtils.triangulateShape(c,[]);
+  tr.forEach(function(t){ for(var k=0;k<3;k++){ var p=c[t[k]]; pos.push(p.x,h,-p.y); } }); }
+function drawContext(){
+  if(!scene) return; if(ctxGroup){ scene.remove(ctxGroup); ctxGroup.traverse(function(o){ if(o.geometry) o.geometry.dispose(); if(o.material){ if(o.material.map) o.material.map.dispose(); o.material.dispose(); } }); }
+  var g=ctxGroup=new T.Group(), c=CTX, bx=c?c.box:[-300,-300,300,300], ro=-20;
+  function addFlat(me){ me.material.depthTest=false; me.material.depthWrite=false; me.renderOrder=ro++; g.add(me); }
+  var gm=new T.Mesh(new T.PlaneGeometry(bx[2]-bx[0],bx[3]-bx[1]),new T.MeshBasicMaterial({color:sc("ground")})); gm.rotation.x=-Math.PI/2; gm.position.set((bx[0]+bx[2])/2,0,-(bx[1]+bx[3])/2); addFlat(gm);
+  if(!c){ scene.add(g); needs=true; return; }
+  function flat(rings,color){ var pos=[]; (rings||[]).forEach(function(r){ var n=r.length-1; if(n<3) return; var pts=r.slice(0,n).map(function(p){return new T.Vector2(p[0],p[1])}); T.ShapeUtils.triangulateShape(pts,[]).forEach(function(t){ for(var k=0;k<3;k++){ pos.push(pts[t[k]].x,0,-pts[t[k]].y); } }); });
+    var bg=new T.BufferGeometry(); bg.setAttribute("position",new T.Float32BufferAttribute(pos,3)); addFlat(new T.Mesh(bg,new T.MeshBasicMaterial({color:color,side:T.DoubleSide}))); }
+  flat(c.sea,sc("sea")); flat(c.islands,sc("ground")); flat(c.beach,sc("sand")); flat(c.golf,sc("golf")); flat(c.parks,sc("park")); flat(c.water,sc("water"));
+  function lines(arr,color,op){ var pos=[]; arr.forEach(function(p){ for(var i=0;i<p.length-1;i++) pos.push(p[i][0],0,-p[i][1],p[i+1][0],0,-p[i+1][1]); }); var lg=new T.BufferGeometry(); lg.setAttribute("position",new T.Float32BufferAttribute(pos,3)); addFlat(new T.LineSegments(lg,new T.LineBasicMaterial({color:color,transparent:true,opacity:op}))); }
+  [0,1,2,3].forEach(function(k){ lines(c.roads.filter(function(r){return r.k===k}).map(function(r){return r.p}),sc("road"),[.35,.55,.8,1][k]); });
+  lines(c.runways||[],sc("muted"),1); lines(((c.metro||{}).lines||[]).map(function(l){return l.p}),sc("metro"),1);
+  if(c.trees&&c.trees.length){ var tp=[]; c.trees.forEach(function(t){tp.push(t[0],4,-t[1])}); var tg=new T.BufferGeometry(); tg.setAttribute("position",new T.Float32BufferAttribute(tp,3)); g.add(new T.Points(tg,new T.PointsMaterial({color:sc("tree"),size:9,sizeAttenuation:true}))); }
+  var pa=[],pe=[]; c.buildings.forEach(function(b){ extrudeInto(b.e?pe:pa,b.p,b.h); });
+  [[pa,.86],[pe,.5]].forEach(function(x){ var bg=new T.BufferGeometry(); bg.setAttribute("position",new T.Float32BufferAttribute(x[0],3)); bg.computeVertexNormals(); var me=new T.Mesh(bg,new T.MeshLambertMaterial({color:sc("bld"),emissive:isNight()?0x6b5a2e:0x000000,emissiveIntensity:isNight()?.55:0,transparent:x[1]<.8,opacity:x[1],side:T.DoubleSide})); me.renderOrder=-2; g.add(me); });
+  var gn=new T.Group(), ga=new T.Group(), gp=new T.Group(); g.add(gn); g.add(ga); g.add(gp); g.userData.near=gn; g.userData.area=ga; g.userData.poi=gp;
+  function put(grp,text,x,y,z,h,size){ var sp=label(text,size||26); sp.position.set(x,z,-y); sp.scale.set(h*sp.userData.aspect,h,1); grp.add(sp); return sp; }
+  c.labels.forEach(function(l){ put(l.far?ga:gn,l.t,l.x,l.y,l.z+(l.far?60:26),.0125); });
+  (c.areas||[]).forEach(function(l){ put(ga,l.t,l.x,l.y,14,.0135).material.opacity=.85; });
+  c.far.forEach(function(f){ var k=f.t==="Море"?1.25:1; put(g,DT(f.t)+" · "+km(f.d),f.x*k,f.y*k,30,.017,30); });
+  [["С",0,1],["В",1,0],["Ю",0,-1],["З",-1,0]].forEach(function(d){ put(g,d[0],d[1]*1500,d[2]*1500,10,.026,44); });
+  ((c.metro||{}).stations||[]).forEach(function(st){ if(st.d<=5200) put(gp,"Ⓜ "+st.t+" · "+km(st.d),st.x,st.y,18,.0118); });
+  (c.schools||[]).slice(0,10).forEach(function(e){ put(gp,"▲ "+e.t+" · "+km(e.d),e.x,e.y,18,.011); });
+  scene.add(g); needs=true;
+}
+function km(m){ return m<1000?Math.round(m/10)*10+B(" м"," m"):(LANG==="en"?(m/1000).toFixed(1):(m/1000).toFixed(1).replace(".",","))+B(" км"," km"); }
+function ground(){ drawContext(); }
+function prism(c,pos){
+  var P=c.pts, z0=c.lv.z0, z1=c.lv.z1-(c.lv.cat==="spire"?0:0.4), j, a, b;
+  function v(x,y,z){pos.push(x,z,-y)}
+  function quad(x1,y1,zA,x2,y2,zB,x3,y3,zC,x4,y4,zD){v(x1,y1,zA);v(x2,y2,zB);v(x3,y3,zC);v(x1,y1,zA);v(x3,y3,zC);v(x4,y4,zD)}
+  for(j=0;j<P.length-1;j++){a=P[j];b=P[j+1];
+    quad(a.x,a.y,z0,b.x,b.y,z0,b.x,b.y,z1,a.x,a.y,z1);
+    quad(a.x,a.y,z1,b.x,b.y,z1,b.ix,b.iy,z1,a.ix,a.iy,z1);
+}
+  if(c.core){ var H=corePoly(c.lv); for(j=0;j<H.length;j++){ var h1=H[j],h2=H[(j+1)%H.length]; v(0,0,z1); v(h1[0],h1[1],z1); v(h2[0],h2[1],z1); } }
+  a=P[0]; b=P[P.length-1];
+  quad(a.x,a.y,z0,a.ix,a.iy,z0,a.ix,a.iy,z1,a.x,a.y,z1); quad(b.x,b.y,z0,b.ix,b.iy,z0,b.ix,b.iy,z1,b.x,b.y,z1);
+}
+function buildMesh(){
+  if(mesh){scene.remove(mesh);mesh.geometry.dispose();}
+  var pos=[], tc=[];
+  cells.forEach(function(c){var s=pos.length/3; prism(c,pos); c.v0=s; c.vn=pos.length/3-s; for(var k=0;k<c.vn/3;k++) tc.push(c.i);});
+  triCell=tc;
+  var g=new T.BufferGeometry(); g.setAttribute("position",new T.Float32BufferAttribute(pos,3)); g.setAttribute("color",new T.Float32BufferAttribute(new Float32Array(pos.length),3)); g.computeVertexNormals();
+  mesh=new T.Mesh(g,new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide,clippingPlanes:[clipPlane],shininess:55,specular:0x555555})); scene.add(mesh); paint();
+}
+function paint(){
+  var col=mesh.geometry.attributes.color, k=new T.Color();
+  cells.forEach(function(c){ k.set(colorOf(c)); if(c.unit&&(Number(c.unit.p)+c.lv.k)%2) k.multiplyScalar(0.88); for(var i=0;i<c.vn;i++) col.setXYZ(c.v0+i,k.r,k.g,k.b); });
+  col.needsUpdate=true; legend(); needs=true;
+}
+function pick(e){
+  var r=renderer.domElement.getBoundingClientRect(), m=new T.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1), rc=new T.Raycaster();
+  rc.setFromCamera(m,camera); var hits=rc.intersectObject(mesh);
+  for(var i=0;i<hits.length;i++){ if(state.slice&&hits[i].point.y>clipPlane.constant+0.01) continue; return cells[triCell[hits[i].faceIndex]]; }
+  return null;
+}
+function markSel(){
+  if(selMesh){scene.remove(selMesh);selMesh.geometry.dispose();selMesh=null;}
+  var c=state.sel&&cellByKey[state.sel]; if(!c){needs=true;return;}
+  var pos=[]; prism(c,pos); var g=new T.BufferGeometry(); g.setAttribute("position",new T.Float32BufferAttribute(pos,3));
+  var e=new T.LineSegments(new T.EdgesGeometry(g,20),new T.LineBasicMaterial({color:0x111111,depthTest:false,transparent:true,opacity:.95}));
+  var f=new T.Mesh(g,new T.MeshBasicMaterial({color:SEL,side:T.DoubleSide,transparent:true,opacity:.55,depthTest:false}));
+  selMesh=new T.Group(); selMesh.add(f); selMesh.add(e); selMesh.geometry=g; selMesh.renderOrder=5; scene.add(selMesh); needs=true;
+}
+function fly(z,dist,top){ lateral=0; if($("#panX")) $("#panX").value=0; controls.target.x=0; controls.target.z=0;
+  var t=controls.target, d=camera.position.clone().sub(t); if(top){d.set(0,1,0.002)} d.y=Math.max(d.y,top?1:0.18*d.length());
+  d.setLength(dist||d.length()); t.set(0,z,0); camera.position.copy(t).add(d); needs=true;
+}
+function syncPan(){ var y=$("#panY"); if(y&&document.activeElement!==y) y.value=Math.max(0,Math.min(828,controls.target.y)); }
+function panTo(yv,xv){ var t=controls.target, r=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0); r.y=0; if(r.lengthSq()<1e-6) r.set(1,0,0); r.normalize();
+  var nt=new T.Vector3(r.x*xv,yv,r.z*xv), d=nt.clone().sub(t); t.copy(nt); camera.position.add(d); lateral=xv; needs=true; }
+function resetView(){ lateral=0; if($("#panX")) $("#panX").value=0; controls.target.set(0,395,0); camera.position.set(900,560,1330); state.slice=false; clipPlane.constant=9999; $("#bslice").classList.remove("on"); needs=true; }
+function applySlice(){ var c=state.sel&&cellByKey[state.sel]; clipPlane.constant=(state.slice&&c)?c.lv.z1+0.05:9999; $("#bslice").classList.toggle("on",state.slice); needs=true; }
+
+/* ---------- выбор и карточки ---------- */
+function select(key,fromScene){
+  if(!cellByKey[key]) return false;
+  state.sel=key; state.tab="obj"; markSel(); applySlice();
+  var c=cellByKey[key]; if(!fromScene) fly((c.lv.z0+c.lv.z1)/2,Math.max(220,Math.min(380,camera.position.distanceTo(controls.target))));
+  render(); return true;
+}
+function zoneOf(lv){return lv.zi>=0?D.zones[lv.zi]:null}
+function confRu(c){return {high:"высокая",medium:"средняя",low:"низкая"}[c]||c}
+function srcList(a){return (a||[]).filter(function(u,i,x){return x.indexOf(u)===i}).map(function(u){return link(u)}).join(" · ")}
+function charge(u){
+  var g=u.zone==="armani"?["Armani Residences","Residential"]:u.zone==="residence"?["The Residences","Residential"]:u.kind==="office"?["Burj Khalifa (main)","Commercial"]:null; if(!g) return null;
+  var r=D.meta.service_charges.filter(function(c){return c.group===g[0]&&c.usage===g[1]}).sort(function(a,b){return b.year-a.year})[0]; return r||null;
+}
+function stack(u){ var fl=D.units.filter(function(x){return x.p===u.p&&x.kind===u.kind&&x.sqft===u.sqft&&x.zone===u.zone}).map(function(x){return x.f}); return fl; }
+function ranges(a){var o=[],s=a[0],p=a[0];for(var i=1;i<=a.length;i++){if(a[i]!==p+1){o.push(s===p?""+s:s+"–"+p);s=a[i]}p=a[i]}return o.join(", ")}
+
+function planSvg(lv){
+  var cs=cells.filter(function(c){return c.lv===lv}); if(!cs.length) return "";
+  var m=Math.max.apply(null,lv.R.concat([lv.hub]))+24, h='<svg class="plan" viewBox="'+[-m,-m,2*m,2*m].join(" ")+'" role="img" aria-label="Схема этажа '+esc(lv.label)+'">';
+  h+='<path d="M'+corePoly(lv).map(function(p){return p[0].toFixed(1)+" "+(-p[1]).toFixed(1)}).join("L")+'Z" fill="'+CAT.core[1]+'"><title>Ядро: лифты и лестницы</title></path>';
+  cs.forEach(function(c){ var P=c.pts, d="M"+P.map(function(p){return p.x.toFixed(1)+" "+(-p.y).toFixed(1)}).join("L")+"L"+P.slice().reverse().map(function(p){return p.ix.toFixed(1)+" "+(-p.iy).toFixed(1)}).join("L")+"Z";
+    h+='<path class="c'+(c.key===state.sel?" s":"")+'" data-key="'+esc(c.key)+'" d="'+d+'" fill="'+colorOf(c)+'"><title>'+esc(c.unit?c.unit.u:"Уровень "+lv.label)+'</title></path>'; });
+  cs.forEach(function(c){ if(!c.unit) return; var P=c.pts, mid=P[Math.floor(P.length/2)]; h+='<text x="'+((mid.x*2+mid.ix)/3).toFixed(1)+'" y="'+(-(mid.y*2+mid.iy)/3+1.8).toFixed(1)+'" text-anchor="middle">'+esc(c.unit.p)+'</text>'; });
+  if(CTX){ var SH={"Dubai Mall":"Dubai Mall","Dubai Fountain":"Фонтан","Dubai Opera":"Опера","Boulevard Plaza":"Boulevard","Souk Al Bahar":"Souk","Address Sky View":"Sky View","Burj Park":"Burj Park","Море":"Море","DIFC (Gate)":"DIFC"};
+    CTX.labels.concat(CTX.far).filter(function(l){return SH[l.t]}).forEach(function(l){ var b=l.b*Math.PI/180, R=m-11, x=Math.sin(b)*R, y=-Math.cos(b)*R+1.5; if(l.t==="DIFC (Gate)") x+=9; if(l.t==="Burj Park") x-=8; h+='<text class="lm" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle">'+esc(SH[l.t])+'</text>'; }); }
+  h+='<text x="0" y="'+(-m+3.5)+'" text-anchor="middle">С</text></svg>'; return h;
+}
+function facingOf(c){ var P=c.pts, mid=P[Math.floor(P.length/2)]; return (Math.atan2(mid.x-mid.ix,mid.y-mid.iy)*180/Math.PI+360)%360; }
+function facingNote(c){
+  if(!CTX||!c||!c.unit||c.lv.units.length<2) return "";
+  var b=facingOf(c), dirs=["север","северо-восток","восток","юго-восток","юг","юго-запад","запад","северо-запад"], dn=dirs[Math.round(b/45)%8];
+  var near=CTX.labels.concat(CTX.far).map(function(l){var d=Math.abs(((l.b-b+540)%360)-180);return {t:l.t,d:d,dist:l.d}}).filter(function(l){return l.d<=45}).sort(function(a,x){return a.dist-x.dist}).slice(0,5).map(function(l){return l.t});
+  return '<div><h3>Куда смотрят окна</h3><div>Середина фасада ячейки обращена на '+esc(dn)+' (азимут ≈ '+Math.round(b)+'°).'+(near.length?' В этом секторе: '+near.map(esc).join(", ")+'.':'')+'</div><div class="src">Расчёт по реконструкции раскладки и карте OpenStreetMap, сектор ±45°. Это ориентир, а не подтверждённый вид: фактический вид смотрите по фото и на объекте.</div></div>';
+}
+function placementNote(lv){
+  if(lv.units.length===1) return '<div class="note">Один зарегистрированный юнит занимает весь этаж (реестр DLD).</div>';
+  if(lv.cat==="armani_residence") return '<div class="note"><b>Положение на этаже — по key plan Emaar.</b> Порядок сьютов и стороны света взяты с листа «Burj Dubai, typical floor levels 9 to 16»: 01–05 — восточное крыло, 06–07 — между восточным и южным, 08–11 — южное, 12–18 — западное. Стрелка севера на листе даёт те же направления крыльев, что и контур OpenStreetMap (расхождение около 1°). Границы ячеек — доля фасада по площади, не точные стены.</div><img class="planimg" src="plans/armani/keyplan.jpg" alt="Key plan уровней 9–16 с номерами сьютов 01–18 и стрелкой севера" loading="lazy"><div class="src">Key plan с листа сьюта 09 · '+srcList(D.meta.armani_plate.sources)+'</div>';
+  var z=lzone(lv), f=D.meta.view_fit&&D.meta.view_fit.zones[z.id];
+  return '<div class="note warn"><b>Положение на этаже — реконструкция, не план Emaar.</b> Поэтажный план жилых этажей с позициями не найден. Ячейки идут в порядке номеров позиций по часовой стрелке, ширина — доля фасада по площади из DLD. Первое крыло для уровней '+esc(z.id)+' — '+esc(WRU[WN[layoutFor(lv).start]])+': '+esc(z.basis)+(f&&f.n>1?' (сходится '+f.best_ok+' из '+f.n+' квартир с опознанным видом)':'')+'. Границы ячеек внутри крыла приблизительны.</div>';
+}
+function unitCard(u,lv){
+  var z=zoneOf(lv), h='', sc=charge(u), st=stack(u), p=ppsf(u), kindRu=u.kind==="flat"?(u.zone==="armani"?"Armani Residence":"Квартира"):u.kind==="office"?"Corporate Suite":"Коммерческий юнит";
+  h+='<div><div class="tags"><span class="tag">'+esc(kindRu)+'</span>'+(u.kind==="flat"&&u.beds!=null?'<span class="tag soft">'+esc(BEDN[Math.min(5,u.beds)])+'</span>':'')+(stock[u.u]?'<span class="tag soft">в моём стоке</span>':'')+(u.lst?'<span class="tag soft">есть объявление</span>':'')+'</div>'
+    +'<h2 style="margin-top:8px">'+esc(u.u)+'</h2><div class="sub">Уровень '+esc(lv.label)+' · позиция '+esc(u.p)+' · ≈ '+num(lv.z0)+' м над землёй (интерполяция)</div></div>';
+  h+='<div><h3>Реестр DLD</h3><dl>'
+    +'<dt>Площадь</dt><dd>'+num(u.sqft)+' sq ft · '+num(u.sqm,2)+' м²</dd>'
+    +(u.kind==="flat"?'<dt>Комнаты (DLD)</dt><dd>'+esc(u.rooms)+'</dd>':'')
+    +(u.balc?'<dt>Балкон</dt><dd>'+num(u.balc,2)+' м²</dd>':'')
+    +'<dt>Парковка</dt><dd>'+esc(u.park||"не указана")+'</dd>'
+    +(u.created?'<dt>Запись создана</dt><dd>'+esc(u.created)+'</dd>':'')
+    +'<dt>DLD property id</dt><dd>'+esc(u.pid)+'</dd>'
+    +(sc?'<dt>Service charge '+sc.year+'</dt><dd>'+num(sc.aed_sqft,2)+' AED/sq ft · ≈ '+num(sc.aed_sqft*u.sqft)+' AED/год (расчёт)</dd>':'')
+    +'</dl><div class="src">'+link(D.meta.registry.url,"DLD Units, снимок 22.10.2026")+(sc?' · '+link(D.meta.service_charges_src,"DLD Service Charge Index"):'')+'</div></div>';
+  if(u.bk_sqm) h+='<div class="note warn"><b>Расхождение площадей.</b> В реестре DLD '+num(u.sqm,2)+' м², в ваших таблицах сделок '+num(u.bk_sqm,2)+' м². Вероятная причина — объединение юнитов; проверьте по title deed.</div>';
+  if(st.length>1) h+='<div><h3>Стояк</h3><div>Позиция '+esc(u.p)+' той же площади зарегистрирована на уровнях '+esc(ranges(st))+' ('+st.length+' юн.).</div><div class="src">Расчёт по реестру DLD</div></div>';
+  if(u.plan) h+='<div><h3>План квартиры · лист Emaar</h3><img class="planimg" src="'+esc(u.plan)+'" alt="План квартиры '+esc(u.u)+' с листа Emaar" loading="lazy"><div class="src">Emaar «Burj Khalifa Residences – Floor Plans» (2021): лист с номером этой квартиры (loc. code), площадью и площадями комнат. Положение на этаже на листе не показано. '+link("https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf","PDF")+'</div></div>';
+  if(u.plan2) h+='<div><h3>План квартиры · лист из галереи целого этажа</h3><img class="planimg" src="'+esc(u.plan2)+'" alt="План квартиры, позиция '+esc(u.p)+', уровни 88–98" loading="lazy"><div class="src">Лист «Unit No '+esc(u.p)+'» из галереи брокера (предложение целого этажа из 7 квартир). Какой именно из этажей 89–98 в галерее, не указано; по площади лист подходит ко всем: позиция '+esc(u.p)+' на уровнях 88–98 в реестре одной площади. Ключевого плана и стрелки севера на листе нет, поэтому положение на этаже он не показывает.</div></div>';
+  if(u.kp&&u.kp.img) h+='<div><h3>План сьюта · лист Emaar «Burj Dubai, levels 9 to 16»</h3><img class="planimg" src="'+esc(u.kp.img)+'" alt="План Armani Residence, сьют '+esc(u.p)+'" loading="lazy"><div class="src">Типовой лист сьюта '+esc(u.p)+' для уровней 9–16, с key plan. Площадь на листе — проектная и может отличаться от реестра DLD; в карточке выше стоит площадь DLD. '+srcList(D.meta.armani_plate.sources)+'</div></div>';
+  if(u.type) h+='<div><h3>Планировка по каталогу Bayut</h3>'+u.type.map(function(t){return '<div>'+esc(t.code)+' — '+srcList(t.src)+'</div>'+(t.img?'<img class="planimg" style="margin:6px 0" src="'+esc(t.img)+'" alt="Планировка '+esc(t.code)+' из каталога Bayut" loading="lazy">':'')}).join("")+'<div class="src">Подобрано по числу спален и площади (±1 sq ft), а не по номеру квартиры: это типовой рендер портала, зеркальный вариант и отделка могут отличаться. Обозначения типа — Bayut, не официальные коды Emaar.</div></div>';
+  if(u.ver) h+='<div><h3>Подтверждения из открытых источников</h3>'+u.ver.map(function(v){return '<div class="note">'+(v.view?'<b>Вид: '+esc(v.view)+'.</b> ':'')+esc(v.note||"")+' <span class="src">'+link(v.src)+' · достоверность: '+esc(confRu(v.conf))+'</span></div>'}).join("")+'</div>';
+  if(u.kind==="office"&&u.f>=128&&u.f<=134) h+='<div><h3>План этажа (ваши документы Emaar)</h3><img class="planimg" src="plans/cs_128_134_shell.jpg" alt="Shell and core план Corporate Suites, уровни 128–134" loading="lazy"><img class="planimg" style="margin-top:8px" src="plans/cs_128_134_fitout.jpg" alt="Пример fit-out, уровни 128–134" loading="lazy"><div class="src">Emaar Sales Offer CS-131-13101 / CS-133-13301: типовой этаж 128–134, 8 807 sq ft, 3 пассажирских и 2 сервисных лифта.</div>'
+    +D.docfacts.filter(function(f){return String(f.fact).indexOf(u.u)>=0}).map(function(f){return '<div class="note"><b>'+esc(f.fact)+':</b> '+esc(f.value)+'</div>'}).join("")+'</div>';
+  if(u.tx){ h+='<div><h3>Процедуры DLD из ваших таблиц</h3><table><tr><th>Дата</th><th>Тип</th><th class="n">AED</th><th class="n">AED/sq ft</th></tr>'
+    +u.tx.map(function(t){var ps=(t.t==="Sale"&&t.aed)?t.aed/u.sqft:null;return '<tr><td>'+esc(t.d||"—")+'</td><td>'+esc(t.t||"—")+'</td><td class="n">'+num(t.aed)+(t.aed?'<br><span class="src">'+usd(t.aed)+'</span>':'')+'</td><td class="n">'+(ps?num(ps)+'<br><span class="src">'+usd(ps)+'</span>':"")+'</td></tr>'}).join("")
+    +'</table><div class="src">Сумма — сумма процедуры: для ипотек это размер ипотеки, не цена. AED/sq ft считается только для типа Sale.</div></div>'; }
+  if(u.lv){ h+='<div><h3>Вид и объявление (ссылки из ваших файлов)</h3>'+(u.vs?'<div class="tags" style="margin-bottom:6px"><span class="tag" style="background:'+VS[u.vs][1]+';color:#fff">на фото: '+esc(VS[u.vs][0])+'</span></div>':'')+u.lv.map(function(l){
+      if(!l.ok) return '<div class="note">'+link(l.url)+' — страница не открылась.</div>';
+      return '<div class="note">'+(l.title?'<b>'+esc(l.title)+'</b><br>':'')+(l.live===true?'Активно':l.live===false?'Снято с публикации':'Статус неясен')+(l.deal?' · '+(l.deal==="rent"?"аренда":"продажа"):'')+(l.aed?' · '+num(l.aed)+' AED':'')+(l.sqft?' · '+num(l.sqft)+' sq ft':'')
+        +(l.views.length?'<br><span class="src">Слова брокера о виде:</span> '+l.views.map(esc).join(" · "):'')
+        +(l.photo?'<br><span class="src">Что видно на фото из окна:</span> '+esc(l.photo):'')
+        +(l.match===false?'<br><b>Площадь или спальни в объявлении не сходятся с реестром: возможно, ссылка привязана не к той квартире.</b>':'')
+        +'<br><span class="src">'+link(l.url)+'</span></div>'; }).join("")
+      +'<div class="src">Описание фото составлено при просмотре снимков из объявления; слова брокера и фото расходятся нередко, поэтому они показаны раздельно.</div></div>'; }
+  else if(u.lst) h+='<div><h3>Объявления (ваши файлы 0-50 / 51-100 / 100-150)</h3>'+u.lst.map(function(l){return '<div>'+link(l.url)+' <span class="src">дата в файле: '+esc(l.date||"—")+'</span></div>'}).join("")+'</div>';
+  if(u.kind==="flat"){ var ms=D.market.filter(function(x){return Math.abs(x.sqft-u.sqft)<=1}); if(ms.length){ var sa=ms.filter(function(x){return x.deal==="sale"&&x.aed}).map(function(x){return x.aed}).sort(function(a,b){return a-b}), re=ms.filter(function(x){return x.deal==="rent"&&x.aed}).map(function(x){return x.aed}).sort(function(a,b){return a-b});
+    h+='<div><h3>На порталах квартиры этой площади</h3><dl>'+(sa.length?'<dt>Продажа, объявлений</dt><dd>'+sa.length+' · от '+num(sa[0])+' до '+num(sa[sa.length-1])+' AED</dd>':'')+(re.length?'<dt>Аренда, объявлений</dt><dd>'+re.length+' · от '+num(re[0])+' до '+num(re[re.length-1])+' AED/год</dd>':'')+'</dl><div class="src">Объявления с площадью '+num(u.sqft)+' sq ft (±1); в реестре таких квартир '+mcand(u.sqft).length+'. Какое объявление относится именно к этой квартире, порталы не сообщают. Список — на вкладке «Рынок».</div></div>'; } }
+  h+=stockForm(u);
+  h+=facingNote(cellByKey[u.u]);
+  h+='<div><h3>Этаж '+esc(lv.label)+'</h3>'+planSvg(lv)+'</div>'+placementNote(lv);
+  return h;
+}
+function stockForm(u){
+  var s=stock[u.u]||{}, ln=state.stockLine; if(!stock[u.u]&&ln&&ln.cand.indexOf(u.u)>=0) s={price:ln.aed,status:"Продажа",note:[ln.view,ln.furn,ln.avail].join(", ")};
+  return '<div><h3>Мой сток</h3><form class="form" id="sf" data-unit="'+esc(u.u)+'">'
+   +'<label>Цена, AED<input id="sf-price" type="number" min="0" step="1000" value="'+esc(s.price||"")+'"></label>'
+   +'<label>Статус<select id="sf-status">'+["Продажа","Аренда","Эксклюзив","Продано"].map(function(x){return '<option'+(s.status===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>'
+   +'<label class="full">Заметка (вид, мебель, арендатор)<textarea id="sf-note" rows="2">'+esc(s.note||"")+'</textarea></label>'
+   +'<div class="full" style="display:flex;gap:8px;align-items:center"><button class="btn" type="submit">'+(stock[u.u]?"Сохранить":"Добавить в сток")+'</button>'+(stock[u.u]?'<button class="btn ghost" type="button" id="sf-del">Убрать</button>':'')+'<span class="src" id="sf-msg">'+(stockBackend==="db"?"Хранится в общей базе страницы":stockBackend==="local"?"Хранится только в этом браузере":"")+'</span></div></form></div>';
+}
+function levelCard(c){
+  var lv=c.lv, z=zoneOf(lv), h='';
+  if(lv.cat==="spire") return '<div><span class="tag">Шпиль</span><h2 style="margin-top:8px">Выше уровня 163</h2><div class="sub">до 828 м (CTBUH)</div></div><div class="note">Стальной шпиль без жилых и офисных помещений. Список уровней внутри шпиля не опубликован; ступени формы — массинг OpenStreetMap.</div>';
+  h+='<div><span class="tag">'+esc((CAT[lv.cat]||CAT.unknown)[0])+'</span><h2 style="margin-top:8px">Уровень '+esc(lv.label)+'</h2><div class="sub">≈ '+num(lv.z0)+'–'+num(lv.z1)+' м над землёй (интерполяция между опорными отметками)</div></div>';
+  if(z) h+='<div><h3>Назначение</h3><div>'+esc(z.use)+'</div><div class="src" style="margin-top:6px">Достоверность: '+esc(confRu(z.conf))+' · '+srcList(z.src)+'</div></div>'+(z.notes?'<div class="note">'+esc(z.notes)+'</div>':'');
+  if(lv.units.length){ h+='<div><h3>Зарегистрированные юниты (DLD): '+lv.units.length+'</h3>'+unitTable(lv.units.map(function(n){return U[n]}))+'</div>'; }
+  else h+='<div class="empty">На этом уровне нет юнитов в реестре DLD.</div>';
+  if(lv.cat==="hotel") h+='<div><h3>Armani Hotel</h3><div>'+num(D.hotel.total_keys)+' номеров; в DLD отель зарегистрирован одним объёмом, без поштучных номеров.</div><table><tr><th>Категория</th><th class="n">м²</th></tr>'+D.hotel.room_categories.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="n">'+num(r.sqm)+'</td></tr>'}).join("")+'</table><div class="src">'+srcList(D.hotel.sources)+' · распределение номеров по этажам не опубликовано</div></div>';
+  h+='<div><h3>Схема этажа</h3>'+planSvg(lv)+'</div>';
+  if(lv.units.length>1) h+=placementNote(lv);
+  return h;
+}
+function unitTable(us){
+  return '<table><tr><th>Юнит</th><th>Тип</th><th class="n">sq ft</th><th class="n">м²</th><th></th></tr>'+us.map(function(u){
+    return '<tr class="row'+(u.u===state.sel?" sel":"")+'" data-key="'+esc(u.u)+'"><td>'+esc(u.u)+'</td><td>'+esc(u.kind==="flat"?BEDN[Math.min(5,u.beds)]:u.kind==="office"?"Офис":"Коммерция")+'</td><td class="n">'+num(u.sqft)+'</td><td class="n">'+num(u.sqm,1)+'</td><td>'+(stock[u.u]?"● сток":u.lst?"○ портал":"")+'</td></tr>'}).join("")+'</table>';
+}
+function restBlock(){
+  var r=D.meta.dld_rest; if(!r) return ""; var fl=D.units.filter(function(u){return u.kind==="flat"}), mine={}; fl.forEach(function(u){mine[u.beds]=(mine[u.beds]||0)+1});
+  var rows=[0,1,2,3,4,5].map(function(b){ var a=mine[b]||0, x=r.beds[b]; return '<tr><td>'+BEDN[b]+'</td><td class="n">'+num(x)+'</td><td class="n">'+num(a)+'</td><td class="n">'+(a===x?"":(a-x>0?"+":"")+(a-x))+'</td></tr>'; }).join("");
+  return '<div><h3>'+B("Проект в Dubai REST (DLD)","Project in Dubai REST (DLD)")+'</h3><dl><dt>'+B("Проект","Project")+'</dt><dd>'+esc(r.name)+' · № '+r.project_no+'</dd><dt>'+B("Статус","Status")+'</dt><dd>'+esc(r.status)+'</dd><dt>'+B("Площадь проекта","Project area")+'</dt><dd>'+num(r.area_sqm,2)+' m² · '+num(r.area_sqm*10.7639104)+' sq ft</dd><dt>'+B("Юнитов","Units")+'</dt><dd>'+num(r.units)+' ('+num(r.residential)+B(" жилых, "," residential, ")+num(r.commercial)+B(" коммерческих"," commercial")+')</dd><dt>'+B("Начало строительства","Started")+'</dt><dd>'+esc(r.started)+'</dd><dt>'+B("Завершение","Completion")+'</dt><dd>'+esc(r.completion)+'</dd><dt>'+B("Регистрация проекта","Registered")+'</dt><dd>'+esc(r.registered)+'</dd><dt>'+B("Управляющая компания","Management company")+'</dt><dd>'+esc(r.manager)+' · #'+esc(r.manager_no)+'</dd></dl>'
+   +'<table style="margin-top:8px"><tr><th>'+B("Тип","Type")+'</th><th class="n">Dubai REST</th><th class="n">'+B("Реестр 22.10.2026","Registry 22 Oct 2026")+'</th><th class="n">'+B("Разница","Diff")+'</th></tr>'+rows
+   +'<tr><td>'+B("Жилых всего","Residential total")+'</td><td class="n">'+num(r.residential)+'</td><td class="n">'+num(fl.length)+'</td><td class="n">'+(fl.length-r.residential)+'</td></tr><tr><td>'+B("Коммерческих","Commercial")+'</td><td class="n">'+num(r.commercial)+'</td><td class="n">'+num(D.units.length-fl.length)+'</td><td class="n">'+(D.units.length-fl.length-r.commercial)+'</td></tr></table>'
+   +'<div class="src">'+B("Dubai REST — по вашим скриншотам приложения DLD (более ранние данные; сейчас этих экранов в приложении нет). Модель построена по снимку реестра DLD от 22.10.2026. Расхождения (2 BR, 4 BR, коммерция) модель не «исправляет»: вероятные причины — объединение квартир и перерегистрация юнитов между снимками, но по документам это не проверено.","Dubai REST figures come from your screenshots of the DLD app (older data; these screens are no longer in the app). The model is built on the DLD registry snapshot of 22 Oct 2026. The model does not “fix” the differences (2 BR, 4 BR, commercial): merged apartments and re-registered units between snapshots are the likely causes, but this has not been checked against documents.")+'</div></div>';
+}
+function paneObj(){
+  var c=state.sel&&cellByKey[state.sel];
+  if(!c){ var m=D.meta.counts; return '<div><h2>Башня изнутри</h2><p class="sub">Кликните по юниту на модели или введите номер. Каждое поле в карточке — из источника, расчёты подписаны.</p></div>'
+    +'<div class="kpi"><div><b>'+num(D.meta.units_total)+'</b><span>юнитов в реестре DLD</span></div><div><b>'+num(m.residence)+'</b><span>The Residences, ур. 19–107</span></div><div><b>'+num(m.armani)+'</b><span>Armani Residences, ур. 9–16</span></div>'
+    +'<div><b>'+num(m.office)+'</b><span>офисных этажей-юнитов</span></div><div><b>'+num(Object.keys(stock).length)+'</b><span>в моём стоке</span></div><div><b>'+num(D.units.filter(function(u){return u.lst}).length)+'</b><span>с объявлением в моих файлах</span></div></div>'
+    +'<div><h3>The Residences по спальням (DLD)</h3><table><tr><th>Тип</th><th class="n">Юнитов</th></tr>'+BEDN.map(function(n,i){return '<tr><td>'+n+'</td><td class="n">'+num(m["res_"+i]||0)+'</td></tr>'}).join("")+'</table></div>'
+    +restBlock()+'<div class="quote">Сначала реестр, потом планировка.</div>'; }
+  return c.unit?unitCard(c.unit,c.lv):levelCard(c);
+}
+function paneFloors(){
+  var h='<div><h2>Все уровни</h2><p class="sub">Снизу вверх. Клик — перейти к уровню.</p></div><table><tr><th>Ур.</th><th>Зона</th><th class="n">Юнитов</th><th class="n">≈ м</th></tr>';
+  D.levels.forEach(function(lv){ if(lv.k<0) return; var key=lv.units.length?lv.units[0]:"L"+lv.k; h+='<tr class="row" data-level="'+lv.k+'"><td>'+esc(lv.label)+'</td><td><i class="sw" style="background:'+(CAT[lv.cat]||CAT.unknown)[1]+'"></i> '+esc((CAT[lv.cat]||CAT.unknown)[0])+'</td><td class="n">'+(lv.units.length||"")+'</td><td class="n">'+num(lv.z0)+'</td></tr>'; });
+  return h+'</table><div class="src">Подвальные уровни B2, B1 и Concourse в 3D не показаны. Высоты — интерполяция между опорными отметками (см. «Источники»).</div>';
+}
+function paneStock(){
+  var mine=Object.keys(stock).sort(function(a,b){return a-b}), h='<div><h2>Мой сток</h2><p class="sub">'+(stockBackend==="db"?"Сохраняется в базе страницы и виден с любого устройства.":stockBackend==="local"?"База страницы недоступна: сток сохраняется только в этом браузере.":"")+'</p></div>';
+  h+='<div><h3>Привязано к юнитам: '+mine.length+'</h3>'+(mine.length?'<table><tr><th>Юнит</th><th>Статус</th><th class="n">Цена, AED</th><th class="n">AED/sq ft</th></tr>'+mine.map(function(n){var s=stock[n],u=U[n];return '<tr class="row" data-key="'+esc(n)+'"><td>'+esc(n)+'</td><td>'+esc(s.status||"")+'</td><td class="n">'+num(s.price)+(s.price?'<br><span class="src">'+usd(s.price)+'</span>':'')+'</td><td class="n">'+(u&&s.price?num(s.price/u.sqft)+'<br><span class="src">'+usd(s.price/u.sqft)+'</span>':"")+'</td></tr>'}).join("")+'</table>':'<div class="empty">Пока пусто. Откройте юнит и нажмите «Добавить в сток», либо привяжите строку из таблицы ниже.</div>')+'</div>';
+  h+='<div><h3>Строки из файла «burj khalifa units.xlsx»</h3><div class="src" style="margin-bottom:6px">В файле нет номеров квартир. «Кандидаты» — юниты реестра с тем же числом спален и той же площадью (±1 sq ft); это подсказка, а не привязка.</div><table><tr><th>Тип</th><th class="n">sq ft</th><th>Вид</th><th class="n">Цена</th><th class="n">Канд.</th></tr>'
+    +D.stock.map(function(s){return '<tr class="row'+(state.stockLine===s?" sel":"")+'" data-line="'+esc(s.id)+'"><td>'+esc(s.beds_text)+'</td><td class="n">'+num(s.sqft)+'</td><td>'+esc(s.view)+'</td><td class="n">'+esc(s.price_text)+'</td><td class="n">'+s.cand.length+'</td></tr>'}).join("")+'</table></div>';
+  if(state.stockLine){ var s=state.stockLine; h+='<div><h3>Кандидаты: '+esc(s.beds_text)+', '+num(s.sqft)+' sq ft, '+esc(s.avail)+', '+esc(s.furn)+'</h3>'+(s.cand.length?unitTable(s.cand.map(function(n){return U[n]})):'<div class="empty">В реестре нет юнита с такой площадью и числом спален.</div>')+'<div class="src">Откройте нужный юнит и добавьте его в сток — цена из строки подставится.</div></div>'; }
+  return h;
+}
+function mcand(sq){ return D.units.filter(function(u){return u.kind==="flat"&&Math.abs(u.sqft-sq)<=1}); }
+function paneMarket(){
+  var f=state.mf||(state.mf={deal:"sale",one:false}), rows=D.market.filter(function(x){return x.deal===f.deal&&(!f.one||x.st<=2)}).sort(function(a,b){return (a.aed||9e15)-(b.aed||9e15)});
+  var h='<div><h2>Рынок сейчас</h2><p class="sub">Объявления Property Finder и Bayut по башне, собраны '+esc(D.meta.generated)+'. Порталы не показывают номер квартиры: «кандидаты» — квартиры реестра той же площади (±1 sq ft). Одна квартира часто выставлена несколькими брокерами, поэтому объявлений больше, чем квартир.</p></div>'
+    +'<div class="ctl" style="flex-wrap:wrap"><button class="btn '+(f.deal==="sale"?"on":"ghost")+'" data-mf="sale">Продажа · '+D.market.filter(function(x){return x.deal==="sale"}).length+'</button><button class="btn '+(f.deal==="rent"?"on":"ghost")+'" data-mf="rent">Аренда · '+D.market.filter(function(x){return x.deal==="rent"}).length+'</button><button class="btn '+(f.one?"on":"ghost")+'" data-mf="one">Только с 1–2 стояками</button></div>';
+  if(state.msel){ var x=state.msel, cs=mcand(x.sqft), d=x.d;
+    h+='<div class="note"><b>'+esc(x.title||"Объявление")+'</b><br>'+esc(x.site)+' · '+(x.deal==="rent"?"аренда":"продажа")+' · '+esc(String(x.beds==null?"":x.beds))+' · '+num(x.sqft)+' sq ft'+(x.aed?' · '+num(x.aed)+' AED'+(x.deal==="sale"?' · '+num(x.aed/x.sqft)+' AED/sq ft':''):'')
+      +(d?(d.live===false?'<br>Снято с публикации':'')+(d.views.length?'<br><span class="src">Слова брокера о виде:</span> '+d.views.map(esc).join(" · "):'')+(d.floor.length?'<br><span class="src">Об этаже:</span> '+d.floor.map(esc).join(" · "):'')+(d.photo?'<br><span class="src">Что видно на фото из окна:</span> '+esc(d.photo):''):'')
+      +'<br><span class="src">'+link(x.url)+'</span></div><div><h3>Кандидаты: '+cs.length+' кв., позиции '+esc(cs.map(function(u){return u.p}).filter(function(v,i,a){return a.indexOf(v)===i}).sort().join(", "))+'</h3>'+unitTable(cs)+'</div>'; }
+  h+='<table><tr><th>Тип</th><th class="n">sq ft</th><th class="n">Цена, AED</th><th class="n">Канд.</th><th>Заголовок</th></tr>'+rows.map(function(x){return '<tr class="row'+(state.msel===x?" sel":"")+'" data-mk="'+esc(x.id)+'"><td>'+esc(String(x.beds==null?"":x.beds).replace("Bedrooms","BR").replace("Bedroom","BR"))+'</td><td class="n">'+num(x.sqft)+'</td><td class="n">'+num(x.aed)+(x.aed?'<br><span class="src">'+usd(x.aed)+'</span>':'')+'</td><td class="n">'+x.n+'</td><td>'+esc((x.title||"").slice(0,46))+'</td></tr>'}).join("")+'</table>';
+  return h;
+}
+function dirRu(b){ return ["север","северо-восток","восток","юго-восток","юг","юго-запад","запад","северо-запад"][Math.round(b/45)%8]; }
+function paneNear(){
+  if(!CTX) return '<div><h2>Рядом с башней</h2><p class="sub">Карта района не загрузилась.</p></div>';
+  var st=((CTX.metro||{}).stations||[]).filter(function(x){return x.d<=5200}), ed=CTX.schools||[], lm=CTX.labels.concat(CTX.far).slice().sort(function(a,b){return a.d-b.d});
+  function tbl(rows,kind){ return '<table><tr><th>Название</th>'+(kind?'<th>Тип</th>':'')+'<th class="n">По прямой</th><th>Сторона</th></tr>'+rows.map(function(r){return '<tr class="row" data-poi="'+r.x+','+r.y+'"><td>'+esc(r.t)+'</td>'+(kind?'<td>'+esc(r.kind||"")+'</td>':'')+'<td class="n">'+km(r.d)+'</td><td>'+dirRu(r.b)+'</td></tr>'}).join("")+'</table>'; }
+  return '<div><h2>Рядом с башней</h2><p class="sub">Расстояния — по прямой от центра башни, не пешком и не на машине. Клик по строке поворачивает вид к объекту.</p></div>'
+   +'<div><h3>Метро и трамвай · до 5 км</h3>'+tbl(st,true)+'</div>'
+   +'<div><h3>Школы, детские сады, вузы · до 4 км ('+ed.length+')</h3>'+tbl(ed,true)+'<div class="src">Список — объекты OpenStreetMap с тегом школы, детского сада, колледжа или университета. Полнота зависит от картографов: школа может отсутствовать на карте или называться иначе. Рейтинги и программы здесь не указаны.</div></div>'
+   +'<div><h3>Ориентиры</h3>'+tbl(lm,false)+'</div>'
+   +'<div class="src">Источник: OpenStreetMap (© участники OSM, ODbL), выгрузка 29.11.2026.</div>';
+}
+function paneSrc(){
+  var m=D.meta, q=D.qa, h='<div><h2>Источники и границы достоверности</h2></div>';
+  if(q) h+='<div><h3>Контроль качества · '+esc(q.date)+'</h3><table><tr><th>Проверка</th><th>Итог</th></tr>'+q.checks.map(function(c,ci){return '<tr><td>'+(LANG==="en"&&EN.dmap[c.name]==null?"Check "+(ci+1):esc(c.name))+'</td><td>'+(c.ok?'✓ ':'✗ ')+(LANG==="en"?(c.ok?"passed":"failed"):esc(c.result))+'</td></tr>'}).join("")+'</table></div>';
+  h+='<div><h3>Юниты</h3><div>'+esc(m.registry.name)+'. '+esc(m.registry.check)+'. '+link(m.registry.url)+'</div><div class="src" style="margin-top:4px">Не вошли в модель: '+num(m.excluded_other_building)+' юнитов соседнего здания «The Residence | Burj Khalifa» на том же участке. Отель зарегистрирован одним объёмом.</div></div>';
+  h+='<div><h3>Карта Дубая вокруг башни</h3><div>Карта — OpenStreetMap (© участники OSM, ODbL), выгрузка 29.11.2026, кадр 39 × 32 км: от Dubai Marina и Palm Jumeirah до аэропорта и Creek. Море построено по береговой линии OSM; острова, пляжи, каналы, парки, поля для гольфа, линии метро и взлётные полосы — по объектам OSM. Детализация убывает с расстоянием: до 1,8 км показаны все здания, вся зелень, отдельные деревья и все дороги; до 6 км — здания с указанной высотой от 30 м; дальше — здания от 120 м и магистрали. Где высота здания в OSM не указана, оно показано условной высотой 10 м и полупрозрачным (в радиусе 1,8 км таких большинство), поэтому ближняя застройка местами выше нарисованной. От центра башни по прямой: Dubai Fountain ≈ 255 м на юг, станция метро Burj Khalifa / Dubai Mall ≈ 680 м, DIFC ≈ 2 км на северо-восток, открытый берег моря ≈ 3,3 км на северо-запад (азимут ≈ 298°).</div><div class="note" style="margin-top:6px">Кнопка «Вид из окна» ставит камеру у фасада выбранной квартиры на высоте её этажа. Это геометрическая прикидка по реконструкции раскладки и объёмам OSM, а не фотография: фактический вид проверяйте на объекте.</div></div>';
+  h+='<div><h3>Форма башни</h3>'+m.geometry_sources.map(function(s){return '<div>'+esc(s.t)+' — '+link(s.u)+'</div>'}).join("")+'<div class="note" style="margin-top:6px">График уступов по уровням нигде не опубликован. Какое крыло отступает и на сколько — оценка картографов OSM (высоты округлены до 5 м). На этажах 19–111 уровень каждого уступа уточнён по реестру DLD: это этаж, где меняется число квартир (26, 34, 43, 53, 64, 76, 87, 99); с высотами OSM это сходится в пределах 1–2 этажей. Ширина крыла (24 м) и глубина ячеек — допущение модели.</div><img class="planimg" style="margin-top:8px" src="plans/som_tiers.jpg" alt="Диаграмма SOM: ярусы башни и типовые формы этажей" loading="lazy"><div class="src">Диаграмма SOM из вашей папки: ярусы 0–27 и формы этажей на уровнях 7, 19, 43, 76, 99, 122, 124, 144, 156.</div></div>';
+  h+='<div><h3>Высоты уровней</h3><table><tr><th>Уровень</th><th class="n">м</th><th>Источник</th></tr>'+m.anchors.slice(1).map(function(a){return '<tr><td>'+a.level+'</td><td class="n">'+num(a.m,1)+'</td><td>'+(a.url?link(a.url,a.what):esc(a.what))+'</td></tr>'}).join("")+'</table><div class="src">Между опорными отметками — линейная интерполяция. Поэтажные высоты не опубликованы.</div></div>';
+  var vf=m.view_fit;
+  h+='<div><h3>Раскладка квартир по крыльям</h3><div class="note"><b>Armani 9–16 — по документу.</b> Key plan Emaar с номерами 01–18 и стрелкой севера: 01 у ядра на северной стороне восточного крыла, дальше по часовой стрелке (восток → юг → запад).</div>'
+    +'<div class="note warn" style="margin-top:6px"><b>Жилые этажи — реконструкция по фотографиям.</b> По ссылкам из ваших файлов открыты 92 объявления с известным номером квартиры; на фото из окон у '+(vf?vf.evidence.length:0)+' квартир уверенно опознан ориентир (чаша фонтана, Опера и Burj Park, Boulevard Plaza и Address Sky View, море). Ещё '+(vf?vf.market_n:0)+' объявлений без номера квартиры (сторона по фото, возможные квартиры — по площади; объявления одной площади с одной и той же стороной объединены в одно, поэтому число консервативное) проверяют тот же вопрос независимо. Для каждой зоны проверены варианты «первое крыло × направление»: лучший вариант и число совпадений — в таблице. Вариант подбирался по этим же фото, независимой проверки нет; границы ячеек внутри крыла приблизительны.</div>'
+    +(vf?'<table style="margin-top:8px"><tr><th>Уровни</th><th>Первое крыло</th><th class="n">Квартиры с номером</th><th class="n">Объявления без номера</th></tr>'+m.layout_zones.map(function(z){var f=vf.zones[z.id]||{n:0,best_ok:0,best_miss:[]};return '<tr><td>'+esc(z.id)+'</td><td>'+esc(WRU[WN[z.start]])+'</td><td class="n">'+f.best_ok+' из '+f.n+'</td><td class="n">'+(vf.market&&vf.market[z.id]&&vf.market[z.id]["ESW"[z.start]+"+"]?vf.market[z.id]["ESW"[z.start]+"+"][0]+' из '+vf.market[z.id]["ESW"[z.start]+"+"][1]:"—")+'</td></tr>'}).join("")+'</table><div class="src">Объявление без номера считается совпавшим, если хотя бы одна из квартир той же площади в этой зоне смотрит в увиденную сторону — тест мягкий, но случайное совпадение даёт около 30–40 %. Позиции идут группами по крыльям и в реестре DLD: на уровнях 35–37 три одинаковые четвёрки площадей.</div>':'')
+    +'<div class="form" style="margin-top:8px">'+m.layout_zones.filter(function(z){return !z.fixed}).map(function(z){var cur=layoutOv[z.id]!=null?layoutOv[z.id]:z.start;return '<label>Первое крыло, ур. '+esc(z.id)+'<select class="lay" data-zone="'+esc(z.id)+'">'+WN.map(function(w,i){return '<option value="'+i+'"'+(cur===i?" selected":"")+'>'+WRU[w]+'</option>'}).join("")+'</select></label>'}).join("")+'</div><div class="src">Если по объекту знаете иначе — поменяйте здесь; настройка хранится в этом браузере.</div></div>';
+  h+='<div><h3>'+B("Валюта","Currency")+'</h3><div>'+B("Все суммы показаны в дирхамах и в долларах США по фиксированной привязке 1 USD = 3,6725 AED. Доллары — пересчёт, а не цена из источника.","All amounts are shown in dirhams and in US dollars at the fixed peg 1 USD = 3.6725 AED. Dollar figures are a conversion, not a price from the source.")+'</div></div>';
+  h+='<div><h3>Чего в модели нет</h3><div class="note">Планировок отдельных квартир с привязкой к номеру (кроме 10 листов Emaar для уровней 91, 104, 105 и каталога Bayut по площади); видов по каждой квартире; распределения номеров отеля по этажам; уровней 108–111 и технических этажей как юнитов; имён и контактов собственников — они намеренно не перенесены из ваших таблиц.</div></div>';
+  h+='<div><h3>Сверка с вашими таблицами</h3><div>Сравнено площадей: '+num(m.broker_area_check.compared)+', расхождений больше 0,5 м²: '+num(m.broker_area_check.mismatch_gt_0_5_sqm)+' ('+m.broker_area_check.examples.map(function(e){return esc(e[0])}).join(", ")+').</div></div>';
+  return h;
+}
+function render(){
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===state.tab)});
+  var p=$("#pane"); var __h=state.tab==="obj"?paneObj():state.tab==="floors"?paneFloors():state.tab==="stock"?paneStock():state.tab==="market"?paneMarket():state.tab==="near"?paneNear():paneSrc(); p.innerHTML=__h; addUsd(p); p.scrollTop=0;
+}
+
+/* ---------- сток ---------- */
+function stockChanged(){ if(mesh) paint(); render(); }
+function saveStock(unit,rec){
+  if(stockBackend==="db") return rec?db.doc("stock/"+unit).set(rec):db.doc("stock/"+unit).delete();
+  if(rec) stock[unit]=rec; else delete stock[unit]; ls("bk_stock",stock); stockChanged(); return Promise.resolve();
+}
+function initStock(){
+  var done=false, t=setTimeout(function(){ if(!done) local(); },10500);
+  function local(){ done=true; stockBackend="local"; stock=ls("bk_stock")||{}; stockChanged(); }
+  if(!(window.claude&&window.claude.use)){ clearTimeout(t); local(); return; }
+  window.claude.use("db").then(function(d){ if(done) return; clearTimeout(t); if(!d){ local(); return; } db=d; done=true; stockBackend="db";
+    db.collection("stock").onSnapshot(function(snap){ var s={}; snap.docs.forEach(function(x){var v=x.data(); if(v&&U[x.id]) s[x.id]={price:Number(v.price)||null,status:String(v.status||""),note:String(v.note||""),updated:String(v.updated||"")}}); stock=s; stockChanged(); },
+      function(){ stockBackend="local"; stock=ls("bk_stock")||{}; stockChanged(); });
+  }).catch(function(){ if(!done){clearTimeout(t); local();} });
+}
+
+/* ---------- события ---------- */
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button"); if(b){state.tab=b.dataset.tab; render();}});
+$("#pane").addEventListener("click",function(e){
+  var r=e.target.closest("[data-key]"); if(r){ select(r.dataset.key); return; }
+  r=e.target.closest("[data-level]"); if(r){ var lv=L[r.dataset.level]; select(lv.units.length?lv.units[0]:"L"+lv.k); return; }
+  r=e.target.closest("[data-poi]"); if(r){ var xy=r.dataset.poi.split(",").map(Number), d=Math.hypot(xy[0],xy[1])||1, ux=xy[0]/d, uy=xy[1]/d; state.slice=false; applySlice(); lateral=0; $("#panX").value=0; controls.target.set(xy[0],0,-xy[1]); var back=Math.min(900,d*0.6)+250, hgt=Math.max(350,d*0.5); camera.position.set(xy[0]-ux*(d+back)*0+(-ux)*back+ux*0, hgt, -(xy[1]-uy*back)); camera.position.set(-ux*back+xy[0]-ux*d*0.15, hgt, -(-uy*back+xy[1]-uy*d*0.15)); needs=true; return; }
+  r=e.target.closest("[data-mf]"); if(r){ var v=r.dataset.mf; if(v==="one") state.mf.one=!state.mf.one; else state.mf.deal=v; render(); return; }
+  r=e.target.closest("[data-mk]"); if(r){ var mk=D.market.filter(function(x){return x.id===r.dataset.mk})[0]; state.msel=state.msel===mk?null:mk; state.hl={}; if(state.msel){ var cs0=mcand(mk.sqft); cs0.forEach(function(u){state.hl[u.u]=1}); if(cs0.length&&L[cs0[0].f]){ var zs=cs0.map(function(u){return L[u.f].z0}), z0=Math.min.apply(null,zs), z1=Math.max.apply(null,zs); state.sel=null; markSel(); state.slice=false; applySlice(); fly((z0+z1)/2,Math.max(260,(z1-z0)*2.2+160)); } } state.mode="cand"; $("#mode").value="cand"; paint(); var sc=$("#pane").scrollTop; render(); $("#pane").scrollTop=state.msel?0:sc; return; }
+  r=e.target.closest("[data-line]"); if(r){ var s=D.stock.filter(function(x){return x.id===r.dataset.line})[0]; state.stockLine=state.stockLine===s?null:s; state.mode="stock"; $("#mode").value="stock"; paint(); render(); return; }
+  if(e.target.id==="sf-del"){ var f=$("#sf"); saveStock(f.dataset.unit,null).catch(function(){$("#sf-msg").textContent="Не удалось удалить: нет прав на запись."}); }
+});
+$("#pane").addEventListener("submit",function(e){ if(e.target.id!=="sf") return; e.preventDefault(); var un=e.target.dataset.unit, price=Number($("#sf-price").value)||null;
+  saveStock(un,{unit:un,price:price,status:$("#sf-status").value,note:$("#sf-note").value.slice(0,500),updated:new Date().toISOString()}).then(function(){var m=$("#sf-msg"); if(m) m.textContent="Сохранено";}).catch(function(){$("#sf-msg").textContent="Не сохранено: нет прав на запись в базу."}); });
+$("#pane").addEventListener("change",function(e){ if(e.target.classList.contains("lay")){ layoutOv[e.target.dataset.zone]=Number(e.target.value); ls("bk_layout2",layoutOv); buildCells(); buildMesh(); markSel(); } });
+function find(){ var v=$("#q").value.trim().toUpperCase(); if(!v) return; if(!select(v)){ if(L[v]&&L[v].k>=0){ var lv=L[v]; select(lv.units.length?lv.units[0]:"L"+lv.k); } else { state.tab="obj"; state.sel=null; markSel(); $("#pane").innerHTML='<div><h2>'+esc(v)+' нет в реестре</h2><p class="sub">В реестре DLD по башне нет юнита с таким номером. Формат: этаж + двузначная позиция, например 7802 или 10405. Уровня 108 как юнита в реестре нет.</p></div>'; } } }
+$("#go").addEventListener("click",find); $("#q").addEventListener("keydown",function(e){if(e.key==="Enter")find()});
+$("#mode").addEventListener("change",function(e){state.mode=e.target.value; paint(); render();});
+$("#fbeds").addEventListener("change",function(e){state.fbeds=e.target.value; paint(); render();});
+$("#bslice").addEventListener("click",function(){ state.slice=!state.slice; if(state.slice&&!state.sel){state.slice=false; return;} applySlice(); });
+$("#btop").addEventListener("click",function(){ var c=state.sel&&cellByKey[state.sel]; if(c){state.slice=true; applySlice(); fly(c.lv.z1,330,true);} else fly(380,2600,true); });
+$("#breset").addEventListener("click",function(){resetView();});
+$("#blang").addEventListener("click",function(){ LANG=LANG==="en"?"ru":"en"; ls("bk_lang",LANG); defs(); applyStatic(); if(mesh){ paint(); drawContext(); } else legend(); render(); });
+$("#bsky").addEventListener("click",function(){ SKY=SKY==="auto"?"day":SKY==="day"?"night":"auto"; ls("bk_sky",SKY); applySky(); skyBtn(); });
+setInterval(function(){ if(SKY==="auto"&&scene&&state._night!==isNight()){ state._night=isNight(); applySky(); } },60000);
+$("#bwin").addEventListener("click",function(){ var c=state.sel&&cellByKey[state.sel]; if(!c||!c.unit){ $("#tip").hidden=true; state.tab="obj"; $("#pane").insertAdjacentHTML("afterbegin",'<div class="note">Сначала выберите квартиру — кликом по башне или поиском по номеру.</div>'); return; }
+  var P=c.pts, m=P[Math.floor(P.length/2)], b=facingOf(c)*Math.PI/180, z=(c.lv.z0+c.lv.z1)/2+0.4, dx=Math.sin(b), dy=Math.cos(b);
+  state.slice=false; applySlice(); lateral=0; $("#panX").value=0;
+  camera.position.set(m.x+dx*3,z,-(m.y+dy*3)); controls.target.set(m.x+dx*900,Math.max(0,z-150),-(m.y+dy*900)); needs=true; });
+$("#barea").addEventListener("click",function(){ if(!CTX) return; state.slice=false; applySlice(); lateral=0; $("#panX").value=0; state.areaStep=((state.areaStep||0)%2)+1; if(state.areaStep===1){ controls.target.set(-1300,0,-700); camera.position.set(1900,3000,2600); } else { controls.target.set(-4000,0,1500); camera.position.set(9000,17000,16000); } needs=true; });
+$("#panY").addEventListener("input",function(e){ panTo(Number(e.target.value),lateral); });
+$("#panX").addEventListener("input",function(e){ panTo(controls.target.y,Number(e.target.value)); });
+
+fetch("i18n_en.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(t){ if(t) EN=t; defs(); applyStatic(); return fetch("tower.json"); }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
+  D=d; d.units.forEach(function(u){U[u.u]=u}); d.levels.forEach(function(l){L[l.k]=l; L[l.label]=l;});
+  buildCells(); $("#load").hidden=true; window.__bk={D:D,cells:cells,cellByKey:cellByKey,select:select,state:state};
+  if(T&&T.OrbitControls){ try{ init3d(); }catch(e){ $("#load").hidden=false; $("#load").textContent="3D недоступно в этом браузере (WebGL). Карточки и списки работают."; } }
+  else { $("#load").hidden=false; $("#load").textContent="Не загрузилась 3D-библиотека. Карточки и списки работают."; }
+  render(); initStock();
+  fetch("context.json").then(function(r){return r.ok?r.json():null}).then(function(c){ if(c){ CTX=c; drawContext(); render(); } }).catch(function(){});
+}).catch(function(e){ $("#load").textContent="Не удалось загрузить данные башни (tower.json)."; });
+})();
+</script>

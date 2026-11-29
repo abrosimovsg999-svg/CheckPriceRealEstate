@@ -1,7 +1,7 @@
 {
   "burj_khalifa": {
     "method": "v2_layout_priority",
-    "generated_at": "2026-11-29T12:36:16+00:00",
+    "generated_at": "2026-11-29T13:27:00+00:00",
     "n_tested": 86,
     "n_ok": 43,
     "mdape_pct": 8.79,
@@ -103,6 +103,90 @@
     "data_range": [
       "2026-01-02",
       "2026-11-16"
-    ]
+    ],
+    "no_bedrooms": {
+      "inferred": {
+        "n_tested": 51,
+        "n_ok": 42,
+        "insufficient_pct": 17.6,
+        "mdape_pct": 8.53,
+        "mape_pct": 12.94,
+        "in_range_pct": 57.1,
+        "median_range_width_pct": 23.5,
+        "in_wide_pct": 78.6,
+        "median_wide_width_pct": 49.0,
+        "median_wide_down_pct": 17.0,
+        "median_wide_up_pct": 30.3,
+        "by_comp_count": {
+          "lt15": {
+            "n_tested": 13,
+            "n_ok": 13,
+            "insufficient_pct": 0.0,
+            "mdape_pct": 8.03,
+            "mape_pct": 9.6,
+            "in_range_pct": 61.5,
+            "median_range_width_pct": 23.3,
+            "in_wide_pct": 84.6,
+            "median_wide_width_pct": 51.8,
+            "median_wide_down_pct": 18.2,
+            "median_wide_up_pct": 30.9
+          },
+          "ge15": {
+            "n_tested": 29,
+            "n_ok": 29,
+            "insufficient_pct": 0.0,
+            "mdape_pct": 8.81,
+            "mape_pct": 14.43,
+            "in_range_pct": 55.2,
+            "median_range_width_pct": 23.6,
+            "in_wide_pct": 75.9,
+            "median_wide_width_pct": 47.3,
+            "median_wide_down_pct": 16.5,
+            "median_wide_up_pct": 29.8
+          }
+        }
+      },
+      "area_only": {
+        "n_tested": 34,
+        "n_ok": 3,
+        "insufficient_pct": 91.2,
+        "mdape_pct": 9.96,
+        "mape_pct": 8.94,
+        "in_range_pct": 66.7,
+        "median_range_width_pct": 29.7,
+        "in_wide_pct": 100.0,
+        "median_wide_width_pct": 47.1,
+        "median_wide_down_pct": 23.9,
+        "median_wide_up_pct": 19.9,
+        "by_comp_count": {
+          "lt15": {
+            "n_tested": 2,
+            "n_ok": 2,
+            "insufficient_pct": 0.0,
+            "mdape_pct": 8.43,
+            "mape_pct": 8.43,
+            "in_range_pct": 50.0,
+            "median_range_width_pct": 24.7,
+            "in_wide_pct": 100.0,
+            "median_wide_width_pct": 40.9,
+            "median_wide_down_pct": 17.6,
+            "median_wide_up_pct": 23.3
+          },
+          "ge15": {
+            "n_tested": 1,
+            "n_ok": 1,
+            "insufficient_pct": 0.0,
+            "mdape_pct": 9.96,
+            "mape_pct": 9.96,
+            "in_range_pct": 100.0,
+            "median_range_width_pct": 29.7,
+            "in_wide_pct": 100.0,
+            "median_wide_width_pct": 47.1,
+            "median_wide_down_pct": 27.1,
+            "median_wide_up_pct": 19.9
+          }
+        }
+      }
+    }
   }
 }

@@ -67,11 +67,12 @@ def eligible_pool(transactions: list[Transaction], building_key: str, as_of: dat
 
 
 def select_comps(pool: list[Transaction], unit: UnitCard, as_of: date, months: int) -> list[Comp]:
-    """Same bedrooms, area within +-15 %, last `months` months up to and including as_of."""
+    """Area within +-15 %, last `months` months up to and including as_of; same bedrooms when the unit's
+    bedroom count is known (inferred or read from the document), otherwise by area alone."""
     start = months_before(as_of, months)
     out = []
     for t in pool:
-        if not (start < t.date <= as_of) or t.bedrooms != unit.bedrooms:
+        if not (start < t.date <= as_of) or (unit.bedrooms is not None and t.bedrooms != unit.bedrooms):
             continue
         diff = (t.area_sqm - unit.area_sqm) / unit.area_sqm * 100.0
         if abs(diff) > AREA_WINDOW_PCT:
@@ -80,6 +81,32 @@ def select_comps(pool: list[Transaction], unit: UnitCard, as_of: date, months: i
         out.append(Comp(t, tier, round(diff, 2)))
     out.sort(key=lambda c: (c.transaction.date, c.transaction.transaction_number), reverse=True)
     return out
+
+
+# Bedroom inference from the building's own sales (the Title Deed does not state bedrooms).
+INFER_TIERS_PCT = (SAME_LAYOUT_PCT, 5.0)   # area tiers tried in this order
+INFER_MIN_SALES = 3
+INFER_MIN_SHARE = 0.80
+
+
+def infer_bedrooms(pool: list[Transaction], area_sqm: float, as_of: date) -> Optional[tuple[int, int, int, float]]:
+    """Bedroom label of the building's eligible sales with nearly the same area.
+
+    Tiers are tried tightest first. A tier with fewer than INFER_MIN_SALES sales is skipped (widen); a tier
+    with enough sales decides: one label with at least INFER_MIN_SHARE -> (bedrooms, n_agree, n_total, tier_pct),
+    otherwise ambiguous -> None (a wider tier is not allowed to overrule a tight one). Whole history up to
+    as_of is used: a layout's bedroom label does not age.
+    """
+    for pct in INFER_TIERS_PCT:
+        labels = [t.bedrooms for t in pool
+                  if t.date <= as_of and t.bedrooms is not None
+                  and abs(t.area_sqm - area_sqm) / area_sqm * 100.0 <= pct]
+        if len(labels) < INFER_MIN_SALES:
+            continue
+        top = statistics.multimode(labels)[0]
+        n = labels.count(top)
+        return (top, n, len(labels), pct) if n / len(labels) >= INFER_MIN_SHARE else None
+    return None
 
 
 def percentile(values: list[float], q: float) -> float:

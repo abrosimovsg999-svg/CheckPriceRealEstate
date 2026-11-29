@@ -153,6 +153,8 @@ def area_bounds(building_key: str, bedrooms: Optional[int]) -> tuple[float, floa
     by = b.get("area_bounds_by_bedrooms", {})
     if bedrooms in by:
         return by[bedrooms]
+    if bedrooms is None and by:      # bedrooms unknown: the widest plausible area over all layouts
+        return (min(lo for lo, _ in by.values()), max(hi for _, hi in by.values()))
     return DEFAULT_AREA_BOUNDS
 
 

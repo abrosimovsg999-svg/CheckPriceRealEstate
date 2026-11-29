@@ -86,7 +86,7 @@ def _summary(est: Estimate, ts: str) -> dict:
         "period_from": est.period_from.isoformat() if est.period_from else None,
         "period_to": est.period_to.isoformat() if est.period_to else None,
         "period_months": est.period_months, "confidence": est.confidence,
-        "data_fetched_at": est.data_fetched_at,
+        "data_fetched_at": est.data_fetched_at, "bedrooms_basis": est.bedrooms_basis,
     }
 
 

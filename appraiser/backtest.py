@@ -34,7 +34,11 @@ def history_before(transactions: list[Transaction], d: date) -> list[Transaction
 
 
 def run_method(building_key: str, transactions: list[Transaction], method: str, months: int = 36,
-               today: Optional[date] = None) -> list[dict]:
+               today: Optional[date] = None, variant: str = "document") -> list[dict]:
+    """variant: "document" - the sale's own bedroom count is given (a document that states it);
+    "blind" - bedrooms unknown, the estimator infers them from area and falls back to area only (what the
+    bot does for a Title Deed); "area_only" - bedrooms unknown and never inferred (forced, for comparison).
+    All three replay the same sales on the same history."""
     today = today or max(t.date for t in transactions)
     start = months_before(today, months)
     out = []
@@ -42,9 +46,12 @@ def run_method(building_key: str, transactions: list[Transaction], method: str, 
         if t.date < start or not is_eligible_sale(t, building_key) or t.bedrooms is None:
             continue
         unit = UnitCard(building_key=building_key, building_raw=building_key, unit_number=None, floor=None,
-                        area_sqm=t.area_sqm, bedrooms=t.bedrooms, property_type="apartment", doc_type="manual")
-        e = est.estimate_unit(unit, history_before(transactions, t.date), t.date, None, method=method)
+                        area_sqm=t.area_sqm, bedrooms=t.bedrooms if variant == "document" else None,
+                        property_type="apartment", doc_type="manual")
+        kw = {"infer_missing_bedrooms": False} if variant == "area_only" else {}
+        e = est.estimate_unit(unit, history_before(transactions, t.date), t.date, None, method=method, **kw)
         out.append({"tx": t.transaction_number, "bedrooms": t.bedrooms, "status": e.status, "actual": t.price_aed,
+                    "basis": e.bedrooms_basis, "inferred_bedrooms": e.unit.bedrooms if variant != "document" else None,
                     "low": e.low_aed, "mid": e.mid_aed, "high": e.high_aed,
                     "wide_low": e.wide_low_aed, "wide_high": e.wide_high_aed, "n_comps": len(e.comps)})
     return out
@@ -90,6 +97,29 @@ def evaluate(building_key: str, transactions: list[Transaction], months: int = 3
     return report
 
 
+NO_BEDROOMS_METHOD = est.DEFAULT_METHOD
+
+
+def evaluate_no_bedrooms(building_key: str, transactions: list[Transaction], months: int = 36) -> dict:
+    """Bedroom-less variants of the working method on the same sales as the documented one.
+
+    "inferred" / "area_only" (calibration of the bot's answers) are the parts of the "blind" run where the
+    estimator did the one or the other; "forced_area_only" never infers (comparison only)."""
+    m = NO_BEDROOMS_METHOD
+    runs = {v: run_method(building_key, transactions, m, months, variant=v) for v in ("document", "blind", "area_only")}
+
+    def full(res):
+        return {**summarise(res), "by_comp_count": by_comp_count(res)}
+    blind = runs["blind"]
+    inf = [r for r in blind if r["basis"] == "inferred"]
+    right = [r for r in inf if r["inferred_bedrooms"] == r["bedrooms"]]
+    return {"method": m,
+            "document": full(runs["document"]), "blind": full(blind),
+            "inferred": full(inf), "area_only": full([r for r in blind if r["basis"] == "area_only"]),
+            "forced_area_only": full(runs["area_only"]),
+            "n_inferred": len(inf), "n_inferred_right": len(right), "n_blind": len(blind)}
+
+
 def recommend(report: dict) -> tuple[str, str]:
     base = report[SIMPLE]["all"]
     best, why = SIMPLE, "ни один вариант не лучше базового более чем на 1.5 п.п. MdAPE при не худшем попадании в диапазон"
@@ -112,7 +142,7 @@ def _fmt(v, suf=""):
     return "—" if v is None else f"{v}{suf}"
 
 
-def _building_section(key: str, report: dict, rec: str, why: str, meta: dict) -> list[str]:
+def _building_section(key: str, report: dict, rec: str, why: str, meta: dict, nb: Optional[dict] = None) -> list[str]:
     name = buildings.BUILDINGS[key]["name_ru"]
     method = est.DEFAULT_METHOD
     note = buildings.comp_pool(key).get("method_note")
@@ -161,11 +191,63 @@ def _building_section(key: str, report: dict, rec: str, why: str, meta: dict) ->
         grp = (f"Оценки на {MIN_COMPS}–{few - 1} аналогах по точности от {few}+ на этих данных не отличаются "
                f"(выборки малы): уверенность не выше C при меньше {few} аналогов — осторожность, а не вывод бэктеста.")
     L += ["", grp, "", f"Рекомендация по этому зданию: `{rec}`. Причина: {why}. {verdict}", ""]
+    if nb:
+        L += _no_bedrooms_section(nb)
+    return L
+
+
+def _no_bedrooms_section(nb: dict) -> list[str]:
+    L = [f"### Документ без числа спален (метод {nb['method']})", "",
+         "Title Deed число спален не указывает, и брокера об этом не спрашивают. Те же продажи прогнаны в трёх вариантах: "
+         "спальни известны (как если бы они были в документе); спальни неизвестны, и бот определяет их по площади "
+         "сделок здания, а если не получается — подбирает аналоги только по площади; принудительно только по площади "
+         "(для сравнения).", "",
+         "| Вариант | Проверено | С цифрой | Мало данных | MdAPE | В основном | В возможном |",
+         "| --- | --- | --- | --- | --- | --- | --- |"]
+    rows = (("Спальни известны (в документе есть)", "document"),
+            ("Спальни неизвестны: как работает бот (определение по площади, иначе по площади)", "blind"),
+            ("— из них число спален определено по площади", "inferred"),
+            ("— из них определить не удалось, аналоги только по площади", "area_only"),
+            ("Только по площади, принудительно (для сравнения)", "forced_area_only"))
+    for label, k in rows:
+        a = nb[k]
+        L.append(f"| {label} | {a['n_tested']} | {a['n_ok']} | {_fmt(a['insufficient_pct'], '%')} | {_fmt(a['mdape_pct'], '%')} | "
+                 f"{_fmt(a['in_range_pct'], '%')} | {_fmt(a['in_wide_pct'], '%')} |")
+    L.append("")
+    if nb["n_inferred"]:
+        L.append(f"Число спален определено по площади в {nb['n_inferred']} из {nb['n_blind']} проверенных продаж; "
+                 f"совпало с записанным в сделке в {nb['n_inferred_right']} из них "
+                 f"({100 * nb['n_inferred_right'] / nb['n_inferred']:.0f}%).")
+    else:
+        L.append(f"Число спален по площади не удалось определить ни в одной из {nb['n_blind']} проверенных продаж.")
+    doc, blind, forced = nb["document"], nb["blind"], nb["forced_area_only"]
+    notes = []
+    if doc["mdape_pct"] is not None and blind["mdape_pct"] is not None:
+        d = blind["mdape_pct"] - doc["mdape_pct"]
+        if d > CLEAR_GAIN_PP:
+            notes.append(f"Без числа спален середина ошибается заметно сильнее (MdAPE {blind['mdape_pct']}% против "
+                         f"{doc['mdape_pct']}%, разница {d:+.1f} п.п.).")
+        else:
+            notes.append(f"По MdAPE бот без числа спален от варианта со спальнями на этих данных не отличается "
+                         f"({blind['mdape_pct']}% против {doc['mdape_pct']}%, разница {d:+.1f} п.п. — в пределах шума).")
+    if doc["insufficient_pct"] is not None and blind["insufficient_pct"] is not None:
+        d = blind["insufficient_pct"] - doc["insufficient_pct"]
+        if d > 10:
+            notes.append(f"«Мало данных» без числа спален случается заметно чаще: {blind['insufficient_pct']}% против "
+                         f"{doc['insufficient_pct']}% — по этим юнитам бот чаще ответит «данных недостаточно».")
+    if forced["mdape_pct"] is not None and doc["mdape_pct"] is not None and forced["mdape_pct"] - doc["mdape_pct"] > CLEAR_GAIN_PP:
+        notes.append(f"Подбор только по площади заметно хуже варианта со спальнями (MdAPE {forced['mdape_pct']}% против "
+                     f"{doc['mdape_pct']}%): в смешанном потоке разные планировки одной площади тянут цену в разные стороны.")
+    if blind["n_ok"] == 0:
+        notes.append("Ни одной оценки с цифрой: точность без числа спален не проверена, ответ бота это так и пишет.")
+    L += ["", " ".join(notes), "",
+          "В ответе бот цитирует точность того варианта, который реально использовал; если у варианта нет проверенных "
+          "оценок, пишет, что точность не проверена. Выборки малы: различия в пределах 1–2 п.п. не значимы.", ""]
     return L
 
 
 def render_doc(sections: list[tuple], months: int) -> str:
-    """sections: [(key, report, rec, why, meta)] -> docs/BACKTEST.md"""
+    """sections: [(key, report, rec, why, meta[, no_bedrooms])] -> docs/BACKTEST.md"""
     few = est.FEW_COMPS
     L = ["# Бэктест оценщика", "",
          f"Сгенерировано: {datetime.now(timezone.utc).date().isoformat()}. "
@@ -209,7 +291,7 @@ def render_doc(sections: list[tuple], months: int) -> str:
     return "\n".join(L)
 
 
-def calibration_entry(report: dict, meta: dict) -> dict:
+def calibration_entry(report: dict, meta: dict, nb: Optional[dict] = None) -> dict:
     """What the bot quotes for ONE building: always the method the bot actually runs (est.DEFAULT_METHOD)."""
     method = est.DEFAULT_METHOD
     r = report[method]
@@ -221,7 +303,10 @@ def calibration_entry(report: dict, meta: dict) -> dict:
             "median_wide_width_pct": r["all"]["median_wide_width_pct"],
             "insufficient_pct": r["all"]["insufficient_pct"],
             "by_bedrooms": r["by_bedrooms"], "by_comp_count": r["by_comp_count"],
-            "data_range": [meta.get("min_date"), meta.get("max_date")]}
+            "data_range": [meta.get("min_date"), meta.get("max_date")],
+            # the two ways an answer is built when the document has no bedroom count; a variant with no scored
+            # estimate has no entry, and the answer then says its accuracy was not checked
+            "no_bedrooms": {k: nb[k] for k in ("inferred", "area_only") if nb and nb[k]["n_ok"] > 0}}
 
 
 def main(argv=None) -> int:
@@ -237,16 +322,17 @@ def main(argv=None) -> int:
     for key in keys:
         tx = load_transactions(key)
         report = evaluate(key, tx, a.months) if tx else None
+        nb = evaluate_no_bedrooms(key, tx, a.months) if tx else None
         if not report or report[est.DEFAULT_METHOD]["all"]["n_ok"] == 0:
             # too little history for any estimate: no calibration line for this building, honestly
             print(f"{key}: сделок {len(tx)}, оценок с цифрой в бэктесте нет — калибровки не будет")
             if report:
-                sections.append((key, report, *recommend(report), load_meta(key)))
+                sections.append((key, report, *recommend(report), load_meta(key), nb))
             continue
         rec, why = recommend(report)
-        sections.append((key, report, rec, why, load_meta(key)))
-        cal[key] = calibration_entry(report, load_meta(key))
-        out[key] = {"recommended": rec, "why": why, "report": report}
+        sections.append((key, report, rec, why, load_meta(key), nb))
+        cal[key] = calibration_entry(report, load_meta(key), nb)
+        out[key] = {"recommended": rec, "why": why, "report": report, "no_bedrooms": nb}
     print(json.dumps(out, ensure_ascii=False, indent=1))
     if not sections and not cal:
         print("нет данных")

@@ -77,31 +77,25 @@ def test_any_extension_goes_to_intake_and_big_file_is_refused(tmp_path, monkeypa
     assert "ZIP" in botmod.HELP and "Word" in botmod.HELP
 
 
-def test_bedrooms_callback_flow(tmp_path, monkeypatch):
+def test_bot_never_asks_for_bedrooms(tmp_path, monkeypatch):
+    """A deed without bedrooms gets an answer straight away: no question, no keyboard, no pending state."""
     b, api = make(tmp_path)
     monkeypatch.setattr(pipeline, "process_document",
-                        lambda p, c, **kw: pipeline.PipelineResult("ask_bedrooms", "Сколько спален?", card(bedrooms=None)))
-    got = {}
-
-    def fake_card(c, chat):
-        got["beds"] = c.bedrooms
-        return pipeline.PipelineResult("answer", "ОЦЕНКА", c)
-    monkeypatch.setattr(pipeline, "process_card", fake_card)
+                        lambda p, c, **kw: pipeline.process_card(card(bedrooms=None), c))
+    monkeypatch.setattr(pipeline, "_load_data", lambda k: ([], {"fetched_at": "x"}))
+    monkeypatch.setattr(config, "LISTINGS_ENABLED", False)
     b.handle_update(msg(1, photo=[{"file_id": "s", "file_size": 1}, {"file_id": "l", "file_size": 9}]))
-    kb = api.sent[-1][2]
-    assert "Студия" in str(kb) and 1 in b.pending
-    b.handle_update({"update_id": 2, "callback_query": {"id": "c1", "data": "bd:2", "message": {"chat": {"id": 1}}}})
-    assert got["beds"] == 2 and api.sent[-1][1] == "ОЦЕНКА" and api.answered == ["c1"]
-    # stale callback
-    b.handle_update({"update_id": 3, "callback_query": {"id": "c2", "data": "bd:2", "message": {"chat": {"id": 1}}}})
-    assert "неактуален" in api.sent[-1][1]
+    assert api.sent and all(m[2] is None for m in api.sent)
+    assert not any("Сколько спален" in m[1] for m in api.sent)
+    assert not hasattr(b, "pending") and not hasattr(botmod, "BEDROOM_KEYBOARD") and not hasattr(pipeline, "ASK_BEDROOMS")
 
 
-def test_callback_from_stranger_ignored(tmp_path):
+def test_old_button_tap_is_only_acknowledged(tmp_path):
     b, api = make(tmp_path)
-    b.pending[9] = card(bedrooms=None)
-    b.handle_update({"update_id": 2, "callback_query": {"id": "c", "data": "bd:1", "message": {"chat": {"id": 9}}}})
-    assert api.sent == [] and 9 in b.pending
+    b.handle_update({"update_id": 2, "callback_query": {"id": "c1", "data": "bd:2", "message": {"chat": {"id": 1}}}})
+    assert api.answered == ["c1"] and api.sent == []
+    b.handle_update({"update_id": 3, "callback_query": {"id": "c2", "data": "bd:1", "message": {"chat": {"id": 9}}}})
+    assert api.answered == ["c1"] and api.sent == []     # a stranger gets nothing
 
 
 def test_one_job_per_chat(tmp_path):

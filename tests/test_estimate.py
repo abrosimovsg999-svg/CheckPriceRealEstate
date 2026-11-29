@@ -60,7 +60,7 @@ def test_future_and_other_bedrooms_ignored():
 
 
 @pytest.mark.parametrize("u", [
-    unit(area=None), unit(area=5000), unit(area=10), unit(bed=None),
+    unit(area=None), unit(area=5000), unit(area=10), unit(area=10, bed=None), unit(area=5000, bed=None),
     pytest.param(None, marks=pytest.mark.skip),
 ])
 def test_rejected(u):

@@ -23,13 +23,6 @@ def test_answer_and_journal(tmp_path):
     assert (tmp_path / "log/estimates.jsonl").exists()
 
 
-def test_missing_bedrooms_asks_then_continues():
-    r = pipeline.process_card(card(bedrooms=None), 7)
-    assert r.kind == "ask_bedrooms" and "Сколько спален" in r.text
-    r.card.bedrooms = 2
-    assert pipeline.process_card(r.card, 7).kind == "answer"
-
-
 def test_estimator_crash_gives_fallback_no_numbers(monkeypatch):
     def boom(*a):
         raise RuntimeError("x")

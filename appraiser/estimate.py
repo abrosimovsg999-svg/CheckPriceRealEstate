@@ -1,12 +1,13 @@
 """Deterministic estimate: comps ladder + methods. All numbers come from here."""
 from __future__ import annotations
 
+import dataclasses
 import json
 from datetime import date, datetime, timezone
 from typing import Optional
 
 from appraiser import buildings
-from appraiser.comps import (MIN_COMPS, eligible_pool, median, months_before, percentile,
+from appraiser.comps import (MIN_COMPS, eligible_pool, infer_bedrooms, median, months_before, percentile,
                              select_comps, weighted_percentile)
 from appraiser.models import SQFT_PER_SQM, Comp, Estimate, Transaction, UnitCard
 
@@ -50,15 +51,14 @@ def validate_unit(unit: UnitCard) -> list[str]:
     if any(w in ptype for w in NON_APARTMENT_WORDS):
         # sales of offices / shops / villas are not in the comps (only Unit/Flat): no basis for a number
         reasons.append("Тип объекта в документе — не квартира: бот оценивает только квартиры.")
-    if unit.bedrooms is None:
-        reasons.append("Не указано количество спален.")
     if unit.area_sqm is None or unit.area_sqm <= 0:
         reasons.append("Не указана площадь юнита.")
-    elif unit.bedrooms is not None:
+    else:
         lo, hi = buildings.area_bounds(key, unit.bedrooms)
         if not lo <= unit.area_sqm <= hi:
+            for_beds = f"для этого числа спален ({unit.bedrooms})" if unit.bedrooms is not None else "для квартир этого здания"
             reasons.append(f"Площадь {unit.area_sqm:g} м² вне допустимого диапазона {lo:g}–{hi:g} м² "
-                           f"для этого числа спален ({unit.bedrooms}): проверьте единицы (м² или фут²) и документ.")
+                           f"{for_beds}: проверьте единицы (м² или фут²) и документ.")
     return reasons
 
 
@@ -130,7 +130,9 @@ def _staleness(meta: Optional[dict], pool_all: list[Transaction], as_of: date) -
 
 
 def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
-                  meta: Optional[dict] = None, method: str = DEFAULT_METHOD) -> Estimate:
+                  meta: Optional[dict] = None, method: str = DEFAULT_METHOD,
+                  infer_missing_bedrooms: bool = True) -> Estimate:
+    """`infer_missing_bedrooms=False` forces the area-only variant for a unit without bedrooms (backtest only)."""
     if method not in METHODS:
         raise ValueError(f"unknown method {method}")
     reasons = validate_unit(unit)
@@ -141,6 +143,19 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
     last_tx = max((t.date for t in transactions if t.building_key == key and t.date <= as_of), default=None)
     fetched = (meta or {}).get("fetched_at")
 
+    basis, pre_notes = "document", []
+    if unit.bedrooms is None:
+        inferred = infer_bedrooms(pool, unit.area_sqm, as_of) if infer_missing_bedrooms else None
+        if inferred:
+            beds, n_agree, n_total, pct = inferred
+            unit = dataclasses.replace(unit, bedrooms=beds)
+            basis = "inferred"
+            pre_notes.append(f"число спален определено по площади: {n_agree} из {n_total} сделок в этом здании "
+                             f"с площадью в пределах ±{pct:g}% записаны с таким числом спален")
+        else:
+            basis = "area_only"
+            pre_notes.append("число спален в документе не указано; аналоги подобраны по площади")
+
     period = 12
     comps = select_comps(pool, unit, as_of, 12)
     widened = False
@@ -148,7 +163,7 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
         comps = select_comps(pool, unit, as_of, 24)
         period, widened = 24, True
     base = dict(unit=unit, as_of=as_of, method=method, period_months=period, period_widened=widened,
-                period_from=months_before(as_of, period), period_to=as_of,
+                period_from=months_before(as_of, period), period_to=as_of, bedrooms_basis=basis,
                 data_last_transaction=last_tx, data_fetched_at=fetched)
     if len(comps) < MIN_COMPS:
         return Estimate(status="insufficient_data", **base,
@@ -156,6 +171,7 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
                                  f"(нужно минимум {MIN_COMPS}): данных недостаточно для цифры."])
 
     (p_wlo, p_lo, p_mid, p_hi, p_whi), notes = _calc(method, comps, unit, pool, as_of)
+    notes = pre_notes + notes
     floored = p_lo > p_mid * (1 - MIN_CORE_HALF_WIDTH) or p_hi < p_mid * (1 + MIN_CORE_HALF_WIDTH)
     wide_floored = p_wlo > p_mid * (1 - MIN_WIDE_HALF_WIDTH) or p_whi < p_mid * (1 + MIN_WIDE_HALF_WIDTH)
     p_lo, p_hi = min(p_lo, p_mid * (1 - MIN_CORE_HALF_WIDTH)), max(p_hi, p_mid * (1 + MIN_CORE_HALF_WIDTH))

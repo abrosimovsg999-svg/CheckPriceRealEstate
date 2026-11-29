@@ -11,16 +11,16 @@ from pathlib import Path
 
 from . import config, intake, journal, listings as listings_mod, render
 from .extract import ExtractError, NotADocument, extract_from_candidates, extract_unit_card
+import dataclasses
+
 from .models import Estimate, UnitCard
 
 log = logging.getLogger(__name__)
 
-ASK_BEDROOMS = "Сколько спален? В документе это не указано."
-
 
 @dataclass
 class PipelineResult:
-    kind: str                      # "answer" | "ask_bedrooms" | "error"
+    kind: str                      # "answer" | "error"
     text: str
     card: Optional[UnitCard] = None
     estimate: Optional[Estimate] = None
@@ -44,6 +44,26 @@ def _calibration(building_key: Optional[str] = None) -> Optional[dict]:
         return None
     entry = data.get(building_key) if isinstance(data, dict) and building_key else None
     return entry if isinstance(entry, dict) else None
+
+
+def _bedrooms_from_listings(card: UnitCard, est: Estimate, transactions, meta):
+    """Step 2 of the layout inference. Reached only when the DLD sales could not decide the bedroom count
+    (basis "area_only") and the area-only estimate has a number; the broker is never asked. Any failure,
+    disagreement or a re-estimate without a number keeps the area-only estimate."""
+    try:
+        found = listings_mod.infer_bedrooms(card.building_key, card.area_sqm)
+        if not found:
+            return est, None
+        est2 = _estimate(dataclasses.replace(card, bedrooms=found["bedrooms"]), transactions, date.today(), meta)
+        if not isinstance(est2, Estimate) or est2.status != "ok":
+            return est, None
+        est2.bedrooms_basis, est2.bedrooms_source = "listings", found["source"]
+        est2.notes.insert(0, f"число спален определено по объявлениям {found['source']} для квартир такой же площади "
+                             "в этом здании; цены объявлений в расчёт не входят")
+        return est2, found
+    except Exception:  # noqa: BLE001 - best effort
+        log.exception("bedrooms from listings failed")
+        return est, None
 
 
 def read_document(file_path, names=None, inbox=None) -> UnitCard:
@@ -104,8 +124,6 @@ def process_document(file_path, chat_id, names=None) -> PipelineResult:
 
 
 def process_card(card: UnitCard, chat_id) -> PipelineResult:
-    if card.bedrooms is None:
-        return PipelineResult("ask_bedrooms", ASK_BEDROOMS, card)
     try:
         transactions, meta = ([], None)
         if card.building_key:
@@ -116,13 +134,22 @@ def process_card(card: UnitCard, chat_id) -> PipelineResult:
     except Exception:  # noqa: BLE001
         log.exception("estimate stage failed")
         return PipelineResult("error", render.FALLBACK, card)
+    bed_listings = None
+    if est.status == "ok" and est.bedrooms_basis == "area_only" and config.LISTINGS_ENABLED:
+        est, bed_listings = _bedrooms_from_listings(card, est, transactions, meta)
+    if est.bedrooms_basis in ("inferred", "listings") and card.bedrooms is None:
+        card.bedrooms = est.unit.bedrooms
     # Listings are fetched only once a number exists (the estimate itself takes milliseconds), and in
     # the calling worker thread: no extra `claude` process is ever started for an answer without a price,
     # and the number of concurrent `claude` processes stays bounded by the bot's worker pool.
     listings = None
     if est.status == "ok" and card.building_key and config.LISTINGS_ENABLED:
         try:
-            listings = listings_mod.fetch_listings(card.building_key, card.bedrooms)
+            if bed_listings is not None:     # already fetched to choose the bedroom count: reuse, no second search
+                listings = listings_mod.summarize([i for i in bed_listings["items"]
+                                                   if i["bedrooms"] == est.unit.bedrooms and i["price_aed"]])
+            else:
+                listings = listings_mod.fetch_listings(card.building_key, est.unit.bedrooms)
         except Exception:  # noqa: BLE001 - best effort
             log.exception("listings failed")
     try:

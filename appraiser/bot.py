@@ -34,10 +34,6 @@ HELP = ("Пришлите Oqood или Title Deed — PDF, фото, Word или
 ADMIN_HELP = ("\n\nАдминистратор:\n/status — состояние сервера и бота\n/logs [N] — последние N строк лога (до 150)\n"
               "/update — проверить и применить новую версию кода сейчас")
 LOG_FILE_BYTES, LOG_FILE_KEEP = 1_000_000, 3
-BEDROOM_KEYBOARD = {"inline_keyboard": [[
-    {"text": "Студия", "callback_data": "bd:0"}, {"text": "1", "callback_data": "bd:1"},
-    {"text": "2", "callback_data": "bd:2"}, {"text": "3", "callback_data": "bd:3"},
-    {"text": "4+", "callback_data": "bd:4"}]]}
 
 
 def setup_logging(log_dir=None) -> Optional[logging.Handler]:
@@ -94,7 +90,6 @@ class Bot:
         self.max_bytes = (max_mb or config.MAX_FILE_MB) * 1024 * 1024
         self.pool = ThreadPoolExecutor(max_workers=workers or config.WORKERS)
         self.busy: set = set()
-        self.pending: dict = {}      # chat_id -> UnitCard awaiting bedrooms
         self.lock = threading.Lock()
         self.group_wait = group_wait
         self.groups: dict = {}       # (chat_id, media_group_id) -> album being collected
@@ -243,7 +238,6 @@ class Bot:
             if chat_id in self.busy:
                 return self.say(chat_id, "Предыдущий документ ещё в обработке, подождите.")
             self.busy.add(chat_id)
-            self.pending.pop(chat_id, None)
         self.say(chat_id, "Документ получен, читаю… обычно 1–2 минуты")
         self._submit_files(chat_id, [(file_id, name)])
 
@@ -258,7 +252,6 @@ class Bot:
                     g = {"rejected": True, "items": [], "timer": None}
                 else:
                     self.busy.add(chat_id)
-                    self.pending.pop(chat_id, None)
                     g = {"rejected": False, "items": [], "timer": None}
                 self.groups[key] = g
                 first = True
@@ -327,6 +320,7 @@ class Bot:
                     log.exception("could not delete %s", dest.name)
 
     def _callback(self, cb: dict) -> None:
+        """The bot sends no buttons any more; a tap on one from an old message is only acknowledged."""
         chat_id = ((cb.get("message") or {}).get("chat") or {}).get("id")
         if chat_id is None or chat_id not in self.allowed:
             return
@@ -334,19 +328,6 @@ class Bot:
             self.api.answer_callback_query(cb["id"])
         except TelegramError:
             pass
-        data = cb.get("data", "")
-        m = re.fullmatch(r"bd:([0-4])", data)
-        with self.lock:
-            if chat_id in self.busy:
-                return
-            card = self.pending.pop(chat_id, None) if m else None
-            if card is not None:
-                self.busy.add(chat_id)
-        if card is None:
-            return self.say(chat_id, "Этот вопрос уже неактуален. Пришлите документ заново.")
-        card.bedrooms = int(m.group(1))
-        self.say(chat_id, "Принято, считаю…")
-        self.pool.submit(self._job, chat_id, lambda: pipeline.process_card(card, chat_id))
 
     def _typing(self, chat_id, stop: threading.Event) -> None:
         """While a job runs, keep «печатает…» visible so the broker sees the bot is working.
@@ -374,12 +355,7 @@ class Bot:
                 self.busy.discard(chat_id)
         if res is None:                      # the job already told the broker everything (e.g. file too big)
             return
-        if res.kind == "ask_bedrooms" and res.card is not None:
-            with self.lock:
-                self.pending[chat_id] = res.card
-            self.say(chat_id, res.text, BEDROOM_KEYBOARD)
-        else:
-            self.say(chat_id, res.text)
+        self.say(chat_id, res.text)
 
     # --- loop
     def run(self, once: bool = False) -> None:

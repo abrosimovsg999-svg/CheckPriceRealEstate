@@ -126,7 +126,7 @@ def status_text(bot=None, started: Optional[float] = None, now: Optional[float] 
     jobs = NA
     if bot is not None:
         with bot.lock:
-            jobs = f"в работе {len(bot.busy)}, ждут ответа о спальнях {len(bot.pending)}"
+            jobs = f"в работе {len(bot.busy)}"
     rows = [
         ("Версия", _safe(lambda: _version(root))),
         ("Бот работает", _safe(lambda: _uptime(started, now)) if started is not None else NA),

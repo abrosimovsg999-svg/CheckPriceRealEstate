@@ -104,3 +104,8 @@ class Estimate:
     reasons: list[str] = field(default_factory=list)        # why insufficient / rejected
     data_last_transaction: Optional[date] = None            # newest sale in the dataset
     data_fetched_at: Optional[str] = None                   # ISO timestamp of the last DLD refresh
+    # Where unit.bedrooms came from: "document" (stated there; also manual input), "inferred" (taken from
+    # the building's sales with nearly the same area), "listings" (from asking listings of that area; the
+    # site name is in bedrooms_source) or "area_only" (unknown: analogues chosen by area alone).
+    bedrooms_basis: str = "document"
+    bedrooms_source: str = ""

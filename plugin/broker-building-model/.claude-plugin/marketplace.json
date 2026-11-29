@@ -1,0 +1,16 @@
+{
+  "name": "broker-tools",
+  "owner": {
+    "name": "Sergei Abrosimov"
+  },
+  "plugins": [
+    {
+      "name": "building-model",
+      "source": "./plugins/building-model",
+      "description": "Builds an interactive 3D stacking model of a building for a real-estate broker."
+    }
+  ],
+  "metadata": {
+    "description": "Tools for real-estate brokers: build a sourced 3D stacking model of a building."
+  }
+}

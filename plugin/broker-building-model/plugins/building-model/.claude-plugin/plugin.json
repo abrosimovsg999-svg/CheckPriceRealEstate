@@ -1,0 +1,6 @@
+{
+  "name": "building-model",
+  "description": "Builds an interactive 3D stacking model of a building for a real-estate broker from official registries and the broker's own files, with sources and quality control.",
+  "version": "1.0.0",
+  "author": { "name": "Sergei Abrosimov" }
+}

@@ -1,0 +1,77 @@
+{
+ "name": "Burj Khalifa",
+ "city": "Dubai",
+ "area_unit": "sqm",
+ "currency": "AED",
+ "default_floor_height_m": 3.6,
+ "categories": {
+  "residential": [
+   "Residences",
+   "#c9b08a"
+  ],
+  "hotel": [
+   "Armani Hotel",
+   "#6b4f3a"
+  ],
+  "office": [
+   "Corporate Suites",
+   "#56707d"
+  ],
+  "amenity": [
+   "Sky lobby",
+   "#7d8a5a"
+  ],
+  "observation": [
+   "Observation / lounge",
+   "#a8624c"
+  ],
+  "mechanical": [
+   "Mechanical",
+   "#8d877e"
+  ]
+ },
+ "sources": [
+  {
+   "t": "Units: Dubai Land Department open data (dld_units-open), snapshot 2026-10-22",
+   "u": "https://www.dubaipulse.gov.ae/data/dld-registration/dld_units-open"
+  },
+  {
+   "t": "Level uses: Wikipedia and the official site, per level",
+   "u": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "t": "Outline and district: OpenStreetMap",
+   "u": "https://www.openstreetmap.org/way/446646206"
+  }
+ ],
+ "notes": [
+  "Demo data set shipped with the skill. The outline is the OpenStreetMap footprint scaled per level, so cells do not follow the real three-wing plate.",
+  "No developer floor plate with unit positions exists publicly for levels 19-107."
+ ],
+ "layout": [
+  {
+   "from": 0,
+   "to": 18,
+   "start_bearing": 6,
+   "dir": 1,
+   "basis": "document",
+   "evidence": "Developer key plan for levels 9-16 with suite numbers 01-18 and a north arrow: numbering runs clockwise from the east wing."
+  },
+  {
+   "from": 19,
+   "to": 42,
+   "start_bearing": 246,
+   "dir": 1,
+   "basis": "reconstruction",
+   "evidence": "No plate found. Window photos from listings with known unit numbers: 21 of 22 fit a clockwise order starting at the west wing; chosen on the same data."
+  },
+  {
+   "from": 43,
+   "to": 163,
+   "start_bearing": 126,
+   "dir": 1,
+   "basis": "reconstruction",
+   "evidence": "No plate found. Window photos: 19 of 23 (levels 43-72) fit a clockwise order starting at the south wing; levels 76-107 follow the same order, supported by 11 of 13 independent listings."
+  }
+ ]
+}

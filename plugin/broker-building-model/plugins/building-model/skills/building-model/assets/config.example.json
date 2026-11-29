@@ -1,0 +1,28 @@
+{
+  "name": "Example Tower",
+  "city": "City",
+  "area_unit": "sqm",
+  "currency": "AED",
+  "default_floor_height_m": 3.3,
+  "categories": {
+    "residential": ["Residences", "#c9b08a"],
+    "hotel": ["Hotel", "#6b4f3a"],
+    "office": ["Offices", "#56707d"],
+    "amenity": ["Amenities", "#7d8a5a"],
+    "mechanical": ["Mechanical", "#8d877e"],
+    "retail": ["Retail", "#a8624c"],
+    "parking": ["Parking", "#8d877e"],
+    "unknown": ["Unknown", "#b3a99c"]
+  },
+  "sources": [
+    {"t": "Unit register: <dataset name, snapshot date>", "u": "https://example.org/dataset"},
+    {"t": "Building outline and district: OpenStreetMap", "u": "https://www.openstreetmap.org/"}
+  ],
+  "notes": [
+    "No floor plate with unit positions was found; positions are schematic."
+  ],
+  "layout": [
+    {"from": 1, "to": 50, "start_bearing": 0, "dir": 1, "basis": "schematic",
+     "evidence": "Units are laid out in number order starting at the north side; where each one really sits is not known."}
+  ]
+}

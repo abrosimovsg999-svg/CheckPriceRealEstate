@@ -1,0 +1,4 @@
+{"doc_type": "title_deed", "building_name": "BURJ KHALIFA", "unit_number": "4506", "floor": 45,
+ "area_sqm": 101.82, "area_sqft": 1096.0, "bedrooms": 1, "property_type": "apartment",
+ "owner_name": "SHOULD BE DROPPED", "passport": "X1234567", "phone": "+971500000000",
+ "evidence": {"area_sqm": "Area Sq Meter 101.82", "unit_number": "Unit 4506", "owner_name": "John Doe"}}

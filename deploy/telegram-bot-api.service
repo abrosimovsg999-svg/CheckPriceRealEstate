@@ -1,0 +1,19 @@
+[Unit]
+Description=Telegram Bot API server (local mode: files up to 2 GB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Same user as the bot: the bot reads (and deletes) the files the server downloads into __BOTAPI_DIR__
+User=__USER__
+# TELEGRAM_API_ID and TELEGRAM_API_HASH come from .env (my.telegram.org); the file is not in git
+EnvironmentFile=__REPO__/.env
+ExecStart=__BOTAPI_BIN__ --local --api-id=${TELEGRAM_API_ID} --api-hash=${TELEGRAM_API_HASH} --dir=__BOTAPI_DIR__ --temp-dir=__BOTAPI_DIR__/tmp --http-ip-address=127.0.0.1 --http-port=8081
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+UMask=0077
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -110,6 +110,12 @@ def _doc_block(e: Estimate) -> list[str]:
     u = e.unit
     doc = {"title_deed": "Title Deed", "oqood": "Oqood", "manual": "введено вручную"}.get(u.doc_type, u.doc_type)
     lines = ["Что прочитано из документа (проверьте):", f"• Документ: {doc}"]
+    # File names come from the broker's archive: shown shortened, digit runs masked (_safe_raw)
+    if u.source_file:
+        lines.append(f"• Файл: {_safe_raw(u.source_file, 40)}")
+    if u.evidence.get("other_files"):
+        where = "В архиве также" if u.evidence.get("package") == "archive" else "Также получено"
+        lines.append(f"• {where}: {_safe_raw(u.evidence['other_files'], 100)} — пока не учитываются в расчёте")
     # A recognised building is printed by its registry name: the raw string comes from the document
     # (via the LLM) and must not be able to smuggle text or numbers into the answer.
     bname = _building_name(u.building_key) or _safe_raw(u.building_raw) or "не указано"

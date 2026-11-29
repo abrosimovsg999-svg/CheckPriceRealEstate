@@ -56,23 +56,28 @@ def test_help(tmp_path):
 def test_document_flow(tmp_path, monkeypatch):
     b, api = make(tmp_path)
     monkeypatch.setattr(pipeline, "process_document",
-                        lambda p, c: pipeline.PipelineResult("answer", "ГОТОВО", card()))
+                        lambda p, c, **kw: pipeline.PipelineResult("answer", "ГОТОВО", card()))
     b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.PDF", "file_size": 10}))
     assert "Документ получен" in api.sent[0][1] and api.sent[1][1] == "ГОТОВО"
     assert 1 not in b.busy
 
 
-def test_rejects_bad_extension_and_size(tmp_path):
+def test_any_extension_goes_to_intake_and_big_file_is_refused(tmp_path, monkeypatch):
     b, api = make(tmp_path)
-    b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.exe"}))
+    seen = []
+    monkeypatch.setattr(pipeline, "process_document",
+                        lambda p, c, **kw: seen.append((p.suffix, kw["names"])) or pipeline.PipelineResult("answer", "OK", card()))
+    b.handle_update(msg(1, document={"file_id": "f", "file_name": "1_Terraces_Marasi_Drive_708.zip", "file_size": 9_000_000}))
+    assert seen == [(".zip", ["1_Terraces_Marasi_Drive_708.zip"])] and api.sent[-1][1] == "OK"
     b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.pdf", "file_size": 99 * 1024 * 1024}))
-    assert "PDF" in api.sent[0][1] and "слишком большой" in api.sent[1][1]
+    assert "слишком большой" in api.sent[-1][1] and "20 МБ" in api.sent[-1][1] and "отдельным файлом" in api.sent[-1][1]
+    assert "ZIP" in botmod.HELP and "Word" in botmod.HELP
 
 
 def test_bedrooms_callback_flow(tmp_path, monkeypatch):
     b, api = make(tmp_path)
     monkeypatch.setattr(pipeline, "process_document",
-                        lambda p, c: pipeline.PipelineResult("ask_bedrooms", "Сколько спален?", card(bedrooms=None)))
+                        lambda p, c, **kw: pipeline.PipelineResult("ask_bedrooms", "Сколько спален?", card(bedrooms=None)))
     got = {}
 
     def fake_card(c, chat):
@@ -161,11 +166,11 @@ def test_download_crash_frees_chat_and_leaves_no_file(tmp_path, monkeypatch):
 
 def test_file_removed_even_if_pipeline_crashes_or_forgets(tmp_path, monkeypatch):
     b, api = make(tmp_path)
-    monkeypatch.setattr(pipeline, "process_document", lambda p, c: (_ for _ in ()).throw(RuntimeError("boom")))
+    monkeypatch.setattr(pipeline, "process_document", lambda p, c, **kw: (_ for _ in ()).throw(RuntimeError("boom")))
     b.handle_update(msg(1, document={"file_id": "f", "file_name": "a.pdf"}))
     assert not list((tmp_path / "inbox").glob("*")) and 1 not in b.busy
     assert "Не удалось сформировать" in api.sent[-1][1]
-    monkeypatch.setattr(pipeline, "process_document", lambda p, c: pipeline.PipelineResult("answer", "OK", card()))
+    monkeypatch.setattr(pipeline, "process_document", lambda p, c, **kw: pipeline.PipelineResult("answer", "OK", card()))
     b.handle_update(msg(1, photo=[{"file_id": "s", "file_size": 1}]))
     assert not list((tmp_path / "inbox").glob("*")) and api.sent[-1][1] == "OK"
 
@@ -218,7 +223,7 @@ def test_concurrent_jobs_bounded_by_worker_pool(tmp_path, monkeypatch):
     state = {"now": 0, "max": 0}
     lock = threading.Lock()
 
-    def slow(p, c):
+    def slow(p, c, **kw):
         with lock:
             state["now"] += 1
             state["max"] = max(state["max"], state["now"])

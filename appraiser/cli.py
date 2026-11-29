@@ -1,7 +1,7 @@
 """CLI: prints exactly what the bot would send.
 
   python -m appraiser.cli --area-sqm 101.82 --bedrooms 1 [--building "Burj Khalifa"] [--unit 4506] [--floor 45]
-  python -m appraiser.cli --file doc.pdf [--bedrooms 1]
+  python -m appraiser.cli --file doc.pdf|photo|docx|pack.zip [--bedrooms 1]   (the file is deleted after reading)
   python -m appraiser.cli sold --unit 4506 --price 3100000 [--date 2026-11-01]
   python -m appraiser.cli accuracy
 """
@@ -11,9 +11,10 @@ import argparse
 import logging
 import sys
 from datetime import date
+from pathlib import Path
 
 from . import journal, pipeline
-from .extract import ExtractError, card_from_manual, extract_unit_card
+from .extract import ExtractError, card_from_manual
 
 
 def main(argv=None) -> int:
@@ -46,7 +47,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.file:
         try:
-            card = extract_unit_card(a.file)
+            card = pipeline.read_document(a.file, [Path(a.file).name])
         except ExtractError as e:
             print(e)
             return 1

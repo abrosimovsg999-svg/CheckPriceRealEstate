@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import re
+import shutil
 import sys
 import threading
 import time
@@ -13,15 +14,16 @@ from pathlib import Path
 from typing import Optional
 
 from . import config, journal, pipeline
-from .telegram_api import TelegramAPI, TelegramError
+from .telegram_api import FileTooBig, TelegramAPI, TelegramError
 
 log = logging.getLogger("appraiser.bot")
 
-ALLOWED_EXT = {".pdf", ".jpg", ".jpeg", ".png", ".webp"}
 MAX_LEN = 4096
+GROUP_WAIT_S = 2.0          # an album arrives as separate updates: wait this long for the rest
+MAX_GROUP_FILES = 10        # Telegram albums hold at most 10 items
 DENY_REPLY_EVERY_S = 3600
-HELP = ("Пришлите Oqood или Title Deed (PDF или фото) — через 1–2 минуты пришлю предварительный "
-        "диапазон цены и список того, что дослать для более точной оценки.\n\n"
+HELP = ("Пришлите Oqood или Title Deed — PDF, фото, Word или архив ZIP Через 1–2 минуты "
+        "пришлю предварительный диапазон цены и список того, что дослать для более точной оценки.\n\n"
         "Команды:\n/sold <юнит> <цена> [ГГГГ-ММ-ДД] — записать реальную цену сделки\n"
         "/accuracy — точность прошлых оценок\n/help — эта справка")
 BEDROOM_KEYBOARD = {"inline_keyboard": [[
@@ -51,7 +53,7 @@ def split_message(text: str, limit: int = MAX_LEN) -> list[str]:
 
 class Bot:
     def __init__(self, api, allowed_ids=None, inbox: Optional[Path] = None, workers: Optional[int] = None,
-                 max_mb: Optional[int] = None):
+                 max_mb: Optional[int] = None, group_wait: float = GROUP_WAIT_S):
         self.api = api
         self.allowed = set(config.ALLOWED_CHAT_IDS if allowed_ids is None else allowed_ids)
         self.inbox = Path(inbox or config.INBOX_DIR)
@@ -60,6 +62,8 @@ class Bot:
         self.busy: set = set()
         self.pending: dict = {}      # chat_id -> UnitCard awaiting bedrooms
         self.lock = threading.Lock()
+        self.group_wait = group_wait
+        self.groups: dict = {}       # (chat_id, media_group_id) -> album being collected
         self.denied_at: dict = {}    # stranger chat_id -> time of the last "access denied" reply
         self.purge_inbox()
 
@@ -70,6 +74,9 @@ class Bot:
             for p in self.inbox.glob("*"):
                 if p.is_file() and p.name != ".gitkeep":
                     p.unlink(missing_ok=True)
+                    n += 1
+                elif p.is_dir() and p.name.startswith("job_"):    # unpacked archive of a killed job
+                    shutil.rmtree(p, ignore_errors=True)
                     n += 1
         except OSError:
             log.exception("inbox purge failed")
@@ -116,12 +123,16 @@ class Bot:
         if m["chat"].get("type") != "private" or not self._allowed(chat_id):
             return
         text = (m.get("text") or "").strip()
+        group = m.get("media_group_id")
         if "document" in m:
             return self._file(chat_id, m["document"]["file_id"], m["document"].get("file_name") or "",
-                              m["document"].get("file_size", 0))
+                              m["document"].get("file_size", 0), group)
         if "photo" in m:
             ph = max(m["photo"], key=lambda p: p.get("file_size", 0) or p.get("width", 0))
-            return self._file(chat_id, ph["file_id"], "photo.jpg", ph.get("file_size", 0))
+            return self._file(chat_id, ph["file_id"], "photo.jpg", ph.get("file_size", 0), group)
+        if any(k in m for k in ("video", "video_note", "audio", "voice", "animation")):
+            return self.say(chat_id, "Видео и аудио пока не учитываются. Пришлите Oqood или Title Deed — "
+                                     "PDF, фото, Word или архив ZIP.")
         cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
         if cmd in ("/start", "/help"):
             self.say(chat_id, HELP)
@@ -130,7 +141,7 @@ class Bot:
         elif cmd == "/accuracy":
             self.say(chat_id, journal.format_accuracy(journal.accuracy_report()))
         else:
-            self.say(chat_id, "Пришлите Oqood или Title Deed (PDF или фото). Справка: /help")
+            self.say(chat_id, "Пришлите Oqood или Title Deed — PDF, фото, Word или архив ZIP. Справка: /help")
 
     def _sold(self, chat_id, args: list) -> None:
         try:
@@ -147,41 +158,108 @@ class Bot:
                  f"{'попала в диапазон' if s['in_range'] else 'вне диапазона'}.") if "error_pct" in s else ""
         self.say(chat_id, "Записано." + extra)
 
-    def _file(self, chat_id, file_id: str, name: str, size: int) -> None:
-        ext = Path(name).suffix.lower()
-        if ext not in ALLOWED_EXT:
-            return self.say(chat_id, "Нужен файл PDF, JPG, PNG или WEBP.")
+    def _too_big(self, chat_id) -> None:
+        mb = self.max_bytes // 1024 // 1024
+        if config.TELEGRAM_LOCAL_MODE:
+            self.say(chat_id, f"Файл слишком большой: больше {mb} МБ. Пришлите только Title Deed или Oqood "
+                              "отдельным файлом (PDF или фото).")
+            return
+        log.warning("file over %d MB refused: the cloud Bot API serves bots at most 20 MB; run a local "
+                    "Bot API server (deploy/install.sh --with-local-bot-api) to lift the limit", mb)
+        self.say(chat_id, f"Файл слишком большой: больше {mb} МБ, Telegram не отдаёт такие файлы боту. "
+                          "Пришлите только Title Deed или Oqood отдельным файлом (PDF или фото).")
+
+    def _file(self, chat_id, file_id: str, name: str, size: int, group=None) -> None:
         if size and size > self.max_bytes:
-            return self.say(chat_id, f"Файл слишком большой (максимум {self.max_bytes // 1024 // 1024} МБ).")
+            return self._too_big(chat_id)
+        if group is not None:
+            return self._group_item(chat_id, group, file_id, name)
         with self.lock:
             if chat_id in self.busy:
                 return self.say(chat_id, "Предыдущий документ ещё в обработке, подождите.")
             self.busy.add(chat_id)
             self.pending.pop(chat_id, None)
-        dest = self.inbox / f"{chat_id}_{uuid.uuid4().hex}{ext}"
         self.say(chat_id, "Документ получен, читаю… обычно 1–2 минуты")
+        self._submit_files(chat_id, [(file_id, name)])
+
+    def _group_item(self, chat_id, group, file_id: str, name: str) -> None:
+        """Album: items are separate updates with one media_group_id. The first one claims the chat,
+        the rest join it; a timer that restarts on every item starts one job when the album is complete."""
+        key = (chat_id, str(group))
+        with self.lock:
+            g = self.groups.get(key)
+            if g is None:
+                if chat_id in self.busy:
+                    g = {"rejected": True, "items": [], "timer": None}
+                else:
+                    self.busy.add(chat_id)
+                    self.pending.pop(chat_id, None)
+                    g = {"rejected": False, "items": [], "timer": None}
+                self.groups[key] = g
+                first = True
+            else:
+                first = False
+            if not g["rejected"] and len(g["items"]) < MAX_GROUP_FILES:
+                g["items"].append((file_id, name))
+            if g["timer"] is not None:
+                g["timer"].cancel()
+            t = threading.Timer(self.group_wait, self._flush_group, args=(key,))
+            t.daemon = True
+            g["timer"] = t
+        if first and g["rejected"]:
+            self.say(chat_id, "Предыдущий документ ещё в обработке, подождите.")
+        t.start()
+
+    def _flush_group(self, key) -> None:
+        with self.lock:
+            g = self.groups.pop(key, None)
+        if g is None or g["rejected"]:
+            return
+        chat_id, items = key[0], g["items"]
+        self.say(chat_id, f"Получено файлов: {len(items)}, читаю… обычно 1–3 минуты")
+        self._submit_files(chat_id, items)
+
+    def _submit_files(self, chat_id, items: list) -> None:
+        dests = []
+        for file_id, name in items:
+            ext = re.sub(r"[^a-z0-9]", "", Path(name).suffix.lower())[:8]
+            dests.append(self.inbox / f"{chat_id}_{uuid.uuid4().hex}{'.' + ext if ext else ''}")
+        names = [n or "file" for _, n in items]
+        ids = [f for f, _ in items]
         try:
-            self.pool.submit(self._job, chat_id, lambda: self._download_and_process(chat_id, file_id, dest))
+            self.pool.submit(self._job, chat_id, lambda: self._download_and_process(chat_id, ids, dests, names))
         except Exception:  # noqa: BLE001 - e.g. pool shut down
             log.exception("submit failed")
             with self.lock:
                 self.busy.discard(chat_id)
             self.say(chat_id, pipeline.render.FALLBACK)
 
-    def _download_and_process(self, chat_id, file_id: str, dest: Path):
-        """Runs in a worker (the polling loop never waits for a download). The file never outlives the job."""
+    def _download_and_process(self, chat_id, file_ids: list, dests: list, names: list):
+        """Runs in a worker (the polling loop never waits for a download). Files never outlive the job."""
         try:
-            try:
-                self.api.download_file(file_id, dest, self.max_bytes)
-            except TelegramError:
-                log.exception("download failed")
-                return pipeline.PipelineResult("error", "Не удалось скачать файл, пришлите ещё раз.")
-            return pipeline.process_document(dest, chat_id)
+            got = []
+            for fid, dest in zip(file_ids, dests):
+                try:
+                    self.api.download_file(fid, dest, self.max_bytes)
+                    got.append(dest)
+                except FileTooBig:
+                    self._too_big(chat_id)
+                    if len(file_ids) == 1:
+                        return None
+                except TelegramError:
+                    log.exception("download failed")
+                    if len(file_ids) == 1:
+                        return pipeline.PipelineResult("error", "Не удалось скачать файл, пришлите ещё раз.")
+            if not got:
+                return pipeline.PipelineResult("error", "Не удалось скачать файлы, пришлите ещё раз.")
+            keep = [n for d, n in zip(dests, names) if d in got]
+            return pipeline.process_document(got[0] if len(got) == 1 else got, chat_id, names=keep)
         finally:
-            try:
-                dest.unlink(missing_ok=True)
-            except OSError:
-                log.exception("could not delete %s", dest.name)
+            for dest in dests:
+                try:
+                    dest.unlink(missing_ok=True)
+                except OSError:
+                    log.exception("could not delete %s", dest.name)
 
     def _callback(self, cb: dict) -> None:
         chat_id = ((cb.get("message") or {}).get("chat") or {}).get("id")
@@ -214,6 +292,8 @@ class Bot:
         finally:
             with self.lock:
                 self.busy.discard(chat_id)
+        if res is None:                      # the job already told the broker everything (e.g. file too big)
+            return
         if res.kind == "ask_bedrooms" and res.card is not None:
             with self.lock:
                 self.pending[chat_id] = res.card

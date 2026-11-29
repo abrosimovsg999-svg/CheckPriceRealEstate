@@ -1,0 +1,489 @@
+[
+ {
+  "from": -3,
+  "to": -2,
+  "use": "B2-B1: parking and mechanical",
+  "category": "parking",
+  "notes": "Integer key: -3=B2, -2=B1, -1=Concourse, 0=Ground, 1..163=Level N, 164+=spire/pinnacle levels (numbering not published). Wikipedia EN/DE and Emaar fact sheet (seen only via search snippet) give two basement levels B1-B2 with ~3,000 spaces (CTBUH: 2,957). CONFLICT: CTBUH lists 1 floor below ground; Abdelrazaq (Samsung) paper says 3 basement levels; thebettervacation says B1-B3. DE-wiki gives basement level at -3.20 m (uncited).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "https://thebettervacation.com/floor-guide-burj-khalifa/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": -1,
+  "to": -1,
+  "use": "Concourse: Armani Hotel (lobby/F&B) and Corporate Suites entrance lobby",
+  "category": "hotel",
+  "notes": "Integer key: -3=B2, -2=B1, -1=Concourse, 0=Ground, 1..163=Level N, 164+=spire/pinnacle levels (numbering not published). Official site: Armani Hotel occupies Concourse to Level 8. Fact sheet (via search snippet): Corporate Suites entrance lobby is at the Concourse. DE-wiki: 'Boutique Office Lobby, parking', height 4.00 m (uncited). Which wing each entrance pavilion sits on: unknown.",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 0,
+  "to": 0,
+  "use": "Ground: Armani Hotel lobby",
+  "category": "hotel",
+  "notes": "EN-wiki table: 'Ground - Armani Hotel, Lobby'. DE-wiki: 'Lobby', 10.00 m (uncited). Official site: podium gives access from three sides to three different levels (corporate, hotel, residences) - exact level of the residential entrance not published in sources read. thebettervacation places At the Top visitor check-in at ground/level 1 (the public At the Top entrance is via Dubai Mall lower ground - not verified here).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/structures/",
+   "https://thebettervacation.com/floor-guide-burj-khalifa/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 1,
+  "to": 8,
+  "use": "Armani Hotel Dubai (guest rooms, restaurants, spa)",
+  "category": "hotel",
+  "notes": "Official: 'Concourse Level to Level 8, and Level 38 and 39 feature the Armani Hotel Dubai'. Guinness: levels 1-8, 160 rooms. Fact sheet (snippet): Cigar Club on Level 1. A circular observation elevator serves three floors of the hotel restaurant area (floors not stated).",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 9,
+  "to": 16,
+  "use": "Armani Residences (144 one- and two-bedroom suites)",
+  "category": "armani_residence",
+  "notes": "Official: levels 9-16, 144 suites. No source says level 13 is skipped; EN-wiki lists level 13 as a refuge floor and Guinness places a Cigar Lounge on 'the 13th floor' (conflicts with fact sheet 'Cigar Club - Level 1').",
+  "sources": [
+   "https://www.burjkhalifa.ae/experiences/luxury-stays/",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 17,
+  "to": 18,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE Wikipedia agree. Official site only says 'seven double-storey height mechanical floors' without level numbers.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/structures/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 19,
+  "to": 37,
+  "use": "Residential apartments (The Residence)",
+  "category": "residence",
+  "notes": "EN-wiki: Residential. Fact sheet (snippet): The Residence levels 19 to 37. CONFLICT: RU- and DE-wiki label 19-37 as Armani residences; official architecture page mentions only 'Levels 45 to 108' for private residences; EN-wiki text says residences on floors 20-108. EN-wiki: refuge floor at 26 (every 13 floors).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 38,
+  "to": 39,
+  "use": "Armani Hotel suites",
+  "category": "hotel",
+  "notes": "Official site, EN/RU/DE wiki agree. EN-wiki: 39 is a refuge floor (every-13-floors scheme).",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 40,
+  "to": 42,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE wiki agree. Gulf News (Rolf Jensen fire strategy): refuge area at level 42.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://gulfnews.com/uae/crisis-proof-1.559936"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 43,
+  "to": 43,
+  "use": "Sky lobby: residents' gym, swimming pool, jacuzzi, recreation room; express-to-local lift transfer",
+  "category": "sky_lobby",
+  "notes": "Official: Sky Lobbies on 43, 76, 123 with fitness facilities; 43 and 76 have jacuzzis, pools, recreational rooms. DE-wiki height 162.30 m (uncited). RU-wiki also mentions a terrace.",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 44,
+  "to": 44,
+  "use": "Residential (possibly upper level of the two-storey sky lobby)",
+  "category": "residence",
+  "notes": "EN/RU/DE wiki: residential from 44. CONFLICT: fact sheet (snippet) gives Sky Lobby as 'Levels 43 to 44' and residences '43 to 72'; official architecture page says residences 'Levels 45 to 108'.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "from": 45,
+  "to": 72,
+  "use": "Residential apartments",
+  "category": "residence",
+  "notes": "All sources agree. EN-wiki refuge floors at 52, 65 (every 13).",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 73,
+  "to": 75,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE wiki agree. Gulf News: refuge area at level 75.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://gulfnews.com/uae/crisis-proof-1.559936"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 76,
+  "to": 76,
+  "use": "Sky lobby: residents' gym, swimming pool (incl. outdoor zero-entry pool per EN-wiki), jacuzzi, recreation room; lift transfer",
+  "category": "sky_lobby",
+  "notes": "Official site; Guinness (pool on 76 formerly world's highest). DE-wiki height 271.30 m (uncited).",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 77,
+  "to": 77,
+  "use": "Residential (possibly upper level of the two-storey sky lobby)",
+  "category": "residence",
+  "notes": "EN/RU/DE wiki: residential from 77. CONFLICT: fact sheet (snippet) gives Sky Lobby 'Levels 76 to 77'.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "low"
+ },
+ {
+  "from": 78,
+  "to": 108,
+  "use": "Residential apartments (larger units / penthouses at top)",
+  "category": "residence",
+  "notes": "All sources agree up to 108. RU-wiki (citing a documentary film): level 100 wholly owned by B. R. Shetty, three ~500 m2 apartments - historical/unverified today.",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 109,
+  "to": 110,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE wiki agree.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 111,
+  "to": 111,
+  "use": "Mechanical (EN-wiki) / offices (RU-, DE-wiki)",
+  "category": "mechanical",
+  "notes": "CONFLICT: EN-wiki 109-111 mechanical; RU- and DE-wiki start offices at 111. Official site says Corporate Suites start at 112, which supports mechanical/non-office. Gulf News: refuge area at level 111; two firefighter lifts serve up to 111.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://gulfnews.com/uae/crisis-proof-1.559936"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 112,
+  "to": 121,
+  "use": "Corporate Suites (offices)",
+  "category": "corporate",
+  "notes": "Official: Corporate Suites spread over levels 112 to 154. EN-wiki 112-121.",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 122,
+  "to": 122,
+  "use": "At.mosphere restaurant and lounge (442 m)",
+  "category": "restaurant",
+  "notes": "Official, EN-wiki, Guinness. DE-wiki height 441.30 m; DE-wiki text places the restaurant on 123 (conflict, likely error).",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 123,
+  "to": 123,
+  "use": "Sky lobby: lounges for Corporate Suites and residents, gym, library; double-deck express lift transfer",
+  "category": "sky_lobby",
+  "notes": "Official: Sky Lobby on 123 with fitness facilities. Guinness and fact sheet (snippet): library on level 123; fact sheet calls it Corporate Suites/Residential Lounge. RU-wiki mislabels 123 as observation deck. DE-wiki height 446.10 m.",
+  "sources": [
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 124,
+  "to": 124,
+  "use": "At the Top observation deck with outdoor terrace (452 m)",
+  "category": "observation",
+  "notes": "Official, EN-wiki. DE-wiki 452.10 m. Served by two double-deck lifts at 10 m/s.",
+  "sources": [
+   "https://www.burjkhalifa.ae/experiences/observation-decks/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 125,
+  "to": 125,
+  "use": "At the Top observation deck, indoor (456 m)",
+  "category": "observation",
+  "notes": "Official observation page: levels 125 and 124, 456 m. CONFLICT: RU-wiki lists 125-135 as offices; fact sheet (snippet) lists Corporate Suites '125 to 154'. 125 was opened to the public in 2014 per DE-wiki.",
+  "sources": [
+   "https://www.burjkhalifa.ae/experiences/observation-decks/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 126,
+  "to": 135,
+  "use": "Corporate Suites (offices)",
+  "category": "corporate",
+  "notes": "EN-wiki 126-135; official 112-154 overall.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 136,
+  "to": 138,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE wiki agree. Gulf News: refuge area at level 138.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://gulfnews.com/uae/crisis-proof-1.559936"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 139,
+  "to": 147,
+  "use": "Corporate Suites (offices)",
+  "category": "corporate",
+  "notes": "EN/RU/DE wiki; official 112-154 overall.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/the-tower/architecture-design/",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 148,
+  "to": 148,
+  "use": "At the Top SKY observation deck with outdoor terrace (555 m; DE-wiki 555.70 m)",
+  "category": "observation",
+  "notes": "Opened 15 Oct 2014 (EN-wiki). Before that, part of the corporate/office zone (RU-wiki still lists 139-154 as offices).",
+  "sources": [
+   "https://www.burjkhalifa.ae/experiences/observation-decks/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 149,
+  "to": 151,
+  "use": "Corporate Suites (offices)",
+  "category": "corporate",
+  "notes": "EN-wiki table. thebettervacation gives no specific use ('SKY Lounge and premium corporate spaces'). RU/DE-wiki: offices.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://thebettervacation.com/floor-guide-burj-khalifa/",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 152,
+  "to": 154,
+  "use": "The Lounge (public premium lounge/observatory, 585 m; highest occupied floor 584.5 m per CTBUH)",
+  "category": "observation",
+  "notes": "Official: world's highest lounge on levels 152, 153, 154 at 585 m. Opened Feb 2019; earlier documented as corporate suites/offices (RU-, DE-wiki; official text still says Corporate Suites extend to 154). Guinness mentions only the 154th floor.",
+  "sources": [
+   "https://www.burjkhalifa.ae/experiences/observation-decks/",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "https://thenationalnews.com/lifestyle/food/burj-khalifa-s-new-154th-floor-lounge-terrace-is-now-highest-dining-spot-in-the-world-1.825134",
+   "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа"
+  ],
+  "confidence": "high"
+ },
+ {
+  "from": 155,
+  "to": 155,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU/DE wiki agree. DE-wiki height 589.30 m (uncited).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 156,
+  "to": 159,
+  "use": "Communication and broadcast",
+  "category": "broadcast",
+  "notes": "EN/RU/DE wiki agree. Level 156 is the top of the reinforced-concrete core; structural steel above (Abdelrazaq). DE-wiki claims levels 158-162 are private offices and a mosque for Emaar chairman Mohamed Alabbar (single secondary source, unverified).",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 160,
+  "to": 163,
+  "use": "Mechanical",
+  "category": "mechanical",
+  "notes": "EN/RU wiki. DE-wiki: '160 and higher' from 621.30 m - technical floors, switch cabinets, antenna maintenance electronics. 2,909 stairs run from ground to level 160; one firefighter lift serves 112-160. CTBUH counts 163 floors above ground.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "https://gulfnews.com/uae/crisis-proof-1.559936"
+  ],
+  "confidence": "medium"
+ },
+ {
+  "from": 164,
+  "to": 189,
+  "use": "Spire: unoccupied maintenance levels inside the steel spire (numbering assumed continuous, not published)",
+  "category": "spire",
+  "notes": "DE-wiki (citing Otis): 189 floors in total, highest lift-served level at 638 m; Khaleej Times/Gulf News: spire service lift's highest landing at 636.9 m. Spire of 4,000+ t steel houses communications equipment; architectural top 828 m, tip 829.8 m. Use of individual levels: unknown.",
+  "sources": [
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.khaleejtimes.com/uae/up-and-down-burj-dubai-in-intelligent-elevators-2",
+   "https://gulfnews.com/business/property/burj-dubai-the-tallest-tower-features-worlds-highest-elevators-1.559769",
+   "https://www.burjkhalifa.ae/the-tower/structures/",
+   "https://www.skyscrapercenter.com/building/burj-khalifa/3"
+  ],
+  "confidence": "low"
+ },
+ {
+  "from": 190,
+  "to": 209,
+  "use": "Unknown: additional spire/pinnacle levels may or may not exist",
+  "category": "unknown",
+  "notes": "RU-wiki (and Rough Guides, per search snippet) claim 46 maintenance levels in the spire (163+46=209); Emaar fact sheet (snippet) says '200 plus storey'. Conflicts with Otis total of 189. DE-wiki: top 8 levels reachable only by a narrow stair. No authoritative level list found.",
+  "sources": [
+   "https://ru.wikipedia.org/wiki/Бурдж-Халифа",
+   "https://de.wikipedia.org/wiki/Burj_Khalifa",
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "confidence": "low"
+ }
+]

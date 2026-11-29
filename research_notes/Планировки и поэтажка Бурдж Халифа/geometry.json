@@ -1,0 +1,5004 @@
+{
+ "_meta": {
+  "subject": "Burj Khalifa geometry",
+  "compiled": "2026-11-29",
+  "rule": "derived=false means the value is stated in the source; derived=true means computed here (see note). OSM heights are volunteer-mapper estimates, NOT surveyed/as-built data.",
+  "osm_licence": "ODbL 1.0, (c) OpenStreetMap contributors"
+ },
+ "key_dimensions": {
+  "height_architectural": {
+   "value": 828,
+   "unit": "m",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "height_tip": {
+   "value": 829.8,
+   "unit": "m",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "height_highest_occupied_floor": {
+   "value": 584.5,
+   "unit": "m",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "height_observatory": {
+   "value": 555.7,
+   "unit": "m",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "height_top_floor_wikipedia_infobox": {
+   "value": 585.4,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false
+  },
+  "height_roof_wikipedia_infobox": {
+   "value": 739.4,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false,
+   "note": "Wikipedia infobox 'roof'; not corroborated by a primary source in this research"
+  },
+  "floors_above_ground_ctbuh": {
+   "value": 163,
+   "unit": "floors",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "floors_wikipedia_infobox": {
+   "value": "154 + 9 maintenance",
+   "unit": "floors",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false
+  },
+  "floors_above_grade_abdelrazaq": {
+   "value": 162,
+   "unit": "floors",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false,
+   "note": "'162 floors above grade and 3 basement levels'"
+  },
+  "tower_gfa_ctbuh": {
+   "value": 309473,
+   "unit": "m2",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  "tower_area_baker": {
+   "value": 280000,
+   "unit": "m2",
+   "source": "https://www.sefindia.org/?q=system%2Ffiles%2FBURJ+KHALIFA-World%27s+Tallest+Building.pdf",
+   "derived": false,
+   "note": "'The tower has 280,000 m2 of area'; same figure in ICC article"
+  },
+  "project_total_floor_area": {
+   "value": 460000,
+   "unit": "m2",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "tower_plus_podium_area": {
+   "value": 465000,
+   "unit": "m2",
+   "source": "https://www.sefindia.org/?q=system%2Ffiles%2FBURJ+KHALIFA-World%27s+Tallest+Building.pdf",
+   "derived": false
+  },
+  "site_area": {
+   "value": 105600,
+   "unit": "m2",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "min_floor_plate_area": {
+   "value": 5000,
+   "unit": "sq ft",
+   "source": "https://continuingeducation.bnpmedia.com/architect/courses/areditorial/beyond-limits/1",
+   "derived": false,
+   "note": "'floor areas as low as 5,000 square feet' (~465 m2, conversion derived)"
+  },
+  "wing_count": {
+   "value": 3,
+   "unit": "wings",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "wing_angular_spacing": {
+   "value": 120,
+   "unit": "deg",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BUTTRESSED_CORE-1.pdf",
+   "derived": false
+  },
+  "bays_per_wing_at_base": {
+   "value": 4,
+   "unit": "bays",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false,
+   "note": "'Each wing consists of four bays. At every seventh floor, one outer bay peels away'"
+  },
+  "structural_module": {
+   "value": 9,
+   "unit": "m",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BUTTRESSED_CORE-1.pdf",
+   "derived": false,
+   "note": "'Each of the three wings ... is on a 9 m module'; also 'strict 9-meter (29.5 foot) module' in https://continuingeducation.bnpmedia.com/architect/courses/areditorial/beyond-limits/1"
+  },
+  "slab_span_exterior_column_to_core_wall": {
+   "value": 9,
+   "unit": "m (approx)",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "setback_interval": {
+   "value": 7,
+   "unit": "floors",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false,
+   "note": "'a setback at every seventh floor' - nominal design concept, not an as-built schedule"
+  },
+  "setback_count_27": {
+   "value": 27,
+   "unit": "setbacks",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false
+  },
+  "setback_count_26": {
+   "value": 26,
+   "unit": "terraces/helical levels",
+   "source": "https://www.sefindia.org/?q=system%2Ffiles%2FBURJ+KHALIFA-World%27s+Tallest+Building.pdf",
+   "derived": false,
+   "note": "conflicts with 27"
+  },
+  "spiral_direction": {
+   "value": "clockwise, wing A first",
+   "unit": "",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Wind_Engineering_of_the_Burj_Dubai_Tower.pdf",
+   "derived": false,
+   "note": "Irwin & Baker; Baker & Pawlikowski 2012 also say clockwise (original competition scheme was counter-clockwise). Architectural Record text says counter-clockwise - conflict."
+  },
+  "core_wall_thickness_range": {
+   "value": [
+    500,
+    1300
+   ],
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "centre_core_wall_thickness": {
+   "value": [
+    500,
+    600
+   ],
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Structural-Behavior-and-Response-of-Burj-Khalifa.pdf",
+   "derived": false
+  },
+  "wing_wall_thickness": {
+   "value": 600,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Structural-Behavior-and-Response-of-Burj-Khalifa.pdf",
+   "derived": false
+  },
+  "corridor_spine_web_wall_thickness": {
+   "value": 650,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Structural-Behavior-and-Response-of-Burj-Khalifa.pdf",
+   "derived": false
+  },
+  "perimeter_column_thickness": {
+   "value": 600,
+   "unit": "mm",
+   "source": "https://www.iccsafe.org/building-safety-journal/bsj-technical/a-tall-adventure-the-burj-khalifa-the-worlds-tallest-structure/",
+   "derived": false
+  },
+  "slab_thickness_typical": {
+   "value": [
+    200,
+    300
+   ],
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "slab_thickness_wing_tips": {
+   "value": [
+    225,
+    250
+   ],
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Structural-Behavior-and-Response-of-Burj-Khalifa.pdf",
+   "derived": false
+  },
+  "link_beam_depth": {
+   "value": [
+    800,
+    1100
+   ],
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "top_of_concrete_level": {
+   "value": 156,
+   "unit": "level",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "spire_bracing_top": {
+   "value": 750,
+   "unit": "m (approx)",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pinnacle_pipe_diameter_base": {
+   "value": 2100,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pinnacle_pipe_wall_base": {
+   "value": 60,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pinnacle_pipe_diameter_top": {
+   "value": 1200,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pinnacle_pipe_wall_top": {
+   "value": 30,
+   "unit": "mm",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pinnacle_pipe_weight": {
+   "value": 350,
+   "unit": "t",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false
+  },
+  "pinnacle_pipe_height_wikipedia": {
+   "value": 200,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false
+  },
+  "spire_final_pipe_length_skyscraper_museum": {
+   "value": 136,
+   "unit": "m",
+   "source": "https://skyscraper.org/?p=492",
+   "derived": false,
+   "note": "'The final 136 meters of the spire, a steel pipe weighing 350 tons' - conflicts with Wikipedia 200 m"
+  },
+  "spire_length_wikipedia_infobox": {
+   "value": 242.5,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false,
+   "note": "Wikipedia also gives 242.6 and 244 m elsewhere"
+  },
+  "mechanical_floor_groups": {
+   "value": 7,
+   "unit": "groups (2-3 storeys, ~every 30 floors)",
+   "source": "https://continuingeducation.bnpmedia.com/architect/courses/areditorial/beyond-limits/1",
+   "derived": false
+  },
+  "outrigger_sets": {
+   "value": 5,
+   "unit": "sets",
+   "source": "https://www.iccsafe.org/building-safety-journal/bsj-technical/a-tall-adventure-the-burj-khalifa-the-worlds-tallest-structure/",
+   "derived": false
+  },
+  "raft_thickness": {
+   "value": 3.7,
+   "unit": "m",
+   "source": "https://www.iccsafe.org/building-safety-journal/bsj-technical/a-tall-adventure-the-burj-khalifa-the-worlds-tallest-structure/",
+   "derived": false
+  },
+  "pile_diameter": {
+   "value": 1.5,
+   "unit": "m",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  "pile_length": {
+   "value": 43,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false,
+   "note": "Abdelrazaq: 'approximately 45 meters below the base of the raft'"
+  },
+  "pile_count": {
+   "value": 192,
+   "unit": "piles",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "derived": false,
+   "note": "Architectural Record CE article says 194"
+  },
+  "wind_tunnel_model_scale": {
+   "value": "1:500",
+   "unit": "",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Wind_Engineering_of_the_Burj_Dubai_Tower.pdf",
+   "derived": false
+  },
+  "osm_maxheight": {
+   "value": 828,
+   "unit": "m",
+   "source": "https://www.openstreetmap.org/way/446646206",
+   "derived": false
+  },
+  "osm_building_levels": {
+   "value": 163,
+   "unit": "levels",
+   "source": "https://www.openstreetmap.org/way/446646206",
+   "derived": false
+  },
+  "osm_footprint_area": {
+   "value": 7577,
+   "unit": "m2",
+   "source": "https://www.openstreetmap.org/way/446646206",
+   "derived": true,
+   "note": "shoelace area of OSM way 446646206 in local equirectangular projection; mapper-traced outline, accuracy a few metres"
+  },
+  "osm_centre": {
+   "value": [
+    25.1972195,
+    55.2741554
+   ],
+   "unit": "lat,lon WGS84",
+   "source": "https://overpass-api.de/api/interpreter (query: building / building:part within 200 m of 25.19720,55.27437; fetched 2026-11-29)",
+   "derived": true,
+   "note": "centroid of OSM spire part way 137147715"
+  },
+  "wing_axis_bearings_from_true_north": {
+   "value": {
+    "east_wing": 66,
+    "south_wing": 186,
+    "west_wing": 306
+   },
+   "unit": "deg",
+   "source": "https://overpass-api.de/api/interpreter (query: building / building:part within 200 m of 25.19720,55.27437; fetched 2026-11-29)",
+   "derived": true,
+   "note": "bearing centre->centroid of OSM mid-height wing parts; +-2 deg. Wing names south/west/east are from https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf"
+  },
+  "wing_tip_radius_at_base_osm": {
+   "value": {
+    "south": 94.5,
+    "east": 91.7,
+    "west": 90.7
+   },
+   "unit": "m",
+   "source": "https://www.openstreetmap.org/way/446646206",
+   "derived": true,
+   "note": "distance from centre to furthest vertex of each lobe of OSM outline (includes podium-level nose)"
+  },
+  "wing_letter_mapping": {
+   "value": {
+    "A": "west/north-west wing (~306 deg)",
+    "B": "east wing (~66 deg)",
+    "C": "south wing (~186 deg)"
+   },
+   "unit": "",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/Wind_Engineering_of_the_Burj_Dubai_Tower.pdf",
+   "derived": true,
+   "note": "read from Fig. 2 of Irwin & Baker (wing A drawn up, NORTH arrow ~40 deg clockwise of page-up) => A~319, B~79, C~199 deg; snapped to OSM axes. Design-stage (2006) figure; low confidence"
+  },
+  "mean_floor_to_floor_L124_to_L148": {
+   "value": 4.29,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/At_the_Top_(Burj_Khalifa)",
+   "derived": true,
+   "note": "(555 m - 452 m)/(148-124); spans mechanical levels 136-138, so not a typical-floor height"
+  },
+  "mean_floor_to_floor_ground_to_L124": {
+   "value": 3.65,
+   "unit": "m",
+   "source": "https://en.wikipedia.org/wiki/At_the_Top_(Burj_Khalifa)",
+   "derived": true,
+   "note": "452 m / 124 levels, assumes ground = level 0; average over all uses incl. mechanical floors"
+  },
+  "bay_depth_total_4_bays": {
+   "value": 36,
+   "unit": "m",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BUTTRESSED_CORE-1.pdf",
+   "derived": true,
+   "note": "4 bays x 9 m module; assumes each bay is exactly one module (not stated explicitly)"
+  }
+ },
+ "setback_schedule": [],
+ "setback_schedule_status": "NOT FOUND in any accessible published source. Only the rule is published: 4 bays per wing, one outer bay removed 'at every seventh floor', wings stepping clockwise starting with wing A, 26 or 27 setbacks in total. See osm_building_parts for a mapper-estimated 27-step massing (heights are estimates).",
+ "level_elevations": [
+  {
+   "level": 124,
+   "elevation_m": 452,
+   "what": "At the Top observation deck",
+   "source": "https://en.wikipedia.org/wiki/At_the_Top_(Burj_Khalifa)",
+   "derived": false
+  },
+  {
+   "level": 148,
+   "elevation_m": 555,
+   "what": "At the Top SKY",
+   "source": "https://en.wikipedia.org/wiki/At_the_Top_(Burj_Khalifa)",
+   "derived": false
+  },
+  {
+   "level": 148,
+   "elevation_m": 555.7,
+   "what": "CTBUH 'observatory' height",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  {
+   "level": "152-154",
+   "elevation_m": 585,
+   "what": "The Lounge",
+   "source": "https://en.wikipedia.org/wiki/At_the_Top_(Burj_Khalifa)",
+   "derived": false
+  },
+  {
+   "level": "highest occupied floor (level number not stated by CTBUH)",
+   "elevation_m": 584.5,
+   "what": "CTBUH occupied height",
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "derived": false
+  },
+  {
+   "level": 141,
+   "elevation_m": 509.2,
+   "what": "lower bound: 'Level 141 reached - surpassing Taipei 101 (509.2 m)'",
+   "source": "https://www.sefindia.org/?q=system%2Ffiles%2FBURJ+KHALIFA-World%27s+Tallest+Building.pdf",
+   "derived": true
+  },
+  {
+   "level": 156,
+   "elevation_m": null,
+   "what": "top of reinforced-concrete core / base of steel spire; elevation not stated in papers. Wikipedia: concrete pumped to 606 m 'reaching the 156th floor'; NBM&CW says pumping record 601 m",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  {
+   "level": "top of spire bracing",
+   "elevation_m": 750,
+   "what": "approximate",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  },
+  {
+   "level": "pinnacle top",
+   "elevation_m": 828,
+   "what": "",
+   "source": "https://cdn.shopify.com/s/files/1/0551/4300/6301/files/BURJ-1.pdf",
+   "derived": false
+  }
+ ],
+ "floor_use": {
+  "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "hotel": "1-8, 38-39",
+  "armani_residences": "9-16",
+  "residential": "19-37, 44-72, 77-108",
+  "corporate": "112-121, 126-135, 139-147, 149-151",
+  "mechanical": "17-18, 40-42, 73-75, 109-111, 136-138, 155, 160-163",
+  "sky_lobbies": "43, 76, 123",
+  "restaurant": 122,
+  "observation": "124-125, 148, 152-154",
+  "communication": "156-159"
+ },
+ "osm_footprint": {
+  "way": 446646206,
+  "url": "https://www.openstreetmap.org/way/446646206",
+  "version": 49,
+  "timestamp": "2026-03-03T12:43:03Z",
+  "tags": {
+   "addr:city": "دبي",
+   "addr:city:ar": "دبي",
+   "addr:city:en": "Dubai",
+   "addr:city:ur": "دبئی",
+   "addr:housenumber": "1",
+   "addr:street": "شارع الشيخ محمد بن راشد",
+   "area": "yes",
+   "building": "yes",
+   "building:levels": "163",
+   "building:levels:source": "burj-khalifa.dubai-tickets.co",
+   "building:material": "glass",
+   "check_date": "2025-12-09",
+   "email": "Info@atthetop.ae",
+   "image": "https://photos.app.goo.gl/1j9z8iSqA6hyPJYXA",
+   "landmark": "1",
+   "layer": "1",
+   "maxheight": "828",
+   "name": "برج خليفة",
+   "note:height": "Building attributes (e.g., address, name, overall height, operator, etc.) must be tagged on the building outline. https://wiki.openstreetmap.org/wiki/Simple_3D_buildings#Building_outlines",
+   "old_name": "Burj Dubai",
+   "operator": "Emaar Properties",
+   "roof:material": "concrete",
+   "roof:shape": "flat",
+   "start_date": "2010-01-04",
+   "tourism": "attraction",
+   "url": "https://youtu.be/QmQykkr4hC0",
+   "url:0": "https://youtu.be/aCxbknkUCg4",
+   "website": "https://www.burjkhalifa.ae/",
+   "wheelchair": "limited",
+   "wikidata": "Q12495",
+   "wikipedia": "en:Burj Khalifa"
+  },
+  "coordinates_lat_lon": [
+   [
+    25.1970529,
+    55.2739803
+   ],
+   [
+    25.1965874,
+    55.2739625
+   ],
+   [
+    25.1963681,
+    55.2740688
+   ],
+   [
+    25.1964218,
+    55.2741076
+   ],
+   [
+    25.1965671,
+    55.2742125
+   ],
+   [
+    25.1970353,
+    55.2742866
+   ],
+   [
+    25.1970319,
+    55.274295
+   ],
+   [
+    25.1969443,
+    55.2743095
+   ],
+   [
+    25.1969537,
+    55.2743524
+   ],
+   [
+    25.1969709,
+    55.2743922
+   ],
+   [
+    25.1969951,
+    55.2744273
+   ],
+   [
+    25.1970253,
+    55.2744562
+   ],
+   [
+    25.1970602,
+    55.2744776
+   ],
+   [
+    25.1970984,
+    55.2744908
+   ],
+   [
+    25.1971381,
+    55.274495
+   ],
+   [
+    25.1971778,
+    55.2744901
+   ],
+   [
+    25.1971596,
+    55.2743974
+   ],
+   [
+    25.1971665,
+    55.2743936
+   ],
+   [
+    25.1973479,
+    55.2748283
+   ],
+   [
+    25.1975308,
+    55.2749989
+   ],
+   [
+    25.19756,
+    55.2747383
+   ],
+   [
+    25.1974222,
+    55.2742704
+   ],
+   [
+    25.1974305,
+    55.2742687
+   ],
+   [
+    25.1974857,
+    55.2743406
+   ],
+   [
+    25.1975165,
+    55.274304
+   ],
+   [
+    25.1975393,
+    55.2742609
+   ],
+   [
+    25.1975531,
+    55.2742133
+   ],
+   [
+    25.1975571,
+    55.2741635
+   ],
+   [
+    25.1975512,
+    55.2741139
+   ],
+   [
+    25.1975357,
+    55.274067
+   ],
+   [
+    25.1975113,
+    55.2740249
+   ],
+   [
+    25.1974426,
+    55.2740938
+   ],
+   [
+    25.1974351,
+    55.2740902
+   ],
+   [
+    25.1976683,
+    55.2736892
+   ],
+   [
+    25.1977023,
+    55.2734274
+   ],
+   [
+    25.1974869,
+    55.2735383
+   ],
+   [
+    25.1972036,
+    55.2739087
+   ],
+   [
+    25.1971968,
+    55.2739002
+   ],
+   [
+    25.1972311,
+    55.2738159
+   ],
+   [
+    25.1971919,
+    55.2738023
+   ],
+   [
+    25.1971509,
+    55.2737985
+   ],
+   [
+    25.1971102,
+    55.2738046
+   ],
+   [
+    25.1970718,
+    55.2738208
+   ],
+   [
+    25.1970359,
+    55.2738415
+   ],
+   [
+    25.1970049,
+    55.2738704
+   ],
+   [
+    25.1969804,
+    55.2739061
+   ],
+   [
+    25.1969636,
+    55.2739468
+   ],
+   [
+    25.1970478,
+    55.27397
+   ],
+   [
+    25.1970529,
+    55.2739803
+   ]
+  ]
+ },
+ "osm_building_parts": {
+  "source": "https://overpass-api.de/api/interpreter (query: building / building:part within 200 m of 25.19720,55.27437; fetched 2026-11-29)",
+  "warning": "mapper-estimated 3D massing (Simple 3D Buildings); heights rounded to 5 m, do not treat as as-built",
+  "parts": [
+   {
+    "osm_way": 524929735,
+    "height_tag": null,
+    "levels_tag": "5",
+    "area_m2_derived": 1400,
+    "centroid_bearing_deg_derived": 185,
+    "max_radius_m_derived": 132.3,
+    "coordinates_lat_lon": [
+     [
+      25.1961821,
+      55.2735775
+     ],
+     [
+      25.1961984,
+      55.273738
+     ],
+     [
+      25.1962304,
+      55.2738878
+     ],
+     [
+      25.1962567,
+      55.2740116
+     ],
+     [
+      25.1962848,
+      55.2740915
+     ],
+     [
+      25.1963104,
+      55.2741466
+     ],
+     [
+      25.1963381,
+      55.2742063
+     ],
+     [
+      25.1962654,
+      55.2742449
+     ],
+     [
+      25.1961903,
+      55.2742931
+     ],
+     [
+      25.1961138,
+      55.2743525
+     ],
+     [
+      25.1960469,
+      55.2744145
+     ],
+     [
+      25.1960293,
+      55.2742387
+     ],
+     [
+      25.1960425,
+      55.2740519
+     ],
+     [
+      25.1960774,
+      55.2738701
+     ],
+     [
+      25.1961245,
+      55.2737175
+     ],
+     [
+      25.1961821,
+      55.2735775
+     ]
+    ]
+   },
+   {
+    "osm_way": 524929736,
+    "height_tag": null,
+    "levels_tag": "2",
+    "area_m2_derived": 65,
+    "centroid_bearing_deg_derived": 183,
+    "max_radius_m_derived": 103.6,
+    "coordinates_lat_lon": [
+     [
+      25.1962848,
+      55.2740915
+     ],
+     [
+      25.1963104,
+      55.2741466
+     ],
+     [
+      25.1964218,
+      55.2741076
+     ],
+     [
+      25.1963681,
+      55.2740688
+     ],
+     [
+      25.1962848,
+      55.2740915
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153127,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 950,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 94.5,
+    "coordinates_lat_lon": [
+     [
+      25.1970529,
+      55.2739803
+     ],
+     [
+      25.1965874,
+      55.2739625
+     ],
+     [
+      25.1963681,
+      55.2740688
+     ],
+     [
+      25.1964218,
+      55.2741076
+     ],
+     [
+      25.1965671,
+      55.2742125
+     ],
+     [
+      25.1970353,
+      55.2742866
+     ],
+     [
+      25.1970442,
+      55.2742607
+     ],
+     [
+      25.1970332,
+      55.2742632
+     ],
+     [
+      25.1970192,
+      55.2742638
+     ],
+     [
+      25.1970023,
+      55.274261
+     ],
+     [
+      25.1969852,
+      55.2742526
+     ],
+     [
+      25.1969653,
+      55.2742377
+     ],
+     [
+      25.1969434,
+      55.2742416
+     ],
+     [
+      25.1969227,
+      55.274237
+     ],
+     [
+      25.1969026,
+      55.2742273
+     ],
+     [
+      25.1968838,
+      55.2742104
+     ],
+     [
+      25.196861,
+      55.2742172
+     ],
+     [
+      25.1968474,
+      55.2742169
+     ],
+     [
+      25.1968313,
+      55.2742112
+     ],
+     [
+      25.1968154,
+      55.2742005
+     ],
+     [
+      25.1968011,
+      55.2741868
+     ],
+     [
+      25.1967896,
+      55.2741915
+     ],
+     [
+      25.19677,
+      55.2741911
+     ],
+     [
+      25.1967487,
+      55.2741839
+     ],
+     [
+      25.1967212,
+      55.2741645
+     ],
+     [
+      25.1966902,
+      55.2741329
+     ],
+     [
+      25.1966605,
+      55.2740858
+     ],
+     [
+      25.196696,
+      55.2740473
+     ],
+     [
+      25.1967327,
+      55.2740243
+     ],
+     [
+      25.1967635,
+      55.2740124
+     ],
+     [
+      25.1967859,
+      55.2740108
+     ],
+     [
+      25.1968049,
+      55.2740155
+     ],
+     [
+      25.1968151,
+      55.2740229
+     ],
+     [
+      25.1968319,
+      55.2740131
+     ],
+     [
+      25.1968495,
+      55.2740068
+     ],
+     [
+      25.1968664,
+      55.2740053
+     ],
+     [
+      25.1968797,
+      55.2740084
+     ],
+     [
+      25.1969005,
+      55.2740207
+     ],
+     [
+      25.1969224,
+      55.2740091
+     ],
+     [
+      25.1969439,
+      55.2740048
+     ],
+     [
+      25.196965,
+      55.2740055
+     ],
+     [
+      25.1969855,
+      55.2740149
+     ],
+     [
+      25.1970079,
+      55.2740055
+     ],
+     [
+      25.1970265,
+      55.2740015
+     ],
+     [
+      25.1970434,
+      55.2740032
+     ],
+     [
+      25.1970568,
+      55.2740073
+     ],
+     [
+      25.1970671,
+      55.2740124
+     ],
+     [
+      25.1970529,
+      55.2739803
+     ]
+    ]
+   },
+   {
+    "osm_way": 1094648913,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 404,
+    "centroid_bearing_deg_derived": 125,
+    "max_radius_m_derived": 37.1,
+    "coordinates_lat_lon": [
+     [
+      25.1971778,
+      55.2744901
+     ],
+     [
+      25.1971596,
+      55.2743974
+     ],
+     [
+      25.1971665,
+      55.2743936
+     ],
+     [
+      25.1971895,
+      55.2743781
+     ],
+     [
+      25.1971748,
+      55.2743643
+     ],
+     [
+      25.1971634,
+      55.2743468
+     ],
+     [
+      25.1971561,
+      55.2743257
+     ],
+     [
+      25.1971526,
+      55.2743111
+     ],
+     [
+      25.1971252,
+      55.2743071
+     ],
+     [
+      25.1971153,
+      55.2742792
+     ],
+     [
+      25.1970992,
+      55.274281
+     ],
+     [
+      25.1970788,
+      55.2742794
+     ],
+     [
+      25.1970604,
+      55.2742723
+     ],
+     [
+      25.1970442,
+      55.2742607
+     ],
+     [
+      25.1970353,
+      55.2742866
+     ],
+     [
+      25.1970319,
+      55.274295
+     ],
+     [
+      25.1969443,
+      55.2743095
+     ],
+     [
+      25.1969537,
+      55.2743524
+     ],
+     [
+      25.1969709,
+      55.2743922
+     ],
+     [
+      25.1969951,
+      55.2744273
+     ],
+     [
+      25.1970253,
+      55.2744562
+     ],
+     [
+      25.1970602,
+      55.2744776
+     ],
+     [
+      25.1970984,
+      55.2744908
+     ],
+     [
+      25.1971381,
+      55.274495
+     ],
+     [
+      25.1971778,
+      55.2744901
+     ]
+    ]
+   },
+   {
+    "osm_way": 1094648914,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 414,
+    "centroid_bearing_deg_derived": 245,
+    "max_radius_m_derived": 37.6,
+    "coordinates_lat_lon": [
+     [
+      25.1970718,
+      55.2738208
+     ],
+     [
+      25.1970359,
+      55.2738415
+     ],
+     [
+      25.1970049,
+      55.2738704
+     ],
+     [
+      25.1969804,
+      55.2739061
+     ],
+     [
+      25.1969636,
+      55.2739468
+     ],
+     [
+      25.1970478,
+      55.27397
+     ],
+     [
+      25.1970529,
+      55.2739803
+     ],
+     [
+      25.1970671,
+      55.2740124
+     ],
+     [
+      25.1970852,
+      55.2740052
+     ],
+     [
+      25.1971046,
+      55.274003
+     ],
+     [
+      25.1971248,
+      55.2740065
+     ],
+     [
+      25.1971381,
+      55.2740105
+     ],
+     [
+      25.19715,
+      55.2739923
+     ],
+     [
+      25.1971739,
+      55.2739935
+     ],
+     [
+      25.1971802,
+      55.2739771
+     ],
+     [
+      25.1971916,
+      55.2739582
+     ],
+     [
+      25.1972062,
+      55.2739439
+     ],
+     [
+      25.1972232,
+      55.273934
+     ],
+     [
+      25.1972036,
+      55.2739087
+     ],
+     [
+      25.1971968,
+      55.2739002
+     ],
+     [
+      25.1972311,
+      55.2738159
+     ],
+     [
+      25.1971919,
+      55.2738023
+     ],
+     [
+      25.1971509,
+      55.2737985
+     ],
+     [
+      25.1971102,
+      55.2738046
+     ],
+     [
+      25.1970718,
+      55.2738208
+     ]
+    ]
+   },
+   {
+    "osm_way": 1094648915,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 843,
+    "centroid_bearing_deg_derived": 306,
+    "max_radius_m_derived": 90.7,
+    "coordinates_lat_lon": [
+     [
+      25.1974351,
+      55.2740902
+     ],
+     [
+      25.1976683,
+      55.2736892
+     ],
+     [
+      25.1977023,
+      55.2734274
+     ],
+     [
+      25.1974869,
+      55.2735383
+     ],
+     [
+      25.1972036,
+      55.2739087
+     ],
+     [
+      25.1972232,
+      55.273934
+     ],
+     [
+      25.1972267,
+      55.2739222
+     ],
+     [
+      25.1972331,
+      55.2739084
+     ],
+     [
+      25.1972435,
+      55.2738935
+     ],
+     [
+      25.1972585,
+      55.273881
+     ],
+     [
+      25.1972799,
+      55.2738691
+     ],
+     [
+      25.1972875,
+      55.273846
+     ],
+     [
+      25.1973013,
+      55.2738284
+     ],
+     [
+      25.1973187,
+      55.2738138
+     ],
+     [
+      25.1973413,
+      55.2738039
+     ],
+     [
+      25.197347,
+      55.2737786
+     ],
+     [
+      25.1973541,
+      55.2737657
+     ],
+     [
+      25.1973664,
+      55.2737529
+     ],
+     [
+      25.1973825,
+      55.2737428
+     ],
+     [
+      25.1974004,
+      55.2737357
+     ],
+     [
+      25.1974023,
+      55.2737223
+     ],
+     [
+      25.1974121,
+      55.2737036
+     ],
+     [
+      25.1974282,
+      55.2736866
+     ],
+     [
+      25.1974569,
+      55.2736696
+     ],
+     [
+      25.1974971,
+      55.2736551
+     ],
+     [
+      25.1975488,
+      55.2736495
+     ],
+     [
+      25.1975619,
+      55.2737024
+     ],
+     [
+      25.197562,
+      55.2737493
+     ],
+     [
+      25.1975564,
+      55.2737847
+     ],
+     [
+      25.1975468,
+      55.2738069
+     ],
+     [
+      25.1975338,
+      55.273823
+     ],
+     [
+      25.1975229,
+      55.2738292
+     ],
+     [
+      25.1975225,
+      55.2738502
+     ],
+     [
+      25.1975188,
+      55.2738703
+     ],
+     [
+      25.1975117,
+      55.2738873
+     ],
+     [
+      25.1975028,
+      55.2738987
+     ],
+     [
+      25.1974829,
+      55.2739127
+     ],
+     [
+      25.1974814,
+      55.2739395
+     ],
+     [
+      25.1974743,
+      55.2739623
+     ],
+     [
+      25.1974634,
+      55.2739823
+     ],
+     [
+      25.197446,
+      55.2739976
+     ],
+     [
+      25.1974424,
+      55.2740238
+     ],
+     [
+      25.1974365,
+      55.2740435
+     ],
+     [
+      25.1974269,
+      55.274059
+     ],
+     [
+      25.1974171,
+      55.27407
+     ],
+     [
+      25.197408,
+      55.2740774
+     ],
+     [
+      25.1974351,
+      55.2740902
+     ]
+    ]
+   },
+   {
+    "osm_way": 1094648916,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 406,
+    "centroid_bearing_deg_derived": 6,
+    "max_radius_m_derived": 37.3,
+    "coordinates_lat_lon": [
+     [
+      25.1975113,
+      55.2740249
+     ],
+     [
+      25.1974426,
+      55.2740938
+     ],
+     [
+      25.1974351,
+      55.2740902
+     ],
+     [
+      25.197408,
+      55.2740774
+     ],
+     [
+      25.1974048,
+      55.2740984
+     ],
+     [
+      25.1973972,
+      55.2741181
+     ],
+     [
+      25.1973844,
+      55.2741359
+     ],
+     [
+      25.1973749,
+      55.2741467
+     ],
+     [
+      25.1973876,
+      55.2741742
+     ],
+     [
+      25.1973746,
+      55.2741987
+     ],
+     [
+      25.197384,
+      55.2742133
+     ],
+     [
+      25.197393,
+      55.2742336
+     ],
+     [
+      25.1973966,
+      55.2742548
+     ],
+     [
+      25.1973955,
+      55.2742761
+     ],
+     [
+      25.1974222,
+      55.2742704
+     ],
+     [
+      25.1974305,
+      55.2742687
+     ],
+     [
+      25.1974857,
+      55.2743406
+     ],
+     [
+      25.1975165,
+      55.274304
+     ],
+     [
+      25.1975393,
+      55.2742609
+     ],
+     [
+      25.1975531,
+      55.2742133
+     ],
+     [
+      25.1975571,
+      55.2741635
+     ],
+     [
+      25.1975512,
+      55.2741139
+     ],
+     [
+      25.1975357,
+      55.274067
+     ],
+     [
+      25.1975113,
+      55.2740249
+     ]
+    ]
+   },
+   {
+    "osm_way": 1094648917,
+    "height_tag": "15",
+    "levels_tag": "25",
+    "area_m2_derived": 837,
+    "centroid_bearing_deg_derived": 66,
+    "max_radius_m_derived": 91.7,
+    "coordinates_lat_lon": [
+     [
+      25.1971665,
+      55.2743936
+     ],
+     [
+      25.1973479,
+      55.2748283
+     ],
+     [
+      25.1975308,
+      55.2749989
+     ],
+     [
+      25.19756,
+      55.2747383
+     ],
+     [
+      25.1974222,
+      55.2742704
+     ],
+     [
+      25.1973955,
+      55.2742761
+     ],
+     [
+      25.1974029,
+      55.2742855
+     ],
+     [
+      25.1974104,
+      55.2742985
+     ],
+     [
+      25.1974167,
+      55.274316
+     ],
+     [
+      25.1974187,
+      55.2743367
+     ],
+     [
+      25.1974169,
+      55.274363
+     ],
+     [
+      25.197431,
+      55.2743822
+     ],
+     [
+      25.1974376,
+      55.2744043
+     ],
+     [
+      25.1974401,
+      55.2744283
+     ],
+     [
+      25.1974362,
+      55.2744547
+     ],
+     [
+      25.1974529,
+      55.2744732
+     ],
+     [
+      25.1974594,
+      55.2744864
+     ],
+     [
+      25.197463,
+      55.2745048
+     ],
+     [
+      25.1974626,
+      55.2745253
+     ],
+     [
+      25.1974589,
+      55.2745458
+     ],
+     [
+      25.1974683,
+      55.2745545
+     ],
+     [
+      25.1974779,
+      55.2745733
+     ],
+     [
+      25.1974829,
+      55.2745974
+     ],
+     [
+      25.1974814,
+      55.2746334
+     ],
+     [
+      25.1974721,
+      55.2746789
+     ],
+     [
+      25.19745,
+      55.2747309
+     ],
+     [
+      25.197402,
+      55.2747161
+     ],
+     [
+      25.1973657,
+      55.2746923
+     ],
+     [
+      25.197341,
+      55.2746688
+     ],
+     [
+      25.1973286,
+      55.2746483
+     ],
+     [
+      25.1973228,
+      55.2746276
+     ],
+     [
+      25.1973235,
+      55.2746142
+     ],
+     [
+      25.1973074,
+      55.274603
+     ],
+     [
+      25.1972937,
+      55.2745892
+     ],
+     [
+      25.1972841,
+      55.2745739
+     ],
+     [
+      25.1972799,
+      55.2745595
+     ],
+     [
+      25.1972791,
+      55.2745334
+     ],
+     [
+      25.1972591,
+      55.2745184
+     ],
+     [
+      25.197245,
+      55.2744999
+     ],
+     [
+      25.1972351,
+      55.2744794
+     ],
+     [
+      25.1972321,
+      55.2744549
+     ],
+     [
+      25.1972135,
+      55.2744383
+     ],
+     [
+      25.1972012,
+      55.2744225
+     ],
+     [
+      25.197194,
+      55.2744055
+     ],
+     [
+      25.1971906,
+      55.2743905
+     ],
+     [
+      25.1971895,
+      55.2743781
+     ],
+     [
+      25.1971665,
+      55.2743936
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140331,
+    "height_tag": "35",
+    "levels_tag": null,
+    "area_m2_derived": 152,
+    "centroid_bearing_deg_derived": 66,
+    "max_radius_m_derived": 63.3,
+    "coordinates_lat_lon": [
+     [
+      25.1973235,
+      55.2746142
+     ],
+     [
+      25.1973228,
+      55.2746276
+     ],
+     [
+      25.1973286,
+      55.2746483
+     ],
+     [
+      25.197341,
+      55.2746688
+     ],
+     [
+      25.1973657,
+      55.2746923
+     ],
+     [
+      25.197402,
+      55.2747161
+     ],
+     [
+      25.19745,
+      55.2747309
+     ],
+     [
+      25.1974721,
+      55.2746789
+     ],
+     [
+      25.1974814,
+      55.2746334
+     ],
+     [
+      25.1974829,
+      55.2745974
+     ],
+     [
+      25.1974779,
+      55.2745733
+     ],
+     [
+      25.1974683,
+      55.2745545
+     ],
+     [
+      25.1974589,
+      55.2745458
+     ],
+     [
+      25.1974545,
+      55.2745639
+     ],
+     [
+      25.197446,
+      55.2745865
+     ],
+     [
+      25.1974368,
+      55.2746046
+     ],
+     [
+      25.1974243,
+      55.2746235
+     ],
+     [
+      25.197414,
+      55.2746354
+     ],
+     [
+      25.1973997,
+      55.2746361
+     ],
+     [
+      25.1973786,
+      55.2746341
+     ],
+     [
+      25.1973601,
+      55.27463
+     ],
+     [
+      25.1973392,
+      55.2746223
+     ],
+     [
+      25.1973235,
+      55.2746142
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140334,
+    "height_tag": "35",
+    "levels_tag": null,
+    "area_m2_derived": 152,
+    "centroid_bearing_deg_derived": 305,
+    "max_radius_m_derived": 62.6,
+    "coordinates_lat_lon": [
+     [
+      25.1975212,
+      55.2738102
+     ],
+     [
+      25.1975165,
+      55.2737864
+     ],
+     [
+      25.1975102,
+      55.2737668
+     ],
+     [
+      25.1975009,
+      55.2737457
+     ],
+     [
+      25.197493,
+      55.2737324
+     ],
+     [
+      25.1974785,
+      55.2737287
+     ],
+     [
+      25.1974574,
+      55.2737267
+     ],
+     [
+      25.1974385,
+      55.2737272
+     ],
+     [
+      25.1974168,
+      55.2737307
+     ],
+     [
+      25.1974004,
+      55.2737357
+     ],
+     [
+      25.1974023,
+      55.2737223
+     ],
+     [
+      25.1974121,
+      55.2737036
+     ],
+     [
+      25.1974282,
+      55.2736866
+     ],
+     [
+      25.1974569,
+      55.2736696
+     ],
+     [
+      25.1974971,
+      55.2736551
+     ],
+     [
+      25.1975488,
+      55.2736495
+     ],
+     [
+      25.1975619,
+      55.2737024
+     ],
+     [
+      25.197562,
+      55.2737493
+     ],
+     [
+      25.1975564,
+      55.2737847
+     ],
+     [
+      25.1975468,
+      55.2738069
+     ],
+     [
+      25.1975338,
+      55.273823
+     ],
+     [
+      25.1975229,
+      55.2738292
+     ],
+     [
+      25.1975212,
+      55.2738102
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140336,
+    "height_tag": "35",
+    "levels_tag": null,
+    "area_m2_derived": 152,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 62.2,
+    "coordinates_lat_lon": [
+     [
+      25.1966902,
+      55.2741329
+     ],
+     [
+      25.1966605,
+      55.2740858
+     ],
+     [
+      25.196696,
+      55.2740473
+     ],
+     [
+      25.1967327,
+      55.2740243
+     ],
+     [
+      25.1967635,
+      55.2740124
+     ],
+     [
+      25.1967859,
+      55.2740108
+     ],
+     [
+      25.1968049,
+      55.2740155
+     ],
+     [
+      25.1968151,
+      55.2740229
+     ],
+     [
+      25.1968009,
+      55.2740339
+     ],
+     [
+      25.1967844,
+      55.27405
+     ],
+     [
+      25.1967719,
+      55.2740657
+     ],
+     [
+      25.1967599,
+      55.274085
+     ],
+     [
+      25.1967533,
+      55.274099
+     ],
+     [
+      25.1967574,
+      55.2741148
+     ],
+     [
+      25.196766,
+      55.2741362
+     ],
+     [
+      25.1967757,
+      55.2741541
+     ],
+     [
+      25.1967891,
+      55.2741734
+     ],
+     [
+      25.1968011,
+      55.2741868
+     ],
+     [
+      25.1967896,
+      55.2741915
+     ],
+     [
+      25.19677,
+      55.2741911
+     ],
+     [
+      25.1967487,
+      55.2741839
+     ],
+     [
+      25.1967212,
+      55.2741645
+     ],
+     [
+      25.1966902,
+      55.2741329
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140358,
+    "height_tag": "70 m",
+    "levels_tag": null,
+    "area_m2_derived": 176,
+    "centroid_bearing_deg_derived": 305,
+    "max_radius_m_derived": 52.3,
+    "coordinates_lat_lon": [
+     [
+      25.1974829,
+      55.2739127
+     ],
+     [
+      25.197478,
+      55.2738875
+     ],
+     [
+      25.1974709,
+      55.2738625
+     ],
+     [
+      25.1974638,
+      55.2738418
+     ],
+     [
+      25.1974545,
+      55.2738223
+     ],
+     [
+      25.197444,
+      55.2738055
+     ],
+     [
+      25.1974268,
+      55.2738004
+     ],
+     [
+      25.197407,
+      55.2737979
+     ],
+     [
+      25.1973869,
+      55.2737981
+     ],
+     [
+      25.1973632,
+      55.2737998
+     ],
+     [
+      25.1973413,
+      55.2738039
+     ],
+     [
+      25.197347,
+      55.2737786
+     ],
+     [
+      25.1973541,
+      55.2737657
+     ],
+     [
+      25.1973664,
+      55.2737529
+     ],
+     [
+      25.1973825,
+      55.2737428
+     ],
+     [
+      25.1974004,
+      55.2737357
+     ],
+     [
+      25.1974168,
+      55.2737307
+     ],
+     [
+      25.1974385,
+      55.2737272
+     ],
+     [
+      25.1974574,
+      55.2737267
+     ],
+     [
+      25.1974785,
+      55.2737287
+     ],
+     [
+      25.197493,
+      55.2737324
+     ],
+     [
+      25.1975009,
+      55.2737457
+     ],
+     [
+      25.1975102,
+      55.2737668
+     ],
+     [
+      25.1975165,
+      55.2737864
+     ],
+     [
+      25.1975212,
+      55.2738102
+     ],
+     [
+      25.1975229,
+      55.2738292
+     ],
+     [
+      25.1975225,
+      55.2738502
+     ],
+     [
+      25.1975188,
+      55.2738703
+     ],
+     [
+      25.1975117,
+      55.2738873
+     ],
+     [
+      25.1975028,
+      55.2738987
+     ],
+     [
+      25.1974829,
+      55.2739127
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140345,
+    "height_tag": "105 m",
+    "levels_tag": null,
+    "area_m2_derived": 176,
+    "centroid_bearing_deg_derived": 66,
+    "max_radius_m_derived": 52.9,
+    "coordinates_lat_lon": [
+     [
+      25.1972791,
+      55.2745334
+     ],
+     [
+      25.1973011,
+      55.2745418
+     ],
+     [
+      25.1973242,
+      55.2745478
+     ],
+     [
+      25.1973441,
+      55.2745517
+     ],
+     [
+      25.1973639,
+      55.2745529
+     ],
+     [
+      25.1973823,
+      55.2745516
+     ],
+     [
+      25.1973951,
+      55.2745377
+     ],
+     [
+      25.1974072,
+      55.2745202
+     ],
+     [
+      25.1974173,
+      55.274501
+     ],
+     [
+      25.1974282,
+      55.2744777
+     ],
+     [
+      25.1974362,
+      55.2744547
+     ],
+     [
+      25.1974529,
+      55.2744732
+     ],
+     [
+      25.1974594,
+      55.2744864
+     ],
+     [
+      25.197463,
+      55.2745048
+     ],
+     [
+      25.1974626,
+      55.2745253
+     ],
+     [
+      25.1974589,
+      55.2745458
+     ],
+     [
+      25.1974545,
+      55.2745639
+     ],
+     [
+      25.197446,
+      55.2745865
+     ],
+     [
+      25.1974368,
+      55.2746046
+     ],
+     [
+      25.1974243,
+      55.2746235
+     ],
+     [
+      25.197414,
+      55.2746354
+     ],
+     [
+      25.1973997,
+      55.2746361
+     ],
+     [
+      25.1973786,
+      55.2746341
+     ],
+     [
+      25.1973601,
+      55.27463
+     ],
+     [
+      25.1973392,
+      55.2746223
+     ],
+     [
+      25.1973235,
+      55.2746142
+     ],
+     [
+      25.1973074,
+      55.274603
+     ],
+     [
+      25.1972937,
+      55.2745892
+     ],
+     [
+      25.1972841,
+      55.2745739
+     ],
+     [
+      25.1972799,
+      55.2745595
+     ],
+     [
+      25.1972791,
+      55.2745334
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140366,
+    "height_tag": "130 m",
+    "levels_tag": null,
+    "area_m2_derived": 176,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 51.9,
+    "coordinates_lat_lon": [
+     [
+      25.1969005,
+      55.2740207
+     ],
+     [
+      25.1968831,
+      55.2740377
+     ],
+     [
+      25.1968667,
+      55.2740568
+     ],
+     [
+      25.1968539,
+      55.2740737
+     ],
+     [
+      25.196843,
+      55.2740922
+     ],
+     [
+      25.1968349,
+      55.2741105
+     ],
+     [
+      25.1968394,
+      55.2741297
+     ],
+     [
+      25.1968469,
+      55.27415
+     ],
+     [
+      25.1968569,
+      55.2741692
+     ],
+     [
+      25.1968698,
+      55.2741913
+     ],
+     [
+      25.1968838,
+      55.2742104
+     ],
+     [
+      25.196861,
+      55.2742172
+     ],
+     [
+      25.1968474,
+      55.2742169
+     ],
+     [
+      25.1968313,
+      55.2742112
+     ],
+     [
+      25.1968154,
+      55.2742005
+     ],
+     [
+      25.1968011,
+      55.2741868
+     ],
+     [
+      25.1967891,
+      55.2741734
+     ],
+     [
+      25.1967757,
+      55.2741541
+     ],
+     [
+      25.196766,
+      55.2741362
+     ],
+     [
+      25.1967574,
+      55.2741148
+     ],
+     [
+      25.1967533,
+      55.274099
+     ],
+     [
+      25.1967599,
+      55.274085
+     ],
+     [
+      25.1967719,
+      55.2740657
+     ],
+     [
+      25.1967844,
+      55.27405
+     ],
+     [
+      25.1968009,
+      55.2740339
+     ],
+     [
+      25.1968151,
+      55.2740229
+     ],
+     [
+      25.1968319,
+      55.2740131
+     ],
+     [
+      25.1968495,
+      55.2740068
+     ],
+     [
+      25.1968664,
+      55.2740053
+     ],
+     [
+      25.1968797,
+      55.2740084
+     ],
+     [
+      25.1969005,
+      55.2740207
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140340,
+    "height_tag": "160 m",
+    "levels_tag": null,
+    "area_m2_derived": 184,
+    "centroid_bearing_deg_derived": 305,
+    "max_radius_m_derived": 43.1,
+    "coordinates_lat_lon": [
+     [
+      25.197446,
+      55.2739976
+     ],
+     [
+      25.1974634,
+      55.2739823
+     ],
+     [
+      25.1974743,
+      55.2739623
+     ],
+     [
+      25.1974814,
+      55.2739395
+     ],
+     [
+      25.1974829,
+      55.2739127
+     ],
+     [
+      25.197478,
+      55.2738875
+     ],
+     [
+      25.1974709,
+      55.2738625
+     ],
+     [
+      25.1974638,
+      55.2738418
+     ],
+     [
+      25.1974545,
+      55.2738223
+     ],
+     [
+      25.197444,
+      55.2738055
+     ],
+     [
+      25.1974268,
+      55.2738004
+     ],
+     [
+      25.197407,
+      55.2737979
+     ],
+     [
+      25.1973869,
+      55.2737981
+     ],
+     [
+      25.1973632,
+      55.2737998
+     ],
+     [
+      25.1973413,
+      55.2738039
+     ],
+     [
+      25.1973187,
+      55.2738138
+     ],
+     [
+      25.1973013,
+      55.2738284
+     ],
+     [
+      25.1972875,
+      55.273846
+     ],
+     [
+      25.1972799,
+      55.2738691
+     ],
+     [
+      25.197302,
+      55.2738651
+     ],
+     [
+      25.1973256,
+      55.2738634
+     ],
+     [
+      25.1973457,
+      55.2738632
+     ],
+     [
+      25.1973654,
+      55.2738647
+     ],
+     [
+      25.1973866,
+      55.2738685
+     ],
+     [
+      25.1973992,
+      55.2738724
+     ],
+     [
+      25.1974072,
+      55.2738843
+     ],
+     [
+      25.1974182,
+      55.2739048
+     ],
+     [
+      25.1974267,
+      55.2739245
+     ],
+     [
+      25.1974338,
+      55.2739453
+     ],
+     [
+      25.1974411,
+      55.2739703
+     ],
+     [
+      25.197446,
+      55.2739976
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140354,
+    "height_tag": "200 m",
+    "levels_tag": null,
+    "area_m2_derived": 184,
+    "centroid_bearing_deg_derived": 66,
+    "max_radius_m_derived": 43.8,
+    "coordinates_lat_lon": [
+     [
+      25.1972321,
+      55.2744549
+     ],
+     [
+      25.1972351,
+      55.2744794
+     ],
+     [
+      25.197245,
+      55.2744999
+     ],
+     [
+      25.1972591,
+      55.2745184
+     ],
+     [
+      25.1972791,
+      55.2745334
+     ],
+     [
+      25.1973011,
+      55.2745418
+     ],
+     [
+      25.1973242,
+      55.2745478
+     ],
+     [
+      25.1973441,
+      55.2745517
+     ],
+     [
+      25.1973639,
+      55.2745529
+     ],
+     [
+      25.1973823,
+      55.2745516
+     ],
+     [
+      25.1973951,
+      55.2745377
+     ],
+     [
+      25.1974072,
+      55.2745202
+     ],
+     [
+      25.1974173,
+      55.274501
+     ],
+     [
+      25.1974282,
+      55.2744777
+     ],
+     [
+      25.1974362,
+      55.2744547
+     ],
+     [
+      25.1974401,
+      55.2744283
+     ],
+     [
+      25.1974376,
+      55.2744043
+     ],
+     [
+      25.197431,
+      55.2743822
+     ],
+     [
+      25.1974169,
+      55.274363
+     ],
+     [
+      25.1974088,
+      55.2743861
+     ],
+     [
+      25.197398,
+      55.2744095
+     ],
+     [
+      25.1973879,
+      55.2744286
+     ],
+     [
+      25.1973766,
+      55.2744465
+     ],
+     [
+      25.1973628,
+      55.2744648
+     ],
+     [
+      25.1973533,
+      55.2744747
+     ],
+     [
+      25.1973399,
+      55.2744762
+     ],
+     [
+      25.1973184,
+      55.2744762
+     ],
+     [
+      25.1972987,
+      55.2744741
+     ],
+     [
+      25.1972789,
+      55.2744702
+     ],
+     [
+      25.1972558,
+      55.2744642
+     ],
+     [
+      25.1972321,
+      55.2744549
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140355,
+    "height_tag": "235 m",
+    "levels_tag": null,
+    "area_m2_derived": 184,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 42.8,
+    "coordinates_lat_lon": [
+     [
+      25.1969855,
+      55.2740149
+     ],
+     [
+      25.196965,
+      55.2740055
+     ],
+     [
+      25.1969439,
+      55.2740048
+     ],
+     [
+      25.1969224,
+      55.2740091
+     ],
+     [
+      25.1969005,
+      55.2740207
+     ],
+     [
+      25.1968831,
+      55.2740377
+     ],
+     [
+      25.1968667,
+      55.2740568
+     ],
+     [
+      25.1968539,
+      55.2740737
+     ],
+     [
+      25.196843,
+      55.2740922
+     ],
+     [
+      25.1968349,
+      55.2741105
+     ],
+     [
+      25.1968394,
+      55.2741297
+     ],
+     [
+      25.1968469,
+      55.27415
+     ],
+     [
+      25.1968569,
+      55.2741692
+     ],
+     [
+      25.1968698,
+      55.2741913
+     ],
+     [
+      25.1968838,
+      55.2742104
+     ],
+     [
+      25.1969026,
+      55.2742273
+     ],
+     [
+      25.1969227,
+      55.274237
+     ],
+     [
+      25.1969434,
+      55.2742416
+     ],
+     [
+      25.1969653,
+      55.2742377
+     ],
+     [
+      25.1969513,
+      55.2742185
+     ],
+     [
+      25.1969384,
+      55.2741965
+     ],
+     [
+      25.1969284,
+      55.2741772
+     ],
+     [
+      25.19692,
+      55.2741574
+     ],
+     [
+      25.1969126,
+      55.274135
+     ],
+     [
+      25.1969096,
+      55.2741211
+     ],
+     [
+      25.196915,
+      55.2741075
+     ],
+     [
+      25.1969259,
+      55.2740869
+     ],
+     [
+      25.1969373,
+      55.2740691
+     ],
+     [
+      25.1969502,
+      55.2740521
+     ],
+     [
+      25.1969664,
+      55.274033
+     ],
+     [
+      25.1969855,
+      55.2740149
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140374,
+    "height_tag": "270 m",
+    "levels_tag": null,
+    "area_m2_derived": 220,
+    "centroid_bearing_deg_derived": 305,
+    "max_radius_m_derived": 34.8,
+    "coordinates_lat_lon": [
+     [
+      25.1974001,
+      55.2740476
+     ],
+     [
+      25.1973916,
+      55.2740231
+     ],
+     [
+      25.1973834,
+      55.2740028
+     ],
+     [
+      25.197374,
+      55.2739836
+     ],
+     [
+      25.197364,
+      55.2739647
+     ],
+     [
+      25.1973521,
+      55.2739479
+     ],
+     [
+      25.1973335,
+      55.2739411
+     ],
+     [
+      25.197314,
+      55.2739372
+     ],
+     [
+      25.1972945,
+      55.273934
+     ],
+     [
+      25.1972744,
+      55.2739325
+     ],
+     [
+      25.1972507,
+      55.2739322
+     ],
+     [
+      25.1972232,
+      55.273934
+     ],
+     [
+      25.1972267,
+      55.2739222
+     ],
+     [
+      25.1972331,
+      55.2739084
+     ],
+     [
+      25.1972435,
+      55.2738935
+     ],
+     [
+      25.1972585,
+      55.273881
+     ],
+     [
+      25.1972799,
+      55.2738691
+     ],
+     [
+      25.197302,
+      55.2738651
+     ],
+     [
+      25.1973256,
+      55.2738634
+     ],
+     [
+      25.1973457,
+      55.2738632
+     ],
+     [
+      25.1973654,
+      55.2738647
+     ],
+     [
+      25.1973866,
+      55.2738685
+     ],
+     [
+      25.1973992,
+      55.2738724
+     ],
+     [
+      25.1974072,
+      55.2738843
+     ],
+     [
+      25.1974182,
+      55.2739048
+     ],
+     [
+      25.1974267,
+      55.2739245
+     ],
+     [
+      25.1974338,
+      55.2739453
+     ],
+     [
+      25.1974411,
+      55.2739703
+     ],
+     [
+      25.197446,
+      55.2739976
+     ],
+     [
+      25.1974424,
+      55.2740238
+     ],
+     [
+      25.1974365,
+      55.2740435
+     ],
+     [
+      25.1974269,
+      55.274059
+     ],
+     [
+      25.1974171,
+      55.27407
+     ],
+     [
+      25.197408,
+      55.2740774
+     ],
+     [
+      25.1974001,
+      55.2740476
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140371,
+    "height_tag": "315 m",
+    "levels_tag": null,
+    "area_m2_derived": 220,
+    "centroid_bearing_deg_derived": 65,
+    "max_radius_m_derived": 35.4,
+    "coordinates_lat_lon": [
+     [
+      25.1971895,
+      55.2743781
+     ],
+     [
+      25.1971906,
+      55.2743905
+     ],
+     [
+      25.197194,
+      55.2744055
+     ],
+     [
+      25.1972012,
+      55.2744225
+     ],
+     [
+      25.1972135,
+      55.2744383
+     ],
+     [
+      25.1972321,
+      55.2744549
+     ],
+     [
+      25.1972558,
+      55.2744642
+     ],
+     [
+      25.1972789,
+      55.2744702
+     ],
+     [
+      25.1972987,
+      55.2744741
+     ],
+     [
+      25.1973184,
+      55.2744762
+     ],
+     [
+      25.1973399,
+      55.2744762
+     ],
+     [
+      25.1973533,
+      55.2744747
+     ],
+     [
+      25.1973628,
+      55.2744648
+     ],
+     [
+      25.1973766,
+      55.2744465
+     ],
+     [
+      25.1973879,
+      55.2744286
+     ],
+     [
+      25.197398,
+      55.2744095
+     ],
+     [
+      25.1974088,
+      55.2743861
+     ],
+     [
+      25.1974169,
+      55.274363
+     ],
+     [
+      25.1974187,
+      55.2743367
+     ],
+     [
+      25.1974167,
+      55.274316
+     ],
+     [
+      25.1974104,
+      55.2742985
+     ],
+     [
+      25.1974029,
+      55.2742855
+     ],
+     [
+      25.1973955,
+      55.2742761
+     ],
+     [
+      25.1973829,
+      55.2743031
+     ],
+     [
+      25.1973705,
+      55.2743254
+     ],
+     [
+      25.197359,
+      55.2743437
+     ],
+     [
+      25.1973466,
+      55.2743607
+     ],
+     [
+      25.1973334,
+      55.2743772
+     ],
+     [
+      25.1973187,
+      55.2743913
+     ],
+     [
+      25.1972997,
+      55.274394
+     ],
+     [
+      25.1972797,
+      55.2743938
+     ],
+     [
+      25.19726,
+      55.274393
+     ],
+     [
+      25.1972401,
+      55.2743903
+     ],
+     [
+      25.1972167,
+      55.2743857
+     ],
+     [
+      25.1971895,
+      55.2743781
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140368,
+    "height_tag": "360 m",
+    "levels_tag": null,
+    "area_m2_derived": 220,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 34.4,
+    "coordinates_lat_lon": [
+     [
+      25.1970442,
+      55.2742607
+     ],
+     [
+      25.1970332,
+      55.2742632
+     ],
+     [
+      25.1970192,
+      55.2742638
+     ],
+     [
+      25.1970023,
+      55.274261
+     ],
+     [
+      25.1969852,
+      55.2742526
+     ],
+     [
+      25.1969653,
+      55.2742377
+     ],
+     [
+      25.1969513,
+      55.2742185
+     ],
+     [
+      25.1969384,
+      55.2741965
+     ],
+     [
+      25.1969284,
+      55.2741772
+     ],
+     [
+      25.19692,
+      55.2741574
+     ],
+     [
+      25.1969126,
+      55.274135
+     ],
+     [
+      25.1969096,
+      55.2741211
+     ],
+     [
+      25.196915,
+      55.2741075
+     ],
+     [
+      25.1969259,
+      55.2740869
+     ],
+     [
+      25.1969373,
+      55.2740691
+     ],
+     [
+      25.1969502,
+      55.2740521
+     ],
+     [
+      25.1969664,
+      55.274033
+     ],
+     [
+      25.1969855,
+      55.2740149
+     ],
+     [
+      25.1970079,
+      55.2740055
+     ],
+     [
+      25.1970265,
+      55.2740015
+     ],
+     [
+      25.1970434,
+      55.2740032
+     ],
+     [
+      25.1970568,
+      55.2740073
+     ],
+     [
+      25.1970671,
+      55.2740124
+     ],
+     [
+      25.1970475,
+      55.2740347
+     ],
+     [
+      25.1970323,
+      55.2740548
+     ],
+     [
+      25.1970203,
+      55.2740726
+     ],
+     [
+      25.1970097,
+      55.274091
+     ],
+     [
+      25.1969997,
+      55.27411
+     ],
+     [
+      25.1969922,
+      55.2741296
+     ],
+     [
+      25.196996,
+      55.2741508
+     ],
+     [
+      25.1970024,
+      55.2741716
+     ],
+     [
+      25.1970094,
+      55.274192
+     ],
+     [
+      25.1970179,
+      55.274212
+     ],
+     [
+      25.1970293,
+      55.2742351
+     ],
+     [
+      25.1970442,
+      55.2742607
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140348,
+    "height_tag": "405 m",
+    "levels_tag": null,
+    "area_m2_derived": 241,
+    "centroid_bearing_deg_derived": 305,
+    "max_radius_m_derived": 25.5,
+    "coordinates_lat_lon": [
+     [
+      25.1973749,
+      55.2741467
+     ],
+     [
+      25.1973844,
+      55.2741359
+     ],
+     [
+      25.1973972,
+      55.2741181
+     ],
+     [
+      25.1974048,
+      55.2740984
+     ],
+     [
+      25.197408,
+      55.2740774
+     ],
+     [
+      25.1974001,
+      55.2740476
+     ],
+     [
+      25.1973916,
+      55.2740231
+     ],
+     [
+      25.1973834,
+      55.2740028
+     ],
+     [
+      25.197374,
+      55.2739836
+     ],
+     [
+      25.197364,
+      55.2739647
+     ],
+     [
+      25.1973521,
+      55.2739479
+     ],
+     [
+      25.1973335,
+      55.2739411
+     ],
+     [
+      25.197314,
+      55.2739372
+     ],
+     [
+      25.1972945,
+      55.273934
+     ],
+     [
+      25.1972744,
+      55.2739325
+     ],
+     [
+      25.1972507,
+      55.2739322
+     ],
+     [
+      25.1972232,
+      55.273934
+     ],
+     [
+      25.1972062,
+      55.2739439
+     ],
+     [
+      25.1971916,
+      55.2739582
+     ],
+     [
+      25.1971802,
+      55.2739771
+     ],
+     [
+      25.1971739,
+      55.2739935
+     ],
+     [
+      25.1972079,
+      55.273998
+     ],
+     [
+      25.1972353,
+      55.2740045
+     ],
+     [
+      25.1972599,
+      55.2740126
+     ],
+     [
+      25.1972813,
+      55.2740228
+     ],
+     [
+      25.197299,
+      55.2740331
+     ],
+     [
+      25.1973129,
+      55.2740465
+     ],
+     [
+      25.197329,
+      55.2740651
+     ],
+     [
+      25.1973443,
+      55.2740879
+     ],
+     [
+      25.1973594,
+      55.274114
+     ],
+     [
+      25.1973749,
+      55.2741467
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140363,
+    "height_tag": "460 m",
+    "levels_tag": null,
+    "area_m2_derived": 241,
+    "centroid_bearing_deg_derived": 65,
+    "max_radius_m_derived": 26.2,
+    "coordinates_lat_lon": [
+     [
+      25.1971526,
+      55.2743111
+     ],
+     [
+      25.1971561,
+      55.2743257
+     ],
+     [
+      25.1971634,
+      55.2743468
+     ],
+     [
+      25.1971748,
+      55.2743643
+     ],
+     [
+      25.1971895,
+      55.2743781
+     ],
+     [
+      25.1972167,
+      55.2743857
+     ],
+     [
+      25.1972401,
+      55.2743903
+     ],
+     [
+      25.19726,
+      55.274393
+     ],
+     [
+      25.1972797,
+      55.2743938
+     ],
+     [
+      25.1972997,
+      55.274394
+     ],
+     [
+      25.1973187,
+      55.2743913
+     ],
+     [
+      25.1973334,
+      55.2743772
+     ],
+     [
+      25.1973466,
+      55.2743607
+     ],
+     [
+      25.197359,
+      55.2743437
+     ],
+     [
+      25.1973705,
+      55.2743254
+     ],
+     [
+      25.1973829,
+      55.2743031
+     ],
+     [
+      25.1973955,
+      55.2742761
+     ],
+     [
+      25.1973966,
+      55.2742548
+     ],
+     [
+      25.197393,
+      55.2742336
+     ],
+     [
+      25.197384,
+      55.2742133
+     ],
+     [
+      25.1973746,
+      55.2741987
+     ],
+     [
+      25.1973536,
+      55.2742288
+     ],
+     [
+      25.1973345,
+      55.2742514
+     ],
+     [
+      25.1973156,
+      55.2742707
+     ],
+     [
+      25.1972967,
+      55.2742857
+     ],
+     [
+      25.1972797,
+      55.2742972
+     ],
+     [
+      25.1972622,
+      55.2743036
+     ],
+     [
+      25.1972394,
+      55.2743094
+     ],
+     [
+      25.1972139,
+      55.2743122
+     ],
+     [
+      25.1971859,
+      55.2743131
+     ],
+     [
+      25.1971526,
+      55.2743111
+     ]
+    ]
+   },
+   {
+    "osm_way": 137140361,
+    "height_tag": "520 m",
+    "levels_tag": null,
+    "area_m2_derived": 241,
+    "centroid_bearing_deg_derived": 186,
+    "max_radius_m_derived": 25.3,
+    "coordinates_lat_lon": [
+     [
+      25.1971381,
+      55.2740105
+     ],
+     [
+      25.1971248,
+      55.2740065
+     ],
+     [
+      25.1971046,
+      55.274003
+     ],
+     [
+      25.1970852,
+      55.2740052
+     ],
+     [
+      25.1970671,
+      55.2740124
+     ],
+     [
+      25.1970475,
+      55.2740347
+     ],
+     [
+      25.1970323,
+      55.2740548
+     ],
+     [
+      25.1970203,
+      55.2740726
+     ],
+     [
+      25.1970097,
+      55.274091
+     ],
+     [
+      25.1969997,
+      55.27411
+     ],
+     [
+      25.1969922,
+      55.2741296
+     ],
+     [
+      25.196996,
+      55.2741508
+     ],
+     [
+      25.1970024,
+      55.2741716
+     ],
+     [
+      25.1970094,
+      55.274192
+     ],
+     [
+      25.1970179,
+      55.274212
+     ],
+     [
+      25.1970293,
+      55.2742351
+     ],
+     [
+      25.1970442,
+      55.2742607
+     ],
+     [
+      25.1970604,
+      55.2742723
+     ],
+     [
+      25.1970788,
+      55.2742794
+     ],
+     [
+      25.1970992,
+      55.274281
+     ],
+     [
+      25.1971153,
+      55.2742792
+     ],
+     [
+      25.1971022,
+      55.2742442
+     ],
+     [
+      25.197094,
+      55.2742145
+     ],
+     [
+      25.1970883,
+      55.2741869
+     ],
+     [
+      25.197086,
+      55.2741612
+     ],
+     [
+      25.1970855,
+      55.2741391
+     ],
+     [
+      25.1970892,
+      55.2741193
+     ],
+     [
+      25.197096,
+      55.2740947
+     ],
+     [
+      25.1971065,
+      55.2740687
+     ],
+     [
+      25.1971198,
+      55.2740414
+     ],
+     [
+      25.1971381,
+      55.2740105
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153139,
+    "height_tag": "545 m",
+    "levels_tag": null,
+    "area_m2_derived": 102,
+    "centroid_bearing_deg_derived": 7,
+    "max_radius_m_derived": 18.7,
+    "coordinates_lat_lon": [
+     [
+      25.1973746,
+      55.2741987
+     ],
+     [
+      25.1973536,
+      55.2742288
+     ],
+     [
+      25.1973345,
+      55.2742514
+     ],
+     [
+      25.1973156,
+      55.2742707
+     ],
+     [
+      25.1972967,
+      55.2742857
+     ],
+     [
+      25.1972797,
+      55.2742972
+     ],
+     [
+      25.1972969,
+      55.27427
+     ],
+     [
+      25.1973158,
+      55.2742193
+     ],
+     [
+      25.1973242,
+      55.2741676
+     ],
+     [
+      25.1973234,
+      55.2741214
+     ],
+     [
+      25.1973149,
+      55.274076
+     ],
+     [
+      25.197299,
+      55.2740331
+     ],
+     [
+      25.1973129,
+      55.2740465
+     ],
+     [
+      25.197329,
+      55.2740651
+     ],
+     [
+      25.1973443,
+      55.2740879
+     ],
+     [
+      25.1973594,
+      55.274114
+     ],
+     [
+      25.1973749,
+      55.2741467
+     ],
+     [
+      25.1973876,
+      55.2741742
+     ],
+     [
+      25.1973746,
+      55.2741987
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153141,
+    "height_tag": "560 m",
+    "levels_tag": null,
+    "area_m2_derived": 100,
+    "centroid_bearing_deg_derived": 123,
+    "max_radius_m_derived": 18.5,
+    "coordinates_lat_lon": [
+     [
+      25.1971668,
+      55.2742534
+     ],
+     [
+      25.1972,
+      55.2742746
+     ],
+     [
+      25.1972344,
+      55.2742888
+     ],
+     [
+      25.197265,
+      55.274296
+     ],
+     [
+      25.1972797,
+      55.2742972
+     ],
+     [
+      25.1972622,
+      55.2743036
+     ],
+     [
+      25.1972394,
+      55.2743094
+     ],
+     [
+      25.1972139,
+      55.2743122
+     ],
+     [
+      25.1971859,
+      55.2743131
+     ],
+     [
+      25.1971526,
+      55.2743111
+     ],
+     [
+      25.1971252,
+      55.2743071
+     ],
+     [
+      25.1971153,
+      55.2742792
+     ],
+     [
+      25.1971022,
+      55.2742442
+     ],
+     [
+      25.197094,
+      55.2742145
+     ],
+     [
+      25.1970883,
+      55.2741869
+     ],
+     [
+      25.197086,
+      55.2741612
+     ],
+     [
+      25.1970855,
+      55.2741391
+     ],
+     [
+      25.1970882,
+      55.2741482
+     ],
+     [
+      25.1971096,
+      55.2741903
+     ],
+     [
+      25.1971356,
+      55.2742246
+     ],
+     [
+      25.1971613,
+      55.2742491
+     ],
+     [
+      25.1971668,
+      55.2742534
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153140,
+    "height_tag": "580 m",
+    "levels_tag": null,
+    "area_m2_derived": 96,
+    "centroid_bearing_deg_derived": 246,
+    "max_radius_m_derived": 18.1,
+    "coordinates_lat_lon": [
+     [
+      25.1971198,
+      55.2740414
+     ],
+     [
+      25.1971381,
+      55.2740105
+     ],
+     [
+      25.19715,
+      55.2739923
+     ],
+     [
+      25.1971739,
+      55.2739935
+     ],
+     [
+      25.1972079,
+      55.273998
+     ],
+     [
+      25.1972353,
+      55.2740045
+     ],
+     [
+      25.1972599,
+      55.2740126
+     ],
+     [
+      25.1972813,
+      55.2740228
+     ],
+     [
+      25.197299,
+      55.2740331
+     ],
+     [
+      25.1972867,
+      55.2740315
+     ],
+     [
+      25.1972338,
+      55.2740345
+     ],
+     [
+      25.1971964,
+      55.2740451
+     ],
+     [
+      25.1971761,
+      55.2740553
+     ],
+     [
+      25.1971563,
+      55.2740656
+     ],
+     [
+      25.1971261,
+      55.2740889
+     ],
+     [
+      25.1970972,
+      55.2741206
+     ],
+     [
+      25.1970855,
+      55.2741391
+     ],
+     [
+      25.1970892,
+      55.2741193
+     ],
+     [
+      25.197096,
+      55.2740947
+     ],
+     [
+      25.1971065,
+      55.2740687
+     ],
+     [
+      25.1971198,
+      55.2740414
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153138,
+    "height_tag": "605 m",
+    "levels_tag": null,
+    "area_m2_derived": 75,
+    "centroid_bearing_deg_derived": 69,
+    "max_radius_m_derived": 15.8,
+    "coordinates_lat_lon": [
+     [
+      25.1972969,
+      55.27427
+     ],
+     [
+      25.1972797,
+      55.2742972
+     ],
+     [
+      25.197265,
+      55.274296
+     ],
+     [
+      25.1972344,
+      55.2742888
+     ],
+     [
+      25.1972,
+      55.2742746
+     ],
+     [
+      25.1971668,
+      55.2742534
+     ],
+     [
+      25.1971613,
+      55.2742491
+     ],
+     [
+      25.1971855,
+      55.2742495
+     ],
+     [
+      25.1972097,
+      55.2742485
+     ],
+     [
+      25.1972297,
+      55.2742463
+     ],
+     [
+      25.1972464,
+      55.274242
+     ],
+     [
+      25.197255,
+      55.2742391
+     ],
+     [
+      25.1972651,
+      55.2742321
+     ],
+     [
+      25.1972796,
+      55.2742206
+     ],
+     [
+      25.1972944,
+      55.2742055
+     ],
+     [
+      25.1973102,
+      55.2741868
+     ],
+     [
+      25.1973242,
+      55.2741676
+     ],
+     [
+      25.1973158,
+      55.2742193
+     ],
+     [
+      25.1972969,
+      55.27427
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153137,
+    "height_tag": "625 m",
+    "levels_tag": null,
+    "area_m2_derived": 71,
+    "centroid_bearing_deg_derived": 187,
+    "max_radius_m_derived": 14.9,
+    "coordinates_lat_lon": [
+     [
+      25.1971096,
+      55.2741903
+     ],
+     [
+      25.1970882,
+      55.2741482
+     ],
+     [
+      25.1970855,
+      55.2741391
+     ],
+     [
+      25.1970972,
+      55.2741206
+     ],
+     [
+      25.1971261,
+      55.2740889
+     ],
+     [
+      25.1971563,
+      55.2740656
+     ],
+     [
+      25.1971761,
+      55.2740553
+     ],
+     [
+      25.1971674,
+      55.2740711
+     ],
+     [
+      25.1971561,
+      55.274094
+     ],
+     [
+      25.1971479,
+      55.2741144
+     ],
+     [
+      25.1971407,
+      55.2741457
+     ],
+     [
+      25.1971414,
+      55.2741555
+     ],
+     [
+      25.197143,
+      55.274175
+     ],
+     [
+      25.1971474,
+      55.2741966
+     ],
+     [
+      25.1971533,
+      55.2742214
+     ],
+     [
+      25.1971613,
+      55.2742491
+     ],
+     [
+      25.1971356,
+      55.2742246
+     ],
+     [
+      25.1971096,
+      55.2741903
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153135,
+    "height_tag": "645 m",
+    "levels_tag": null,
+    "area_m2_derived": 70,
+    "centroid_bearing_deg_derived": 304,
+    "max_radius_m_derived": 15.1,
+    "coordinates_lat_lon": [
+     [
+      25.1972855,
+      55.2741031
+     ],
+     [
+      25.1972735,
+      55.2740893
+     ],
+     [
+      25.1972666,
+      55.2740826
+     ],
+     [
+      25.1972565,
+      55.2740767
+     ],
+     [
+      25.1972401,
+      55.2740689
+     ],
+     [
+      25.1972208,
+      55.2740625
+     ],
+     [
+      25.1971981,
+      55.2740571
+     ],
+     [
+      25.1971761,
+      55.2740553
+     ],
+     [
+      25.1971964,
+      55.2740451
+     ],
+     [
+      25.1972338,
+      55.2740345
+     ],
+     [
+      25.1972867,
+      55.2740315
+     ],
+     [
+      25.197299,
+      55.2740331
+     ],
+     [
+      25.1973149,
+      55.274076
+     ],
+     [
+      25.1973234,
+      55.2741214
+     ],
+     [
+      25.1973242,
+      55.2741676
+     ],
+     [
+      25.1973112,
+      55.2741428
+     ],
+     [
+      25.1972976,
+      55.274121
+     ],
+     [
+      25.1972855,
+      55.2741031
+     ]
+    ]
+   },
+   {
+    "osm_way": 617912395,
+    "height_tag": "660 m",
+    "levels_tag": null,
+    "area_m2_derived": 46,
+    "centroid_bearing_deg_derived": 6,
+    "max_radius_m_derived": 11.6,
+    "coordinates_lat_lon": [
+     [
+      25.1972749,
+      55.2741275
+     ],
+     [
+      25.197269,
+      55.2740925
+     ],
+     [
+      25.1972666,
+      55.2740826
+     ],
+     [
+      25.1972735,
+      55.2740893
+     ],
+     [
+      25.1972855,
+      55.2741031
+     ],
+     [
+      25.1972976,
+      55.274121
+     ],
+     [
+      25.1973112,
+      55.2741428
+     ],
+     [
+      25.1973242,
+      55.2741676
+     ],
+     [
+      25.1973102,
+      55.2741868
+     ],
+     [
+      25.1972944,
+      55.2742055
+     ],
+     [
+      25.1972796,
+      55.2742206
+     ],
+     [
+      25.1972651,
+      55.2742321
+     ],
+     [
+      25.197255,
+      55.2742391
+     ],
+     [
+      25.1972596,
+      55.2742299
+     ],
+     [
+      25.1972689,
+      55.2742041
+     ],
+     [
+      25.1972757,
+      55.2741634
+     ],
+     [
+      25.1972749,
+      55.2741275
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153136,
+    "height_tag": "680 m",
+    "levels_tag": null,
+    "area_m2_derived": 45,
+    "centroid_bearing_deg_derived": 122,
+    "max_radius_m_derived": 11.4,
+    "coordinates_lat_lon": [
+     [
+      25.1971855,
+      55.2742495
+     ],
+     [
+      25.1971613,
+      55.2742491
+     ],
+     [
+      25.1971533,
+      55.2742214
+     ],
+     [
+      25.1971474,
+      55.2741966
+     ],
+     [
+      25.197143,
+      55.274175
+     ],
+     [
+      25.1971414,
+      55.2741555
+     ],
+     [
+      25.1971407,
+      55.2741457
+     ],
+     [
+      25.1971498,
+      55.2741596
+     ],
+     [
+      25.1971704,
+      55.2741869
+     ],
+     [
+      25.197191,
+      55.2742066
+     ],
+     [
+      25.1971928,
+      55.274208
+     ],
+     [
+      25.1972209,
+      55.2742259
+     ],
+     [
+      25.1972466,
+      55.2742364
+     ],
+     [
+      25.197255,
+      55.2742391
+     ],
+     [
+      25.1972464,
+      55.274242
+     ],
+     [
+      25.1972297,
+      55.2742463
+     ],
+     [
+      25.1972097,
+      55.2742485
+     ],
+     [
+      25.1971855,
+      55.2742495
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153131,
+    "height_tag": "700 m",
+    "levels_tag": null,
+    "area_m2_derived": 46,
+    "centroid_bearing_deg_derived": 246,
+    "max_radius_m_derived": 11.2,
+    "coordinates_lat_lon": [
+     [
+      25.1971561,
+      55.274094
+     ],
+     [
+      25.1971674,
+      55.2740711
+     ],
+     [
+      25.1971761,
+      55.2740553
+     ],
+     [
+      25.1971981,
+      55.2740571
+     ],
+     [
+      25.1972208,
+      55.2740625
+     ],
+     [
+      25.1972401,
+      55.2740689
+     ],
+     [
+      25.1972565,
+      55.2740767
+     ],
+     [
+      25.1972666,
+      55.2740826
+     ],
+     [
+      25.1972411,
+      55.2740878
+     ],
+     [
+      25.1972126,
+      55.2740959
+     ],
+     [
+      25.1971965,
+      55.274104
+     ],
+     [
+      25.1971807,
+      55.2741122
+     ],
+     [
+      25.1971573,
+      55.2741303
+     ],
+     [
+      25.1971407,
+      55.2741457
+     ],
+     [
+      25.1971429,
+      55.2741325
+     ],
+     [
+      25.1971479,
+      55.2741144
+     ],
+     [
+      25.1971561,
+      55.274094
+     ]
+    ]
+   },
+   {
+    "osm_way": 137147712,
+    "height_tag": "710 m",
+    "levels_tag": null,
+    "area_m2_derived": 151,
+    "centroid_bearing_deg_derived": 90,
+    "max_radius_m_derived": 9.3,
+    "coordinates_lat_lon": [
+     [
+      25.1971407,
+      55.2741457
+     ],
+     [
+      25.1971498,
+      55.2741596
+     ],
+     [
+      25.1971704,
+      55.2741869
+     ],
+     [
+      25.197191,
+      55.2742066
+     ],
+     [
+      25.1971928,
+      55.274208
+     ],
+     [
+      25.1972209,
+      55.2742259
+     ],
+     [
+      25.1972466,
+      55.2742364
+     ],
+     [
+      25.197255,
+      55.2742391
+     ],
+     [
+      25.1972596,
+      55.2742299
+     ],
+     [
+      25.1972689,
+      55.2742041
+     ],
+     [
+      25.1972757,
+      55.2741634
+     ],
+     [
+      25.1972749,
+      55.2741275
+     ],
+     [
+      25.197269,
+      55.2740925
+     ],
+     [
+      25.1972666,
+      55.2740826
+     ],
+     [
+      25.1972411,
+      55.2740878
+     ],
+     [
+      25.1972126,
+      55.2740959
+     ],
+     [
+      25.1971965,
+      55.274104
+     ],
+     [
+      25.1971807,
+      55.2741122
+     ],
+     [
+      25.1971573,
+      55.2741303
+     ],
+     [
+      25.1971407,
+      55.2741457
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153143,
+    "height_tag": "720 m",
+    "levels_tag": null,
+    "area_m2_derived": 12,
+    "centroid_bearing_deg_derived": 10,
+    "max_radius_m_derived": 4.9,
+    "coordinates_lat_lon": [
+     [
+      25.1972413,
+      55.2741773
+     ],
+     [
+      25.1972354,
+      55.2741767
+     ],
+     [
+      25.1972296,
+      55.2741736
+     ],
+     [
+      25.1972258,
+      55.2741714
+     ],
+     [
+      25.1972212,
+      55.2741609
+     ],
+     [
+      25.1972225,
+      55.2741603
+     ],
+     [
+      25.1972237,
+      55.2741594
+     ],
+     [
+      25.1972247,
+      55.2741577
+     ],
+     [
+      25.1972251,
+      55.2741558
+     ],
+     [
+      25.1972249,
+      55.2741541
+     ],
+     [
+      25.197224,
+      55.2741519
+     ],
+     [
+      25.1972228,
+      55.2741509
+     ],
+     [
+      25.1972292,
+      55.2741416
+     ],
+     [
+      25.1972355,
+      55.2741399
+     ],
+     [
+      25.1972437,
+      55.2741398
+     ],
+     [
+      25.197249,
+      55.2741422
+     ],
+     [
+      25.1972535,
+      55.2741467
+     ],
+     [
+      25.1972638,
+      55.2741611
+     ],
+     [
+      25.1972519,
+      55.2741719
+     ],
+     [
+      25.1972472,
+      55.2741755
+     ],
+     [
+      25.1972413,
+      55.2741773
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153142,
+    "height_tag": "740 m",
+    "levels_tag": null,
+    "area_m2_derived": 13,
+    "centroid_bearing_deg_derived": 129,
+    "max_radius_m_derived": 5.1,
+    "coordinates_lat_lon": [
+     [
+      25.1972194,
+      55.2741869
+     ],
+     [
+      25.1972148,
+      55.2741906
+     ],
+     [
+      25.1972088,
+      55.2741924
+     ],
+     [
+      25.1971931,
+      55.2741975
+     ],
+     [
+      25.1971906,
+      55.274178
+     ],
+     [
+      25.1971901,
+      55.2741713
+     ],
+     [
+      25.1971911,
+      55.2741666
+     ],
+     [
+      25.1971936,
+      55.2741616
+     ],
+     [
+      25.197198,
+      55.2741572
+     ],
+     [
+      25.1972066,
+      55.2741537
+     ],
+     [
+      25.1972152,
+      55.2741547
+     ],
+     [
+      25.1972152,
+      55.2741554
+     ],
+     [
+      25.1972154,
+      55.2741573
+     ],
+     [
+      25.1972161,
+      55.2741587
+     ],
+     [
+      25.1972173,
+      55.27416
+     ],
+     [
+      25.1972179,
+      55.2741605
+     ],
+     [
+      25.1972196,
+      55.2741609
+     ],
+     [
+      25.1972212,
+      55.2741609
+     ],
+     [
+      25.1972258,
+      55.2741714
+     ],
+     [
+      25.197223,
+      55.2741814
+     ],
+     [
+      25.1972194,
+      55.2741869
+     ]
+    ]
+   },
+   {
+    "osm_way": 137153144,
+    "height_tag": "760 m",
+    "levels_tag": null,
+    "area_m2_derived": 12,
+    "centroid_bearing_deg_derived": 247,
+    "max_radius_m_derived": 4.9,
+    "coordinates_lat_lon": [
+     [
+      25.1972014,
+      55.2741498
+     ],
+     [
+      25.1971973,
+      55.2741452
+     ],
+     [
+      25.197195,
+      55.2741393
+     ],
+     [
+      25.1971945,
+      55.2741327
+     ],
+     [
+      25.1971956,
+      55.274128
+     ],
+     [
+      25.1972001,
+      55.2741113
+     ],
+     [
+      25.1972155,
+      55.2741162
+     ],
+     [
+      25.1972207,
+      55.2741185
+     ],
+     [
+      25.1972253,
+      55.2741231
+     ],
+     [
+      25.1972281,
+      55.2741291
+     ],
+     [
+      25.1972288,
+      55.2741355
+     ],
+     [
+      25.1972292,
+      55.2741416
+     ],
+     [
+      25.1972228,
+      55.2741509
+     ],
+     [
+      25.1972212,
+      55.2741501
+     ],
+     [
+      25.1972195,
+      55.27415
+     ],
+     [
+      25.1972177,
+      55.2741507
+     ],
+     [
+      25.197217,
+      55.2741512
+     ],
+     [
+      25.1972164,
+      55.2741518
+     ],
+     [
+      25.1972157,
+      55.2741529
+     ],
+     [
+      25.1972153,
+      55.274154
+     ],
+     [
+      25.1972152,
+      55.2741547
+     ],
+     [
+      25.1972066,
+      55.2741537
+     ],
+     [
+      25.1972014,
+      55.2741498
+     ]
+    ]
+   },
+   {
+    "osm_way": 137147715,
+    "height_tag": "828",
+    "levels_tag": null,
+    "area_m2_derived": 1,
+    "centroid_bearing_deg_derived": 249,
+    "max_radius_m_derived": 0.6,
+    "coordinates_lat_lon": [
+     [
+      25.197224,
+      55.2741519
+     ],
+     [
+      25.1972228,
+      55.2741509
+     ],
+     [
+      25.1972212,
+      55.2741501
+     ],
+     [
+      25.1972195,
+      55.27415
+     ],
+     [
+      25.1972177,
+      55.2741507
+     ],
+     [
+      25.197217,
+      55.2741512
+     ],
+     [
+      25.1972164,
+      55.2741518
+     ],
+     [
+      25.1972157,
+      55.2741529
+     ],
+     [
+      25.1972153,
+      55.274154
+     ],
+     [
+      25.1972152,
+      55.2741547
+     ],
+     [
+      25.1972152,
+      55.2741554
+     ],
+     [
+      25.1972154,
+      55.2741573
+     ],
+     [
+      25.1972161,
+      55.2741587
+     ],
+     [
+      25.1972173,
+      55.27416
+     ],
+     [
+      25.1972179,
+      55.2741605
+     ],
+     [
+      25.1972196,
+      55.2741609
+     ],
+     [
+      25.1972212,
+      55.2741609
+     ],
+     [
+      25.1972225,
+      55.2741603
+     ],
+     [
+      25.1972237,
+      55.2741594
+     ],
+     [
+      25.1972247,
+      55.2741577
+     ],
+     [
+      25.1972251,
+      55.2741558
+     ],
+     [
+      25.1972249,
+      55.2741541
+     ],
+     [
+      25.197224,
+      55.2741519
+     ]
+    ]
+   }
+  ]
+ },
+ "open_models": [
+  {
+   "url": "https://sketchfab.com/3d-models/burj-khalifa-59e6dd74e5f647158de568b5a7f9cab7",
+   "licence": "CC BY 4.0",
+   "author": "noears6",
+   "triangles": "16.7k",
+   "download": "Sketchfab download requires a (free) login; formats not listed on page",
+   "accuracy": "unverified"
+  },
+  {
+   "url": "https://blendswap.com/blend/25515",
+   "licence": "CC-BY (per search result, page not opened)",
+   "format": ".blend",
+   "download": "BlendSwap requires account",
+   "accuracy": "unverified"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Height.svg",
+   "licence": "CC BY-SA 3.0",
+   "format": "SVG (silhouette elevation, height comparison)",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/8/87/Burj_Khalifa_Height.svg (no login)"
+  },
+  {
+   "url": "https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg",
+   "licence": "CC BY-SA 3.0",
+   "format": "SVG",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/BurjKhalifaHeight.svg (no login)"
+  }
+ ]
+}

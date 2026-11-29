@@ -1,0 +1,13 @@
+16956687|Apartment|1|1096|195000|High Floor | Burj Khalifa Living | Vacant
+16862405|Apartment|1|1406|250000|Vacant | Large Unit | Sea & Skyline View
+10746845|Apartment|1|826|174989|Unfurnished | Fountain View | Vacant Ready
+16884466|Apartment|2|1639|329999|Iconic Burj Khalifa Living | Downtown Views
+16774293|Apartment|3|2332|450000|Panoramic City View | Luxury Living | Vacant
+12951986|Apartment|3|2333|500000|Luxury Building | Panoramic Views | Unfurnished
+16825512|Apartment|2|2056|250000|Panoramic Fountain View | Unfurnished | 1 Lift
+14678715|Apartment|3|2333|540000|DIFC View I Fully Furnished I Maids Room
+16831751|Apartment|1|1378|190000|Huge Layout | Dubai Opera View | Fully Furnished
+16783155|Apartment|1|1096|180000|High Floor | Walk-in Closet | Multiple Options
+14881776|Apartment|1|1096|220000|Opera View | High Floor | Unfurnished | Multiple Options
+16887788|Apartment|1|936|150000|Vacant and Ready | 1 bed | Panoramic Fountain View
+16798379|Apartment|3|2333|480000|3BR + MAID BURJ KHALIFA | UNFURNISHED | DIFC VIEW

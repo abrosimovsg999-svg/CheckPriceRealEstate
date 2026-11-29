@@ -1,0 +1,9 @@
+16795526|Apartment|1|1096|280000|1BR IN BURJ KHALIFA | FURNISHED | OPERA VIEW
+17329333|Apartment|2|2038|300000|Fully Furnished | High Floor | 2Br+Maids
+17156189|Apartment|2|1639|300000|2+ Study | Full Fountain View | 1 Lift
+16255477|Apartment|2|1968|300000|Full Fountain View | 2BR + Maids | 76 + Floor
+17049406|Apartment|2|1968|310000|Fully Furnished | Fountain View | High Floor
+16676713|Apartment|2|1639|329000|LUXURY LIVING | ICONIC BURJ KHALIFA ADDRESS | STUNNING FOUNTAIN VIEWS
+17187949|Apartment|2|1639|330000|Fountain & Downtown View | Vacant | High Floor
+17189703|Apartment|2|1868|349999|Full Fountain view | High Floor| Vacant |Panaromic
+16543363|Apartment|2|1888|349999|SPACIOUS APARTMENT| FULLY FOUNTAIN VIEW| MID FLOOR

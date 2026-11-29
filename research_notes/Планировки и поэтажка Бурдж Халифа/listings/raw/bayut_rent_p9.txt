@@ -1,0 +1,13 @@
+12392485|Apartment|2|1968|400000|2 BR Apartment (no headline printed)
+14209268|Apartment|3|2332|540000|Heart of Dubai | Spacious | DIFC View
+16591865|Apartment|2|1888|349990|Mid-Floor 2BR | Panoramic Skyline Views | Fully Fountain View
+14044390|Apartment|3|2333|540000|Burj Khalifa | 3BR + Maid | DIFC View
+17087452|Apartment|Studio|546|120000|City View | Spacious | furnished
+17078150|Apartment|1|1133|210000|Fountain View | Vacant | Unfurnished
+17167684|Apartment|2|1527|230000|2 BEDROOM | FULLY FURNISHED | HIGH FLOOR
+14150786|Apartment|1|1096|220000|Elegant 1BR | High Floor | Downtown Living
+14150634|Apartment|2|1639|330000|Luxury 2BR + Study | Burj Khalifa | Multiple Units
+17061400|Apartment|2|2038|330000|Burj Khalifa | Fully Furnished | Spacious 2BR
+16154108|Apartment|2|996|320000|Vida Dubai Mall | 2BR | Prime Downtown Address
+17200538|Apartment|2|1424|190000|Downtown Luxury | Burj Khalifa View
+17350235|Apartment|1|986|140000|Premium Living | Vacant | Ready to Move

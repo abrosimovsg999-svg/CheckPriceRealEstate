@@ -1,0 +1,20 @@
+17126335|Apartment|1|986|170000|Burj Khalifa | Downtown View | Furnished
+16381991|Apartment|2|2056|340000|Burj Khalifa 2BR | Downtown Skyline View | Higher Floor
+14732789|Apartment|3|2333|540000|Luxury 3BR | Burj Khalifa | Full Fountain View
+17219842|Apartment|2|1926|380000|Panoramic Downtown Views | 2BR Apartment | Burj Khalifa | High-Floor Corner Layout
+17146298|Apartment|3|2333|480000|UPGRADED I HIGHER FLOOR I SEMI-FURNISHED
+17321357|Apartment|2|2038|300000|Fully Furnished | High Floor | Best Location
+13803727|Apartment|2|1888|279999|Amazing apartment|| Fountain view || World tallest tower || Burj Khalifa Tower
+16308517|Apartment|2|1778|379999|Fountain View | Unfurnished| Panoramic Views
+17178148|Apartment|1|1098|189999|Luxurious 1BR | Burj Khalifa | Furnished
+14209090|Apartment|3|2332|600000|Luxury 3BR + Maid | Fully Furnished | Burj Khalifa | High Floor
+16129444|Apartment|3|2333|600000|DIFC VIEW | 3BR + MAIDS APARTMENT
+16129282|Apartment|1|1096|220000|OPERA VIEW | 1 BR APARTMENT | HIGH FLOOR
+15660049|Apartment|2|1887|279999|LUXURY 2BR | SKYLINE VIEWS | 2 PARKING SPACES
+15549550|Apartment|1|1098|180000|Luxury Apartment | Burj Khalifa | Fountain View | Furnished
+17093170|Apartment|2|1888|350000|Iconic Living |Fountain View | Furnished 2BR
+17267038|Apartment|2|2038|329999|LUXURY | 2BR+M | Furnished | Burj Khalifa Downtown
+17177680|Apartment|2|1888|280000|High-Rise Home | Fountain View | Premium Address
+16012136|Apartment|2|1967|349999|Premium 2 BR | Iconic Address | Fountain & Downtown Views
+16000815|Apartment|2|1887|349999|Luxury 2 Bedroom + Maid | Burj Khalifa | Fountain Views
+14312231|Apartment|2|1868|480000|Burj Khalifa Tower | Downtown I High Floor

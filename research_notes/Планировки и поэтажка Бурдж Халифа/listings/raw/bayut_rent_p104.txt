@@ -1,0 +1,11 @@
+17182194|Apartment|2|1716|260000|HIGH FLOOR ABOVE 65TH| TYPE E | WELL MAINTAINED
+17175955|Apartment|2|1639|260000|2+Study | DIFC View | Spacious | Single Lift
+17094431|Apartment|2|1716|260000|Fountain view | Mall Access| Multiple Options
+16733662|Apartment|2|1717|260000|Full Burj Khalifa View | High Floor | Prime Area
+16541662|Apartment|2|1639|260000|Luxury Living | DIFC / Sea View | Spacious Layout
+17196691|Apartment|2|2056|270000|2+maids | 2056 Sqft | Sea View | Multiple Options
+16447402|Apartment|2|1546|270000|Sea View | Unfurnished | Large Size
+17196891|Apartment|2|1716|275000|Fountain view | Mall Access| Multiple Options
+17270714|Apartment|2|1888|280000|High Floor | Fountain Views | Multiple Options
+17259326|Apartment|2|1967|280000|High Floor | Fountain Views | Vacant
+17257511|Apartment|2|1778|280000|No Pillar |Fountain View | Type F | No Agents

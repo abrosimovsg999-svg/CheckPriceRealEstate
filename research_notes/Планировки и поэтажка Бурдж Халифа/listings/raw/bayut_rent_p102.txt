@@ -1,0 +1,9 @@
+17072360|Apartment|1|1095|180000|Dubai Opera View/ Fully Furnished/Ready to Move in
+16466288|Apartment|1|1096|180000|High Floor | Panoramic View | Luxury Amenities
+16664146|Apartment|1|968|190000|FOUNTAIN VIEW | HIGH FLOOR | FURNISHED | VACANT
+16510839|Apartment|1|1098|190000|Fully Furnished | Opera View | 1 Lift
+16465592|Apartment|1|1096|190000|Full Fountain Views | Vacant | Unfurnished
+16014702|Apartment|1|1096|190000|Opera View | Type D | Prime Location
+13395733|Apartment|1|1173|190000|Spacious | High Floor | Sea Views | Great Deal
+12678812|Apartment|1|826|195000|Full Fountain view | Renovated | Furnished
+17356598|Apartment|1|1103|195000|Vacant | Video Available | Low-Mid Floor

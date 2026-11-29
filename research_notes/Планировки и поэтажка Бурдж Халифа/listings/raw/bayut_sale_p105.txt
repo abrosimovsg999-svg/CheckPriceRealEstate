@@ -1,0 +1,10 @@
+16143158|Apartment|2|1778|6500000|Partial Fountain View | Vacant | Type F
+14631425|Apartment|2|1778|6500000|Fountain View | Best Layout | Vacant
+17164831|Apartment|2|1968|7000000|Fountain View | Premium Address | High Floor
+17187628|Apartment|3|2333|8200000|Furnished Home | Maid Room | Family Living
+17000845|Apartment|3|2333|8300000|Panoramic views| In demand layout| one lift access
+17221039|Apartment|3|2332|8500000|Exclusive | Vacant | Single elevator access
+14633247|Apartment|3|2333|8500000|Best Layout | No Pillar | Vacant
+15792441|Apartment|2|2036|9000000|2-Bedroom with Full Fountain View | Burj Khalifa | Vacant
+17257854|Apartment|3|2663|10500000|Luxury 3-Bedroom Apartment | Burj Khalifa
+16271092|Apartment|3|2663|11000000|Exclusive | High floor | Fully Furnished

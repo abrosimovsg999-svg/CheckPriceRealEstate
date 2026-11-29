@@ -255,6 +255,33 @@ def main():
                       "sqft": s["size_sqft"], "price_text": s["price_text"], "aed": s["price_aed"],
                       "cand": cand})
 
+    # ------------------------------------------------------------ рынок: все объявления порталов по башне
+    market = []
+    mc_path = os.path.join(RN, "listings", "market_cards.json")
+    mres = {}
+    for fn in sorted(glob.glob(os.path.join(RN, "listings", "mresult*.json"))):
+        for r in json.load(open(fn, encoding="utf-8")):
+            mres[r["id"]] = r
+    flat_sq = collections.defaultdict(list)
+    for u in units:
+        if u["kind"] == "flat":
+            flat_sq[u["sqft"]].append(u["u"])
+    if os.path.exists(mc_path):
+        for c in json.load(open(mc_path, encoding="utf-8")):
+            sq = round(c["sqft"])
+            cand = sorted(set(n for k in (sq - 1, sq, sq + 1) for n in flat_sq.get(k, [])), key=int)
+            if not cand:
+                continue
+            m = {"id": c["id"], "site": "PF" if c["site"] == "propertyfinder" else "Bayut", "deal": c["deal"], "url": c["url"],
+                 "title": c.get("title"), "beds": c.get("beds"), "sqft": sq, "aed": c.get("aed"), "n": len(cand),
+                 "st": len(set(x.split("/")[1] for x in c["stacks"]))}
+            r = mres.get(c["id"])
+            if r and r.get("fetched"):
+                m["d"] = {"live": r.get("live"), "views": [str(v)[:140] for v in (r.get("view_phrases") or [])[:3]],
+                          "floor": [str(v)[:80] for v in (r.get("floor_phrases") or [])[:2]], "fl": r.get("floor_number") if isinstance(r.get("floor_number"), int) else None,
+                          "photo": r.get("photo_view_observation"), "sec": r.get("photo_sector") if r.get("photo_confidence") in ("high", "medium") else None}
+            market.append(m)
+
     # ------------------------------------------------------------ сверки
     counts = collections.Counter()
     for u in units:
@@ -308,6 +335,7 @@ def main():
         "units": units,
         "specials": specials,
         "stock": stock,
+        "market": market,
         "hotel": {k: ac["armani_hotel"].get(k) for k in ("total_keys", "levels", "room_categories", "status_note", "sources")},
         "corporate": {k: ac["corporate_suites"].get(k) for k in ("official_statements", "count_conflict", "sold_as", "shell_spec", "sources")},
         "venues": ac["venues"],

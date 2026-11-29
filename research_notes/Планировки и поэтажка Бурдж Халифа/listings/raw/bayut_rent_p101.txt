@@ -1,0 +1,8 @@
+14376985|Apartment|1|796|115000|Community View | Dunya Tower | Furnished
+16867429|Apartment|Studio|546|120000|Unfurnished Studio | City View | 1 Lift
+17113614|Apartment|1|986|150000|Spacious Unfurnished 1BR | Opera & Fountain Views | Vacant Now
+17345340|Apartment|1|1103|160000|Fully Renovated | Best Price | Furnished
+17181885|Apartment|1|1096|160000|MID FLOOR | KEYS IN HAND | WELL MAINTAINED UNIT
+17175649|Apartment|1|1096|160000|Opera View | Type D | High Floor| Multiple Options
+17065311|Apartment|1|1133|160000|READY TO MOVE IN | HIGH FLOOR | WELL MAINTAINED
+15988940|Apartment|1|1103|160000|Upgraded 1BR + Study | Burj Khalifa

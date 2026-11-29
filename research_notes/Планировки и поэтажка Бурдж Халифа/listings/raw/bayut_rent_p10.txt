@@ -1,0 +1,5 @@
+15864202|Apartment|3|2332|480000|3BR + Maid | Luxurious | DIFC View
+15154937|Apartment|3|2333|600000|Ready to Move | Luxury | Dubai
+15013756|Apartment|3|2333|540000|3BR Furnished | Burj khalifa View
+14564375|Apartment|2|2056|350000|Very High Floor | Large Layout | Maids Room
+14492781|Apartment|1|1133|230000|Large Layout | Unfurnished | Opera Views

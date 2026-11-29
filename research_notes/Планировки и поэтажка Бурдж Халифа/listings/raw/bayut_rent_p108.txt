@@ -1,0 +1,9 @@
+16918490|Apartment|2|1888|420000|Fully Furnished | Fountain View | High Floor
+16797367|Apartment|2|1888|420000|2BR BURJ KHALIFA | FURNISHED | FOUNTAIN VIEW
+16420961|Apartment|2|1926|440000|2BR Burj Khalifa Apartment | Full Fountain & Skyline View | High Floor | Wooden Flooring
+17106968|Apartment|3|2333|450000|Best Layout | Fountain & Opera View | One Lift
+16796652|Apartment|2|1926|480000|2BR BURJ KHALIFA | UNFURNISHED | FOUNTAIN VIEW
+17238056|Apartment|3|2332|499999|Full Fountain View | Unfurnished | Multiple Options Available
+12503104|Apartment|3|2333|500000|One Lift | Blvd and Park View | 3BHK
+14487328|Apartment|3|2332|500000|Vacant | Plus Maids Room and Study | DIFC View
+14273572|Apartment|3|2332|539990|Huge Layout | Ready to Move in | Cityscape View

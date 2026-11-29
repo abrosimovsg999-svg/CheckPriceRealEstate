@@ -51,7 +51,7 @@ input#q{width:120px}
 .stagebtns .btn.on{background:var(--ink);color:var(--surface)}
 .side{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--surface)}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;background:none;border:0;padding:10px 4px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.tabs button{flex:1;background:none;border:0;padding:10px 2px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mocha)}
 .pane{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
 h2{font:800 22px/1.15 var(--sans);margin:0;text-wrap:balance}
@@ -107,6 +107,7 @@ img.planimg{border:1px solid var(--line);border-radius:var(--r-md);background:#f
       <option value="market">На порталах (мои файлы)</option>
       <option value="ppsf">Цена сделки, AED/sq ft</option>
       <option value="view">Вид по фото из объявлений</option>
+      <option value="cand">Кандидаты выбранного объявления</option>
     </select></div>
   <div class="ctl"><label for="fbeds">Фильтр</label>
     <select id="fbeds">
@@ -132,7 +133,8 @@ img.planimg{border:1px solid var(--line);border-radius:var(--r-md);background:#f
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="obj" aria-selected="true">Объект</button>
       <button role="tab" data-tab="floors" aria-selected="false">Этажи</button>
-      <button role="tab" data-tab="stock" aria-selected="false">Мой сток</button>
+      <button role="tab" data-tab="market" aria-selected="false">Рынок</button>
+      <button role="tab" data-tab="stock" aria-selected="false">Сток</button>
       <button role="tab" data-tab="src" aria-selected="false">Источники</button>
     </div>
     <div class="pane" id="pane"></div>
@@ -226,6 +228,7 @@ function colorOf(c){
   if(m==="market") return u.lst?MARKET:MUTE;
   if(m==="ppsf"){ var p=ppsf(u); return p?ramp((p.v-1500)/4500):MUTE; }
   if(m==="view") return u.vs?VS[u.vs][1]:MUTE;
+  if(m==="cand") return state.hl&&state.hl[u.u]?CAND:MUTE;
   return MUTE;
 }
 function legend(){
@@ -235,6 +238,7 @@ function legend(){
   if(m==="stock"){ it.push([STOCK,"В моём стоке"]); it.push([CAND,"Кандидаты выбранной строки"]); it.push([MUTE,"Остальные"]); }
   if(m==="market"){ it.push([MARKET,"Есть объявление в моих файлах"]); it.push([MUTE,"Нет"]); }
   if(m==="ppsf"){ it.push([ramp(0),"≤ 1 500"]); it.push([ramp(.5),"≈ 3 750"]); it.push([ramp(1),"≥ 6 000 AED/sq ft"]); it.push([MUTE,"Нет сделки в моих таблицах"]); }
+  if(m==="cand"){ it.push([CAND,"Возможные квартиры (та же площадь)"]); it.push([MUTE,"Остальные"]); }
   if(m==="view"){ Object.keys(VS).forEach(function(k){it.push([VS[k][1],VS[k][0]])}); it.push([MUTE,"Нет опознанного вида на фото"]); }
   $("#legend").innerHTML=it.map(function(x){return '<span><i class="sw" style="background:'+x[0]+'"></i>'+esc(x[1])+'</span>'}).join("");
 }
@@ -382,6 +386,8 @@ function unitCard(u,lv){
         +'<br><span class="src">'+link(l.url)+'</span></div>'; }).join("")
       +'<div class="src">Описание фото составлено при просмотре снимков из объявления; слова брокера и фото расходятся нередко, поэтому они показаны раздельно.</div></div>'; }
   else if(u.lst) h+='<div><h3>Объявления (ваши файлы 0-50 / 51-100 / 100-150)</h3>'+u.lst.map(function(l){return '<div>'+link(l.url)+' <span class="src">дата в файле: '+esc(l.date||"—")+'</span></div>'}).join("")+'</div>';
+  if(u.kind==="flat"){ var ms=D.market.filter(function(x){return Math.abs(x.sqft-u.sqft)<=1}); if(ms.length){ var sa=ms.filter(function(x){return x.deal==="sale"&&x.aed}).map(function(x){return x.aed}).sort(function(a,b){return a-b}), re=ms.filter(function(x){return x.deal==="rent"&&x.aed}).map(function(x){return x.aed}).sort(function(a,b){return a-b});
+    h+='<div><h3>На порталах квартиры этой площади</h3><dl>'+(sa.length?'<dt>Продажа, объявлений</dt><dd>'+sa.length+' · от '+num(sa[0])+' до '+num(sa[sa.length-1])+' AED</dd>':'')+(re.length?'<dt>Аренда, объявлений</dt><dd>'+re.length+' · от '+num(re[0])+' до '+num(re[re.length-1])+' AED/год</dd>':'')+'</dl><div class="src">Объявления с площадью '+num(u.sqft)+' sq ft (±1); в реестре таких квартир '+mcand(u.sqft).length+'. Какое объявление относится именно к этой квартире, порталы не сообщают. Список — на вкладке «Рынок».</div></div>'; } }
   h+=stockForm(u);
   h+='<div><h3>Этаж '+esc(lv.label)+'</h3>'+planSvg(lv)+'</div>'+placementNote(lv);
   return h;
@@ -432,6 +438,18 @@ function paneStock(){
   if(state.stockLine){ var s=state.stockLine; h+='<div><h3>Кандидаты: '+esc(s.beds_text)+', '+num(s.sqft)+' sq ft, '+esc(s.avail)+', '+esc(s.furn)+'</h3>'+(s.cand.length?unitTable(s.cand.map(function(n){return U[n]})):'<div class="empty">В реестре нет юнита с такой площадью и числом спален.</div>')+'<div class="src">Откройте нужный юнит и добавьте его в сток — цена из строки подставится.</div></div>'; }
   return h;
 }
+function mcand(sq){ return D.units.filter(function(u){return u.kind==="flat"&&Math.abs(u.sqft-sq)<=1}); }
+function paneMarket(){
+  var f=state.mf||(state.mf={deal:"sale",one:false}), rows=D.market.filter(function(x){return x.deal===f.deal&&(!f.one||x.st<=2)}).sort(function(a,b){return (a.aed||9e15)-(b.aed||9e15)});
+  var h='<div><h2>Рынок сейчас</h2><p class="sub">Объявления Property Finder и Bayut по башне, собраны '+esc(D.meta.generated)+'. Порталы не показывают номер квартиры: «кандидаты» — квартиры реестра той же площади (±1 sq ft). Одна квартира часто выставлена несколькими брокерами, поэтому объявлений больше, чем квартир.</p></div>'
+    +'<div class="ctl" style="flex-wrap:wrap"><button class="btn '+(f.deal==="sale"?"on":"ghost")+'" data-mf="sale">Продажа · '+D.market.filter(function(x){return x.deal==="sale"}).length+'</button><button class="btn '+(f.deal==="rent"?"on":"ghost")+'" data-mf="rent">Аренда · '+D.market.filter(function(x){return x.deal==="rent"}).length+'</button><button class="btn '+(f.one?"on":"ghost")+'" data-mf="one">Только с 1–2 стояками</button></div>';
+  if(state.msel){ var x=state.msel, cs=mcand(x.sqft), d=x.d;
+    h+='<div class="note"><b>'+esc(x.title||"Объявление")+'</b><br>'+esc(x.site)+' · '+(x.deal==="rent"?"аренда":"продажа")+' · '+esc(String(x.beds==null?"":x.beds))+' · '+num(x.sqft)+' sq ft'+(x.aed?' · '+num(x.aed)+' AED'+(x.deal==="sale"?' · '+num(x.aed/x.sqft)+' AED/sq ft':''):'')
+      +(d?(d.live===false?'<br>Снято с публикации':'')+(d.views.length?'<br><span class="src">Слова брокера о виде:</span> '+d.views.map(esc).join(" · "):'')+(d.floor.length?'<br><span class="src">Об этаже:</span> '+d.floor.map(esc).join(" · "):'')+(d.photo?'<br><span class="src">Что видно на фото из окна:</span> '+esc(d.photo):''):'')
+      +'<br><span class="src">'+link(x.url)+'</span></div><div><h3>Кандидаты: '+cs.length+' кв., позиции '+esc(cs.map(function(u){return u.p}).filter(function(v,i,a){return a.indexOf(v)===i}).sort().join(", "))+'</h3>'+unitTable(cs)+'</div>'; }
+  h+='<table><tr><th>Тип</th><th class="n">sq ft</th><th class="n">Цена, AED</th><th class="n">Канд.</th><th>Заголовок</th></tr>'+rows.map(function(x){return '<tr class="row'+(state.msel===x?" sel":"")+'" data-mk="'+esc(x.id)+'"><td>'+esc(String(x.beds==null?"":x.beds).replace("Bedrooms","BR").replace("Bedroom","BR"))+'</td><td class="n">'+num(x.sqft)+'</td><td class="n">'+num(x.aed)+'</td><td class="n">'+x.n+'</td><td>'+esc((x.title||"").slice(0,46))+'</td></tr>'}).join("")+'</table>';
+  return h;
+}
 function paneSrc(){
   var m=D.meta, q=D.qa, h='<div><h2>Источники и границы достоверности</h2></div>';
   if(q) h+='<div><h3>Контроль качества · '+esc(q.date)+'</h3><table><tr><th>Проверка</th><th>Итог</th></tr>'+q.checks.map(function(c){return '<tr><td>'+esc(c.name)+'</td><td>'+(c.ok?'✓ ':'✗ ')+esc(c.result)+'</td></tr>'}).join("")+'</table></div>';
@@ -449,7 +467,7 @@ function paneSrc(){
 }
 function render(){
   document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===state.tab)});
-  var p=$("#pane"); p.innerHTML=state.tab==="obj"?paneObj():state.tab==="floors"?paneFloors():state.tab==="stock"?paneStock():paneSrc(); p.scrollTop=0;
+  var p=$("#pane"); p.innerHTML=state.tab==="obj"?paneObj():state.tab==="floors"?paneFloors():state.tab==="stock"?paneStock():state.tab==="market"?paneMarket():paneSrc(); p.scrollTop=0;
 }
 
 /* ---------- сток ---------- */
@@ -473,6 +491,8 @@ document.querySelector(".tabs").addEventListener("click",function(e){var b=e.tar
 $("#pane").addEventListener("click",function(e){
   var r=e.target.closest("[data-key]"); if(r){ select(r.dataset.key); return; }
   r=e.target.closest("[data-level]"); if(r){ var lv=L[r.dataset.level]; select(lv.units.length?lv.units[0]:"L"+lv.k); return; }
+  r=e.target.closest("[data-mf]"); if(r){ var v=r.dataset.mf; if(v==="one") state.mf.one=!state.mf.one; else state.mf.deal=v; render(); return; }
+  r=e.target.closest("[data-mk]"); if(r){ var mk=D.market.filter(function(x){return x.id===r.dataset.mk})[0]; state.msel=state.msel===mk?null:mk; state.hl={}; if(state.msel){ var cs0=mcand(mk.sqft); cs0.forEach(function(u){state.hl[u.u]=1}); if(cs0.length&&L[cs0[0].f]){ var zs=cs0.map(function(u){return L[u.f].z0}), z0=Math.min.apply(null,zs), z1=Math.max.apply(null,zs); state.sel=null; markSel(); state.slice=false; applySlice(); fly((z0+z1)/2,Math.max(260,(z1-z0)*2.2+160)); } } state.mode="cand"; $("#mode").value="cand"; paint(); var sc=$("#pane").scrollTop; render(); $("#pane").scrollTop=state.msel?0:sc; return; }
   r=e.target.closest("[data-line]"); if(r){ var s=D.stock.filter(function(x){return x.id===r.dataset.line})[0]; state.stockLine=state.stockLine===s?null:s; state.mode="stock"; $("#mode").value="stock"; paint(); render(); return; }
   if(e.target.id==="sf-del"){ var f=$("#sf"); saveStock(f.dataset.unit,null).catch(function(){$("#sf-msg").textContent="Не удалось удалить: нет прав на запись."}); }
 });

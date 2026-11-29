@@ -1,0 +1,9 @@
+16597907|Apartment|2|1968|310000|Burj Khalifa Living | Fountain Views | Maids room
+16527924|Apartment|2|1715|300000|Mid Floor | Furnished | Fountain View
+14342609|Apartment|1|1051|250000|Prime Location | Vacant | Fully Furnished
+17361688|Apartment|2|1968|309999|Large Layout | Furnished | Burj Khalifa View
+17354408|Apartment|1|1103|190000|Fountain + Boulevard View | High Floor
+17356697|Apartment|3|2333|540000|Luxurious | Community View | Spacious
+17354857|Apartment|2|2038|325499|High Floor | Furnished | Maid's Room | Lake Views
+17356779|Apartment|2|2036|460000|Fountain Views | High Floor | Panoramic Views
+17356672|Apartment|2|1716|347995|Spacious | Fountain View | Above Level

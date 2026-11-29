@@ -1,0 +1,8 @@
+8648029|Apartment|Studio|546|2400000|Studio Apartment | Burj Khalifa | Vacant
+17187695|Apartment|1|928|2999999|Large Layout | Premium Branded Living | Downtown
+15790853|Apartment|Studio|548|3000000|Luxury Furnished Studio | Burj Khalifa | Vacant
+17169665|Apartment|1|986|3100000|FULLY FURNISHED | UPGRADED UNIT | VACANT
+16645463|Apartment|1|986|3130000|Burj Khalifa | 1BR + M | Vacant | High-End Living
+16216803|Apartment|1|986|3150000|Iconic Burj Khalifa Living | Luxury Apartment
+17311226|Apartment|1|986|3200000|Stunning Views | Burj Khalifa | Luxury Living
+17339304|Apartment|1|1096|3250000|Burj Khalifa | Lake View | High Floor

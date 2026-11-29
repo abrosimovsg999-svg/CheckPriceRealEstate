@@ -1,0 +1,9 @@
+17349586|Apartment|2|2056|380000|2+maids | 2056 Sqft | Sea View | Renovated
+17338963|Apartment|2|2056|380000|Fully Furnished | DIFC View | Ready to Move In
+17326974|Apartment|2|2056|380000|Luxury Upgraded | Fully Furnished | High Floor
+17319379|Apartment|2|1925|380000|High Floor | Fountain & Downtown Views | Vacant
+17164499|Apartment|2|1926|380000|Full Fountain view | Type O | Panoramic Living
+16620488|Apartment|2|2056|390000|Burj Khalifa & Fountain Views | Luxury Living
+17352087|Apartment|2|1888|420000|Dubai Fountain View | High Floor | Panoramic Views
+17213018|Apartment|2|2218|420000|100th Floor | Spacious Layout | Panoramic Sea View
+17080584|Apartment|3|2333|420000|ICONIC BURJ KHALIFA | 3BR + ROOM | LUXURY LIVING

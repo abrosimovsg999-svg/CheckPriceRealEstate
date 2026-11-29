@@ -1,0 +1,10 @@
+15864201|Apartment|1|1095|219000|High Floor | Opera - View | Vacant
+15610521|Apartment|3|2333|600000|Spacious 3BR plus Maid | High Floor | Burj Khalifa
+15608489|Apartment|1|1182|290000|Furnished 1BR Apartment | Burj Khalifa | Multiple Skyline & Water Views
+15600365|Penthouse|4|4278|670000|Unique Living Experience | Very High Floor
+13863154|Apartment|1|968|199989|Full Fountain Views | Large Layout
+15656052|Apartment|2|1639|350000|2BED+Study| Fountain View | Desired Layout
+15465545|Apartment|2|1888|350000|Panaromic | High Floor | Opera View | Type D
+15690044|Apartment|1|1096|169999|BURJ KHALIFA - SKY-HIGH LIVING || LUXURY RESIDENCE || 1 BR FULLY FURNISHED || SKY LINE VIEW
+15430978|Apartment|2|1909|375000|Exclusive | Panoramic | Fountain Views
+15299929|Apartment|1|1133|230000|Luxurious 1-BR | Higher Floor | Move-in Ready

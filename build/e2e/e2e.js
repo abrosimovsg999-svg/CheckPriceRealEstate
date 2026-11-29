@@ -14,13 +14,13 @@ const {chromium}=require('playwright');
   ok('Каждый надземный уровень G–163 нарисован',s.miss.length===0,`пропущено уровней: ${s.miss.length}`);
   // клики по модели: 40 точек, каждая выбранная ячейка должна открыть карточку с тем же номером
   let hit=0,match=0; for(let i=0;i<40;i++){ const x=380+((i*37)%260), y=140+((i*53)%640); await p.mouse.click(x,y); await p.waitForTimeout(60);
-    const r=await p.evaluate(()=>({sel:window.__bk.state.sel,h:(document.querySelector('#pane h2')||{}).innerText||''})); if(r.sel){hit++; const c=r.sel; if(/^L|^SP/.test(c)?/Уровень|163/.test(r.h):r.h.trim()===c) match++;} }
+    const r=await p.evaluate(()=>({sel:window.__bk.state.sel,h:(document.querySelector('#pane h2')||{}).innerText||''})); if(r.sel){hit++; const c=r.sel; if(/^L|^SP/.test(c)?/уровень|163/i.test(r.h):r.h.trim()===c) match++;} }
   ok('Клик по модели открывает карточку именно этого юнита или уровня',hit>10&&hit===match,`${hit} попаданий из 40 кликов, карточка совпала в ${match}`);
   // поиск: все 1075 номеров
   const sr=await p.evaluate(()=>{const k=window.__bk; let bad=0; k.D.units.forEach(u=>{ if(!k.select(u.u)||k.state.sel!==u.u) bad++; const h=document.querySelector('#pane h2').innerText.trim(); if(h!==u.u) bad++; const t=document.querySelector('#pane').innerText; if(t.indexOf(u.sqft.toLocaleString('ru-RU'))<0) bad++; }); return bad});
   ok('Карточка каждого из юнитов показывает его номер и площадь из реестра',sr===0,`1075 карточек открыто, ошибок ${sr}`);
   await p.fill('#q','10803'); await p.click('#go'); await p.waitForTimeout(200);
-  ok('Несуществующий номер (10803) не выдумывается',/нет в реестре/.test(await p.innerText('#pane')),'показано «нет в реестре»');
+  ok('Несуществующий номер (10803) не выдумывается',/нет в реестре/i.test(await p.innerText('#pane')),'показано «нет в реестре»');
   for(const m of ['beds','stock','market','ppsf','zone']){ await p.selectOption('#mode',m); await p.waitForTimeout(120); }
   for(const t of ['floors','stock','src','obj']){ await p.click(`[data-tab=${t}]`); await p.waitForTimeout(120); }
   // сток: добавить и убрать (локальное хранилище в этой проверке)
@@ -53,7 +53,11 @@ const {chromium}=require('playwright');
   ok('Освещение сцены переключается: авто, день, ночь',/Ночь/.test(s1)&&/Авто/.test(s2)&&errs.length===0,`День → ${s1} → ${s2}`);
   ok('Нет ошибок в консоли и незагруженных файлов',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');
   await p.screenshot({path:'final_light.png'});
-  for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const cq=await b.newContext({viewport:{width:w,height:h},colorScheme:cs}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"')}catch(e){}}); const q=await cq.newPage(); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500); await q.evaluate(()=>window.__bk.select('905'));
+  for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const cq=await b.newContext({viewport:{width:w,height:h},colorScheme:cs}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"')}catch(e){}}); const q=await cq.newPage(); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500);
+    // замечание владельца: ползунки, легенда и кнопки видов не делят одну зону — ни на главном экране, ни с открытой карточкой, ни в длинной легенде
+    const boxes=()=>q.evaluate(()=>{const S=['#panX','#panY','#legend','.stagebtns']; const R=S.map(s=>{const r=document.querySelector(s).getBoundingClientRect(); return {s,l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}}); const bad=[]; R.forEach(a=>{ if(!(a.w>8&&a.h>8)) bad.push(a.s+' пустой'); if(a.l<0||a.r>innerWidth+0.5) bad.push(a.s+' за краем'); }); for(let i=0;i<R.length;i++) for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j]; if(a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t) bad.push(a.s+' × '+b.s);} const px=R[0]; return {bad,panX:Math.round(px.w)}});
+    const b1=await boxes(); await q.selectOption('#mode','view'); await q.waitForTimeout(150); const b2=await boxes(); await q.selectOption('#mode','zone'); await q.evaluate(()=>window.__bk.select('905')); await q.waitForTimeout(700); const b3=await boxes(); const bb=b1.bad.concat(b2.bad,b3.bad);
+    ok(`Вёрстка ${w}px, тема ${cs}: #panX, #panY, #legend и .stagebtns не пересекаются`,bb.length===0&&b1.panX<=(w<=860?140:220),bb.length?bb.join(', '):`пересечений нет в трёх состояниях; ширина #panX ${b1.panX}px`);
     const sw=await q.evaluate(()=>document.documentElement.scrollWidth); ok(`Вёрстка ${w}px, тема ${cs}: без горизонтальной прокрутки`,sw<=w,`ширина страницы ${sw}px`); await q.close(); }
   require('fs').writeFileSync('e2e.json',JSON.stringify(out));
   await b.close();

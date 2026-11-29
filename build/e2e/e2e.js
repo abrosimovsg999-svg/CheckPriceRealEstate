@@ -7,6 +7,9 @@ const {chromium}=require('playwright');
   const p=await ctxRu.newPage();
   const errs=[]; p.on('console',m=>{if(m.type()==='error')errs.push(m.text())}); p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('requestfailed',r=>errs.push('REQ '+r.url()));
   await p.goto('http://localhost:8765/_preview.html'); await p.waitForTimeout(3500);
+  // кадр покоя: башня — главный объект, занимает не меньше 70 % высоты окна и целиком в кадре, между шкалой и карточкой
+  const tb=await p.evaluate(()=>{const t=window.__bk.towerBox(), r=document.querySelector('#side').getBoundingClientRect(), l=document.querySelector('.rail').getBoundingClientRect(); return {frac:t.frac,top:t.top,bottom:t.bottom,h:t.h,x:t.x,free:[l.right,r.left],sideH:r.height}});
+  ok('Кадр покоя (десктоп): башня занимает ≥ 70 % высоты окна и стоит в свободной зоне',tb.frac>=0.70&&tb.top>=0&&tb.bottom<=tb.h&&tb.x>tb.free[0]+60&&tb.x<tb.free[1]-60&&tb.sideH<tb.h*0.65,`${Math.round(tb.frac*100)} % высоты (${Math.round(tb.top)}–${Math.round(tb.bottom)} из ${tb.h}px), ось x=${Math.round(tb.x)} в зоне ${Math.round(tb.free[0])}–${Math.round(tb.free[1])}; домашняя карточка ${Math.round(tb.sideH)}px`);
   const s=await p.evaluate(()=>{const k=window.__bk; const uc=k.cells.filter(c=>c.unit); const bad=uc.filter(c=>!(c.vn>0)||c.pts.length<2||c.pts.some(q=>!isFinite(q.x)||!isFinite(q.y)));
     const lv=new Set(k.cells.map(c=>c.lv.k)); let miss=[]; k.D.levels.forEach(l=>{if(l.k>=0&&!lv.has(l.k))miss.push(l.k)});
     return {units:k.D.units.length,ucells:uc.length,uniq:new Set(uc.map(c=>c.key)).size,bad:bad.length,miss,canvas:!!document.querySelector('#gl').getContext}});
@@ -53,12 +56,30 @@ const {chromium}=require('playwright');
   ok('Освещение сцены переключается: авто, день, ночь',/Ночь/.test(s1)&&/Авто/.test(s2)&&errs.length===0,`День → ${s1} → ${s2}`);
   ok('Нет ошибок в консоли и незагруженных файлов',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');
   await p.screenshot({path:'final_light.png'});
+  // пометки честности («высоты частично оценочные», «подсветка декоративная») всегда видны целиком
+  const hintState=(q)=>q.evaluate(()=>{const e=document.querySelector('.hint'), r=e.getBoundingClientRect(), cs=getComputedStyle(e); let op=1, vis=true; for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n); op*=parseFloat(c.opacity); if(c.display==='none'||c.visibility==='hidden') vis=false;}
+    const t=e.innerText; const rg=document.createRange(); rg.selectNodeContents(e); const tr=rg.getBoundingClientRect(); const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+    return {vis,op,inView:r.width>40&&r.height>8&&r.left>=0&&r.right<=innerWidth+0.5&&r.top>=0&&r.bottom<=innerHeight+0.5,clip:e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1||tr.right>r.right+0.5||tr.left<r.left-0.5,ell:cs.textOverflow==='ellipsis'&&cs.whiteSpace==='nowrap',txt:/оценочные/.test(t)&&/декоративная/i.test(t),fs:parseFloat(cs.fontSize),lines:Math.round(r.height/parseFloat(cs.lineHeight)),onTop:!!top&&(top===e||e.contains(top)||top.id==='gl'||top.closest('.dockwrap')!==null)}});
+  const hintOk=(h)=>h.vis&&h.op>0.99&&h.inView&&!h.clip&&!h.ell&&h.txt&&h.fs>=10&&h.onTop;
+  for(const [w,h] of [[400,800],[1100,800]]){ const cq=await b.newContext({viewport:{width:w,height:h}}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"');localStorage.setItem('bk_sky','"night"')}catch(e){}}); const q=await cq.newPage(); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500);
+    const h1=await hintState(q); await q.evaluate(()=>window.__bk.select('905')); await q.waitForTimeout(700); const h2=await hintState(q);
+    const dk=await q.evaluate(()=>{const d=document.querySelector('.dock').getBoundingClientRect(), c=document.querySelector('#compass').getBoundingClientRect(), bs=[...document.querySelectorAll('.stagebtns .btn')].map(x=>x.getBoundingClientRect()), sb=document.querySelector('.stagebtns'); return {fit:sb.scrollWidth<=sb.clientWidth+1, comp:bs.every(r=>r.right<=c.left+0.5||r.left>=c.right-0.5||r.bottom<=c.top||r.top>=c.bottom), theme:document.documentElement.getAttribute('data-theme')}});
+    ok(`Пометки «высоты оценочные» и «подсветка декоративная» видны целиком на ${w}px`,hintOk(h1)&&hintOk(h2),`главный экран: ${h1.lines} стр., ${h1.fs}px, обрезки ${h1.clip||h1.ell?'есть':'нет'}; с открытой карточкой: видна ${h2.vis&&h2.op>0.99&&h2.inView}, обрезки ${h2.clip||h2.ell?'есть':'нет'}`);
+    if(w>860) ok(`Док видов на ${w}px: все кнопки помещаются, компас их не закрывает`,dk.fit&&dk.comp,`помещаются ${dk.fit}, компас в стороне ${dk.comp}`);
+    else ok('Ночная сцена включает тёмные панели (светлая тема ОС)',dk.theme==='dark',`data-theme=${dk.theme}`);
+    await q.close(); }
   for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const cq=await b.newContext({viewport:{width:w,height:h},colorScheme:cs}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"')}catch(e){}}); const q=await cq.newPage(); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500);
     // замечание владельца: ползунки, легенда и кнопки видов не делят одну зону — ни на главном экране, ни с открытой карточкой, ни в длинной легенде
     const boxes=()=>q.evaluate(()=>{const S=['#panX','#panY','#legend','.stagebtns']; const R=S.map(s=>{const r=document.querySelector(s).getBoundingClientRect(); return {s,l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}}); const bad=[]; R.forEach(a=>{ if(!(a.w>8&&a.h>8)) bad.push(a.s+' пустой'); if(a.l<0||a.r>innerWidth+0.5) bad.push(a.s+' за краем'); }); for(let i=0;i<R.length;i++) for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j]; if(a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t) bad.push(a.s+' × '+b.s);} const px=R[0]; return {bad,panX:Math.round(px.w)}});
     const b1=await boxes(); await q.selectOption('#mode','view'); await q.waitForTimeout(150); const b2=await boxes(); await q.selectOption('#mode','zone'); await q.evaluate(()=>window.__bk.select('905')); await q.waitForTimeout(700); const b3=await boxes(); const bb=b1.bad.concat(b2.bad,b3.bad);
     ok(`Вёрстка ${w}px, тема ${cs}: #panX, #panY, #legend и .stagebtns не пересекаются`,bb.length===0&&b1.panX<=(w<=860?140:220),bb.length?bb.join(', '):`пересечений нет в трёх состояниях; ширина #panX ${b1.panX}px`);
-    const sw=await q.evaluate(()=>document.documentElement.scrollWidth); ok(`Вёрстка ${w}px, тема ${cs}: без горизонтальной прокрутки`,sw<=w,`ширина страницы ${sw}px`); await q.close(); }
+    const sw=await q.evaluate(()=>document.documentElement.scrollWidth); ok(`Вёрстка ${w}px, тема ${cs}: без горизонтальной прокрутки`,sw<=w,`ширина страницы ${sw}px`);
+    if(w<=860){ // лист на весь экран: непрозрачный, шапка и линза скрыты, а не просвечивают и не режутся краем листа
+      await q.focus('#grab'); await q.keyboard.press('Enter'); await q.waitForTimeout(150); await q.focus('#grab'); await q.keyboard.press('Enter'); await q.waitForTimeout(700);
+      const fs=await q.evaluate(()=>{const hid=s=>{const e=document.querySelector(s), c=getComputedStyle(e); return c.visibility==='hidden'&&parseFloat(c.opacity)<0.01}; const sd=document.querySelector('#side'), c=getComputedStyle(sd), m=c.backgroundColor.match(/[\d.]+/g)||[]; return {snap:sd.getAttribute('data-snap'),bar:hid('.bar'),lens:hid('.lens'),alpha:m.length>3?parseFloat(m[3]):1,blur:(c.backdropFilter||'none')}});
+      await q.focus('#grab'); await q.keyboard.press('Enter'); await q.waitForTimeout(500); const back=await q.evaluate(()=>getComputedStyle(document.querySelector('.bar')).visibility==='visible'&&document.querySelector('#side').getAttribute('data-snap')==='0');
+      ok(`Мобильный лист на весь экран (${cs}): шапка и линза скрыты, лист непрозрачный`,fs.snap==='2'&&fs.bar&&fs.lens&&fs.alpha===1&&fs.blur==='none'&&back,`снап ${fs.snap}, шапка скрыта ${fs.bar}, линза скрыта ${fs.lens}, непрозрачность ${fs.alpha}; после сворачивания шапка вернулась ${back}`); }
+    await q.close(); }
   require('fs').writeFileSync('e2e.json',JSON.stringify(out));
   await b.close();
 })();

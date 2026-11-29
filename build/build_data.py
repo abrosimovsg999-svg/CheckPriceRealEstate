@@ -161,6 +161,7 @@ def main():
                 armani_pos[q["suffix"]] = q
             armani_plate = {k: p.get(k) for k in ("numbering_direction", "orientation_note", "sources", "units_per_floor_basis")}
 
+    pimg = json.load(open(os.path.join(ROOT, "build", "plan_images.json")))
     units, specials = [], []
     area_checks = []
     for x in tower:
@@ -185,8 +186,16 @@ def main():
         if kind == "flat" and zone == "residence" and x["bedrooms"] is not None:
             m = [c for c in cat if c["beds"] == x["bedrooms"] and c["a0"] - 1 <= sqft <= c["a1"] + 1
                  and not c["code"].lower().startswith("armani")]
+            exact = [c for c in m if c["a0"] <= sqft <= c["a1"]]
+            m = exact or m
             if m:
-                u["type"] = [{"code": c["code"], "src": c["src"]} for c in m[:3]]
+                u["type"] = []
+                for c in m[:3]:
+                    t = {"code": c["code"], "src": c["src"]}
+                    ids = [i for i in re.findall(r"details-(\d+)", " ".join(c["src"])) if i in pimg["bayut"]]
+                    if ids:
+                        t["img"] = "plans/bayut/fp%s.jpg" % ids[0]
+                    u["type"].append(t)
         # подтверждения из открытых источников
         if un in ver:
             u["ver"] = [{"view": v.get("view"), "note": v.get("note"), "src": v.get("source"),
@@ -195,6 +204,10 @@ def main():
         if zone == "armani" and pos in armani_pos:
             q = armani_pos[pos]
             u["kp"] = {"wing": q.get("wing")}
+            if pos in pimg["armani"]:
+                u["kp"]["img"] = "plans/armani/suite%s.jpg" % pos
+        if un in pimg["emaar"]:
+            u["plan"] = "plans/emaar/%s.jpg" % un
         # данные брокера
         if un in uu:
             b = uu[un]

@@ -1,0 +1,795 @@
+[
+ {
+  "unit": "1902",
+  "url": "https://www.bayut.com/property/details-15289343.html",
+  "fetched": true,
+  "fetch_note": "Bayut page shows 'This property is no longer available'; details still displayed",
+  "live": false,
+  "title": "Investors Deal | Cheapest in Market | Negotiable",
+  "deal": "sale",
+  "bedrooms": 0,
+  "size_sqft": 546,
+  "price_aed": 2300000,
+  "view_phrases": [
+   "Opera View"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/840239286-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/840239287-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/840239288-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/840239289-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/840239290-800x600.jpeg"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 0,
+   "sqft": 546
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "5006",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-142850282.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Lake view | Generous Space | Rented",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1096,
+  "price_aed": 2900000,
+  "view_phrases": [
+   "Lake view",
+   "High Floor – Offering stunning views",
+   "Partial Fountain & Opera View",
+   "Enjoy breathtaking views of the Dubai Opera and Burj Lake."
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor – Offering stunning views"
+  ],
+  "furnishing": "Unfurnished (property field); features list: 'Partially Furnished - couch, bed, chairs and cabinets.'",
+  "occupancy": "Conflicting: title says 'Rented'; description says 'this property is vacant and ready to move in.' Available from 15 Oct 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/33AE6SM26T9HZV160MX2GBRE00/24c0c5ea-a393-424e-9869-3d5d8baca7dc/1312x894.webp?v=fe9bbcae8a85cf6b93895620e8b683c3",
+   "https://static.shared.propertyfinder.ae/media/images/listing/33AE6SM26T9HZV160MX2GBRE00/c07ed857-8333-4b18-b41e-244b788ba508/668x452.webp?v=06b4e08b539eff81877ff8934ab55e2e",
+   "https://static.shared.propertyfinder.ae/media/images/listing/33AE6SM26T9HZV160MX2GBRE00/78e1134d-6fe0-416b-854f-544df7967542/668x452.webp?v=7fcb8c9cca6f9b3f245e813023681c4d"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1096
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2421",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151892790.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,144/ft²)",
+  "live": false,
+  "title": "FULLY FURNISHED | UPGRADED UNIT | VACANT",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 986,
+  "price_aed": null,
+  "view_phrases": [
+   "Boulevard View",
+   "View of Water"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "Low-mid Floor"
+  ],
+  "furnishing": "Furnished ('Fully Furnished')",
+  "occupancy": "Vacant (title); description 'Available 1st of April'; field 'Available from 29 Sep 2026'",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/EX9Y0T9FW6XVRD6ZS089BP0EH8/fc6d5fbf-b480-49c3-b1e1-2cc11b109dc9/1312x894.webp?v=bc3b2513fe335c33b4df802a2ec9caf4",
+   "https://static.shared.propertyfinder.ae/media/images/listing/EX9Y0T9FW6XVRD6ZS089BP0EH8/57db9cad-f147-49a8-bd1c-e1143fdfd320/668x452.webp?v=138c514ad520b63ee9191d666ecdf1e5",
+   "https://static.shared.propertyfinder.ae/media/images/listing/EX9Y0T9FW6XVRD6ZS089BP0EH8/d7870d38-ffd0-4055-bb8b-971b98050a02/668x452.webp?v=51e7d1a479635960f17924317f4ab56c"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 986
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2110",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150473631.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Burj Khalifa | 1BR + M | Vacant | High-End Living",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 986,
+  "price_aed": 3130000,
+  "view_phrases": [],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant ('Vacant & ready to move in'); Available from 26 Sep 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/QQG9ATWSR56EYQP9W0ZRN13HJR/6eae98f8-6814-4ff1-a19c-fdbe1e4d17d8/1312x894.webp?v=164ad0be1f1ec1e72954b81ae877a490",
+   "https://static.shared.propertyfinder.ae/media/images/listing/QQG9ATWSR56EYQP9W0ZRN13HJR/8dc63de8-3f55-4265-965d-e1fc4b5a1ac4/668x452.webp?v=80ab921f3aedf0373908efb73158d77c",
+   "https://static.shared.propertyfinder.ae/media/images/listing/QQG9ATWSR56EYQP9W0ZRN13HJR/197a0ebe-6a40-4c62-abcb-f9ead0db8834/668x452.webp?v=f3f8a8927c97d344c0d1a8e59877487d"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 986
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "1517",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145505379.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Open View | Armani Furnished | High Floor",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 986,
+  "price_aed": 3200000,
+  "view_phrases": [
+   "Open View",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Furnished",
+  "occupancy": "Vacant ('available Vacant on Transfer')",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/REDDPSXCPY5NADZW5PTTSVPC1G/849ef8e9-6b02-4a71-a36e-597c8b41721f/1312x894.webp?v=8a02cb68d9a364aa61c42e7664e255f2",
+   "https://static.shared.propertyfinder.ae/media/images/listing/REDDPSXCPY5NADZW5PTTSVPC1G/5ea61268-d734-4654-9315-e83198d7c205/668x452.webp?v=9fd40b9ed4da70e06e8f278caac513b3",
+   "https://static.shared.propertyfinder.ae/media/images/listing/REDDPSXCPY5NADZW5PTTSVPC1G/407f6fd2-8465-48e5-954f-44bd2bc5773a/668x452.webp?v=d7952ee2bdf3e902f887f4b0755c2a14"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 986
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "4505",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151923940.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED2,912/ft²)",
+  "live": false,
+  "title": "Vacant | Large One Bed | Motivated Seller",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1133,
+  "price_aed": null,
+  "view_phrases": [
+   "High floor with panoramic views",
+   "enjoy breathtaking views of opera district",
+   "View of Water",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High floor with panoramic views"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant ('The unit is vacant.')",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/AJ16WX5M90MXZPTD5HYMCQQPPG/3dc03c5f-10a9-41f5-8286-ddcf5829f366/1312x894.webp?v=c6d1c3796fc1c5c52b8c59859ca7cfa0",
+   "https://static.shared.propertyfinder.ae/media/images/listing/AJ16WX5M90MXZPTD5HYMCQQPPG/907b5b17-dde4-4041-bf51-0a0e4c8aed55/668x452.webp?v=cb7070c5b563eaf800198fe346b8ffb9",
+   "https://static.shared.propertyfinder.ae/media/images/listing/AJ16WX5M90MXZPTD5HYMCQQPPG/115bc10f-37f3-473f-b487-075ecce78cc0/668x452.webp?v=651443bf51f9d467c6239b446ab02a9e"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1133
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "1602",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150015408.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,363/ft²)",
+  "live": false,
+  "title": "Luxury Residence | Tenanted | Exclusive",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1011,
+  "price_aed": null,
+  "view_phrases": [
+   "Stunning views of the Downtown Skyline",
+   "Enjoy stunning views of Address Sky View and the Downtown Dubai skyline",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Furnished ('Fully Furnished')",
+  "occupancy": "Tenanted; Available from 25 Sep 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/B3N3Z0CARTM9G298DS0YPKWH4G/b493f301-a740-4f8b-a6e7-b35f69269f94/1312x894.webp?v=c7d9c1171e8b96bf8ed464e2229093e3",
+   "https://static.shared.propertyfinder.ae/media/images/listing/B3N3Z0CARTM9G298DS0YPKWH4G/ecd3b26a-9487-4fb1-87e4-115d232e255d/668x452.webp?v=701f056c0a3297907520a3d21ce27255",
+   "https://static.shared.propertyfinder.ae/media/images/listing/B3N3Z0CARTM9G298DS0YPKWH4G/c3723816-4a23-4035-bb2e-14d51ff90ea6/668x452.webp?v=03dd4470e2179c28a4c6ef4a2e2dfd2f"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1011
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "5906",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-132000635.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,193/ft²)",
+  "live": false,
+  "title": "Burj Khalifa / 1BR / Stunning View / High Floor",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1096,
+  "price_aed": null,
+  "view_phrases": [
+   "Stunning View",
+   "gorgeous views",
+   "View of Water",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "Not stated; Available from 18 Aug 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/NGEJPF3N29Z2JXFFV4D70M2E3M/8938f9f2-c2a7-4c82-b9e6-6fe2976cdb3d/1312x894.webp?v=9d00dac10056d9937d3cb8bcf3052592",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NGEJPF3N29Z2JXFFV4D70M2E3M/c5a37a2a-3af8-442a-984c-e6faf12d1e31/668x452.webp?v=65d86cc277d14143111896a728df5b61",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NGEJPF3N29Z2JXFFV4D70M2E3M/845ab886-4b34-4dae-849d-ebcb01bfa24c/668x452.webp?v=32c956e5191a955f2dd819f3b88df39e"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1096
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "5805",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154605329.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED2,612/ft²)",
+  "live": false,
+  "title": "Spacious Layout | Exclusive Residence | VOT",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1378,
+  "price_aed": null,
+  "view_phrases": [
+   "Sea / Water View"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Unfurnished",
+  "occupancy": "Not stated (title 'VOT'); Available from 5 Oct 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/90WA7JHBKEXGDEZ9S7YB2VB8Y4/80b257e3-c111-4295-b529-8dc156e0d422/1312x894.webp?v=45d19af1abddd08ebf3faa58ac8520ee",
+   "https://static.shared.propertyfinder.ae/media/images/listing/90WA7JHBKEXGDEZ9S7YB2VB8Y4/81bd89c9-0951-4440-aa2b-93d8464e909b/668x452.webp?v=0da5a778b2c73f01f5a884606486e0ba",
+   "https://static.shared.propertyfinder.ae/media/images/listing/90WA7JHBKEXGDEZ9S7YB2VB8Y4/c273fa09-5882-48a9-8278-3fb36ef2a32e/668x452.webp?v=9db6d1703218b10c60fb0babd6558d95"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1378
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "7204",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-128843180.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,330/ft²); title says 'Multiple Options' so listing may not be specific to one unit",
+  "live": false,
+  "title": "Opera View | Vacant | Multiple Options| High Floor",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1096,
+  "price_aed": null,
+  "view_phrases": [
+   "Opera View",
+   "View of Landmark",
+   "View of Water"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant (title)",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/6HJ0WKTAEMAYJNS09MQW7P948C/2244f4af-ae5a-4872-8f53-b5c9f6a2d053/1312x894.webp?v=41f31a248220c5b4ac7b637820124fd9",
+   "https://static.shared.propertyfinder.ae/media/images/listing/6HJ0WKTAEMAYJNS09MQW7P948C/8f662b0a-4937-4d45-8996-670982af3c4b/668x452.webp?v=8d13795e8191fba69e04325557625caf",
+   "https://static.shared.propertyfinder.ae/media/images/listing/6HJ0WKTAEMAYJNS09MQW7P948C/3db8f9b4-72b4-4a11-8602-af99a7e96f56/668x452.webp?v=b444bcefcc0aa27f90b9d0e113404912"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1096
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "1210",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-144607068.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Vacant I Boulevard View I Fully Furnished",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1185,
+  "price_aed": 3900000,
+  "view_phrases": [
+   "Boulevard View"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Furnished ('Fully Furnished')",
+  "occupancy": "Vacant (title)",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/JS5VPVP919K6581JBEGV41ERB4/9b4c5640-c41e-437d-9016-d01da0dd2dd2/1312x894.webp?v=db307c146326be0ac94a200ca7191998",
+   "https://static.shared.propertyfinder.ae/media/images/listing/JS5VPVP919K6581JBEGV41ERB4/1b88751a-7e8d-4d66-bf4f-f6668dba60ae/668x452.webp?v=96ee46cfd6cce139ff39589d0dc53bde",
+   "https://static.shared.propertyfinder.ae/media/images/listing/JS5VPVP919K6581JBEGV41ERB4/958b8f51-6322-47c9-a96c-8839fb405a43/668x452.webp?v=295efb643cb813c3c88f3ac88bad78e4"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1185
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "1617",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145506215.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "One Bedroom | Exclusive | Top Floor | VOT",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 986,
+  "price_aed": 4100000,
+  "view_phrases": [
+   "BLVD/DIFC View",
+   "View of Water",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "Top Floor",
+   "On The Top Floor Of Armani Residences"
+  ],
+  "furnishing": "Furnished",
+  "occupancy": "'Vacant Now'; Available from 9 Feb 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/T0WA02MTTVESHVSC72JJN2FQZ0/c87a1490-abff-4ed3-a71b-554ce623fc14/1312x894.webp?v=62d33db0849283dd6f4e0b68ada92a0a",
+   "https://static.shared.propertyfinder.ae/media/images/listing/T0WA02MTTVESHVSC72JJN2FQZ0/ab62cca9-96ba-40ff-928a-59411a3a1c7e/668x452.webp?v=e7ab8289b9b521d2b71fb9844ac26259",
+   "https://static.shared.propertyfinder.ae/media/images/listing/T0WA02MTTVESHVSC72JJN2FQZ0/4afa7e89-41c0-46ab-9173-95cbf35987cc/668x452.webp?v=aa2696eb88e45339aa31030860d303de"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 986
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2815",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150473577.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed",
+  "live": false,
+  "title": "1 BR | Fully Furnished | Burj Garden View",
+  "deal": "sale",
+  "bedrooms": 1,
+  "size_sqft": 1098,
+  "price_aed": 5000000,
+  "view_phrases": [
+   "Burj Garden View",
+   "Dubai Opera Views"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Furnished ('Fully Furnished')",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/36124YY8Q5WZ9Q0QRXVFNZ8KWR/19c30186-143f-4605-84d0-4c97aa6991f4/1312x894.webp?v=ccfc8022bc1dcf4ec8585c9a973c2da0",
+   "https://static.shared.propertyfinder.ae/media/images/listing/36124YY8Q5WZ9Q0QRXVFNZ8KWR/2ff3e78a-14be-425a-9dd2-f606985e6882/668x452.webp?v=57ae74bc31fa0a24218dfa8663905bcb",
+   "https://static.shared.propertyfinder.ae/media/images/listing/36124YY8Q5WZ9Q0QRXVFNZ8KWR/8bcd85c5-1efb-40d0-907b-b358750ce1b2/668x452.webp?v=544c9927c75803d526e495d7977e63cb"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 1,
+   "sqft": 1098
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2604",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-147788264.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Luxurious 2BR | Boulevard View | Furnished",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1639,
+  "price_aed": 4600000,
+  "view_phrases": [
+   "Boulevard View",
+   "This high-floor, vacant unit offers breathtaking panoramic views",
+   "High-Floor Unit with panoramic city / Boulevard View"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "This high-floor, vacant unit offers breathtaking panoramic views",
+   "High-Floor Unit with panoramic city / Boulevard View"
+  ],
+  "furnishing": "Furnished",
+  "occupancy": "Vacant ('Vacant and Ready to Move In.'); Available from 16 Nov 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/164PPYV746T16KR1VX7H70N4WG/458990a4-737e-4b73-8fbf-59283e22dc48/1312x894.webp?v=d04b753ecd923918f074eab8581e7f6b",
+   "https://static.shared.propertyfinder.ae/media/images/listing/164PPYV746T16KR1VX7H70N4WG/09e1130f-3322-43f0-b344-672aec484ee9/668x452.webp?v=d85016a62b7a0ae2c533626615891026",
+   "https://static.shared.propertyfinder.ae/media/images/listing/164PPYV746T16KR1VX7H70N4WG/71a08b2a-c937-4bd0-a2f8-4a6a92a6f9e0/668x452.webp?v=2d75d0ff797db02cc829a3e20a2bc2c3"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1639
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2320",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-116814335.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,104/ft²)",
+  "live": false,
+  "title": "Premium 2 Bedroom | Luxury Living | Best Layout",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1546,
+  "price_aed": null,
+  "view_phrases": [],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/3V02YS31PPQKEQ4NGMAB62BFTM/29cf3455-1ad8-4ce2-aec0-3e3175d6f8df/1312x894.webp?v=9604e0e55e09d3782223821f22491539",
+   "https://static.shared.propertyfinder.ae/media/images/listing/3V02YS31PPQKEQ4NGMAB62BFTM/9c4a20e0-ae30-4b79-bc64-c69e7d6fb63b/668x452.webp?v=cc14e33178091d948dc8fc07a5e8d531",
+   "https://static.shared.propertyfinder.ae/media/images/listing/3V02YS31PPQKEQ4NGMAB62BFTM/705a00dc-0470-4ccf-9234-0eca438c470b/668x452.webp?v=b13b7d4a3ec864a92d59c23cb861e2ee"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1546
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "2704",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-152355502.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED3,111/ft²); title says 'Options Available' so listing may not be specific to one unit",
+  "live": false,
+  "title": "2 Beds+Study | Single Lift | Options Available",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1639,
+  "price_aed": null,
+  "view_phrases": [
+   "Full DIFC View"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "Single Lift Access"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/C2YNNDBS71WTG1XE76G78W7P9W/9aab9c11-6701-4402-ad7d-7c4ec674cc36/1312x894.webp?v=29459c4105e9028196603c8eaadeb3ac",
+   "https://static.shared.propertyfinder.ae/media/images/listing/C2YNNDBS71WTG1XE76G78W7P9W/b9b2d3d0-48cb-4f06-a340-18a65b37f94c/668x452.webp?v=aaff80d3d64b7eaea1394bfef65df16f",
+   "https://static.shared.propertyfinder.ae/media/images/listing/C2YNNDBS71WTG1XE76G78W7P9W/2c45e269-4d0f-4162-a740-c2e525eefb93/668x452.webp?v=3789a68c31671a0d13ee7dbdb4eccfaa"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1639
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "6109",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-129777445.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Large Two Bedrooms Plus Maids | High Floor",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 2056,
+  "price_aed": 5000000,
+  "view_phrases": [
+   "Breathtaking View"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "'Vacant On Transfer'",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/XB6ND6GSSH9JM2WG19F8TE9JRG/e5b3db10-909c-4776-8900-a3832d6144f8/1312x894.webp?v=fbabda465af77f39783ae57234565d35",
+   "https://static.shared.propertyfinder.ae/media/images/listing/XB6ND6GSSH9JM2WG19F8TE9JRG/5df2e000-98c9-4362-bfcb-4b75e0c5a84f/668x452.webp?v=ffd96058b23a171f96dd1126026db473",
+   "https://static.shared.propertyfinder.ae/media/images/listing/XB6ND6GSSH9JM2WG19F8TE9JRG/cbd67050-0a3b-4cc7-ad1a-5d5c7b6b860e/668x452.webp?v=ee292f5012f185a3a3528791e9b6605e"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 2056
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "5409",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-146890674.html",
+  "fetched": false,
+  "fetch_note": "WebFetch returned HTTP 404 Not Found on both attempts; no content retrieved",
+  "live": null,
+  "title": null,
+  "deal": null,
+  "bedrooms": null,
+  "size_sqft": null,
+  "price_aed": null,
+  "view_phrases": [],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": null,
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 2056
+  },
+  "matches_registry": null
+ },
+ {
+  "unit": "7210",
+  "url": "https://www.bayut.com/property/details-16530668.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "Stunning Fountain Views | Luxury Living | Premium Location",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1716,
+  "price_aed": 5500000,
+  "view_phrases": [
+   "Stunning Fountain Views",
+   "breathtaking views of the Dubai Fountain and Downtown skyline",
+   "Full Dubai Fountain & Downtown Views"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High-Floor Residence"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": "https://images.bayut.com/thumbnails/284534979-600x450.jpeg",
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/866727670-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/866727671-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/866727672-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/866727673-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/866727674-800x600.jpeg"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1716
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "4509",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-130668242.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED2,675/ft²)",
+  "live": false,
+  "title": "One Elevator | Maids | Vacant | DIFC & Sea View",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 2056,
+  "price_aed": null,
+  "view_phrases": [
+   "DIFC & Sea View",
+   "DIFC and Sea View apartment",
+   "Panoramic day and nighttime views",
+   "View of Landmark"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "One Elevator"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/YHH0QSWSP7GJ1JZQ613B1Q1SGM/f76ef2c0-9bca-4796-bf60-4726acca198e/1312x894.webp?v=7c894dd412d5fc680651791cc87c500a",
+   "https://static.shared.propertyfinder.ae/media/images/listing/YHH0QSWSP7GJ1JZQ613B1Q1SGM/c4a58d20-7780-4941-b00e-6a0967ae6fc9/668x452.webp?v=aaa5b3285e21f67bdc4ff4558bcff23b",
+   "https://static.shared.propertyfinder.ae/media/images/listing/YHH0QSWSP7GJ1JZQ613B1Q1SGM/9675b7a4-6323-4dba-b5f9-7cb75aa0f3e6/668x452.webp?v=f9b0b4f7a428a021397370d21b653d74"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 2056
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "7809",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-119049541.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED2,897/ft²); size field 1,967 ft², description 'Over 1968 sqft'",
+  "live": false,
+  "title": "Upgraded | Fountain View | High Floor",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1967,
+  "price_aed": null,
+  "view_phrases": [
+   "Fountain View",
+   "with Fountain Views",
+   "Panoramic day and nighttime views"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Unfurnished",
+  "occupancy": "Not stated; Available from 31 May 2026",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/6V3A93SVM401FGKKNYQZHZRNCC/3f9ca996-2fff-4c0e-8a69-4c4162afc588/1312x894.webp?v=fdf0e0fb52a13e01f6ee7f00b2c790cc",
+   "https://static.shared.propertyfinder.ae/media/images/listing/6V3A93SVM401FGKKNYQZHZRNCC/8a6256b6-6c43-40c3-98ec-4527de663264/668x452.webp?v=b9f092b2c2b6aafd64957081d6335ab1",
+   "https://static.shared.propertyfinder.ae/media/images/listing/6V3A93SVM401FGKKNYQZHZRNCC/3fb2f9d6-fc5b-48ba-9e37-4898a26d2e8d/668x452.webp?v=51e58291281cf4d87bcb54d30dd7b57e"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1968
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "6309",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161425203.html",
+  "fetched": true,
+  "fetch_note": "Page says listing 'is no longer available'; details still displayed; total price not shown (only AED2,869/ft²)",
+  "live": false,
+  "title": "Vacant 2BR+M | Fully Furnished | Like New",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 2056,
+  "price_aed": null,
+  "view_phrases": [
+   "DIFC and Sea View",
+   "spacious layout and gorgeous views",
+   "View of Water"
+  ],
+  "view_field": null,
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "furnishing": "Furnished ('Fully Furnished (including utensils)')",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/XD97HBJ4RKXTR19WPM6HSX3WW4/c411c509-2c68-4a4b-bc40-c63067602dd8/1312x894.webp?v=7b91c105b0b07c1d7c82745c799bfa7d",
+   "https://static.shared.propertyfinder.ae/media/images/listing/XD97HBJ4RKXTR19WPM6HSX3WW4/6d04b13b-2fa6-46f4-b196-0a910682e6c8/668x452.webp?v=c337badf8db49a717c9a7cc09f68fe42",
+   "https://static.shared.propertyfinder.ae/media/images/listing/XD97HBJ4RKXTR19WPM6HSX3WW4/1bf79dc0-e446-455f-982b-93844e3dc7ab/668x452.webp?v=178059334caf0f98a8a5bf47e39439a2"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 2056
+  },
+  "matches_registry": true
+ },
+ {
+  "unit": "5203",
+  "url": "https://www.bayut.com/property/details-15448852.html",
+  "fetched": true,
+  "fetch_note": null,
+  "live": true,
+  "title": "LUXURY LIVING | ICONIC BURJ KHALIFA ADDRESS | STUNNING FOUNTAIN VIEWS",
+  "deal": "sale",
+  "bedrooms": 2,
+  "size_sqft": 1639,
+  "price_aed": 5999999,
+  "view_phrases": [
+   "STUNNING FOUNTAIN VIEWS",
+   "breathtaking fountain views",
+   "Spectacular Fountain Views"
+  ],
+  "view_field": null,
+  "floor_phrases": [],
+  "furnishing": null,
+  "occupancy": "'Vacant and Ready to Move In'",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/877673556-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877673557-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877673558-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877673559-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877673560-800x600.jpeg"
+  ],
+  "photo_view_observation": null,
+  "registry": {
+   "beds": 2,
+   "sqft": 1778
+  },
+  "matches_registry": false
+ }
+]

@@ -1,0 +1,24 @@
+16669174|Apartment|Studio|546|115000|Lake & Opera Views | High Quality | Spacious
+17073390|Apartment|Studio|546|130000|The Stunning Burj Khalifa Studio | Fully Furnished
+17113675|Apartment|2|1778|360000|Panoramic Fountain View | Type F | No Pillars
+17006192|Apartment|2|1716|350000|Premium Living | Iconic Adress | Burj Khalifa
+16457027|Apartment|2|1778|280000|Un-Furnished 2BR | Full Fountain View | Exclusive | Vacant End of the Month
+17071460|Apartment|1|1096|220000|1-Bed Fully Furnished Luxury | Opera-View Oasis in Burj Khalifa
+17048587|Apartment|2|1716|249000|Mid Floor | Fountain View | Wooden Flooring
+17048332|Apartment|1|1096|160000|Mid Floor | Opera View | Well Maintained 1BR
+15323252|Apartment|1|1133|230000|High Floor 1BR | Largest Layout | Burj Khalifa
+17181046|Apartment|2|1926|380000|High-Floor 2BR | Burj Khalifa | Full Fountain & Downtown View
+16684191|Apartment|1|767|105000|1 BR Apartment|Unfurnished|City View
+14069634|Apartment|3|2333|539999|DIFC View | Fully Furnished | Burj Khalifa
+16592010|Apartment|3|2333|540000|3 Bed + Maids | Fully Furnished | Iconic Address
+16877092|Apartment|2|1888|350000|High Floor | Spacious | Downtown View
+15452215|Apartment|2|1716|300000|Fountain View | Option to Rent as Unfurnished
+16127768|Apartment|2|1546|270000|Iconic | Spacious Two Bedroom | Type A
+16795800|Apartment|1|1096|180000|FURNISHED | HIGH FLOOR | UNBEATEN VIEWS
+15570037|Penthouse|4|4279|670000|Sky-High Luxury | Iconic Address | Penthouse
+13672700|Apartment|1|1098|190000|One Bedroom | Large Layout | Burj Khalifa
+16697742|Apartment|2|1546|320000|Full Fountain View | Vacant | Unmatched View
+17264163|Apartment|2|2056|380000|Upgraded | Fully Furnished | Ready To Move
+15737276|Apartment|1|1098|220000|Fully Furnished | Available Now | Bright Apartment
+12252923|Apartment|1|1011|300000|Brand New | Sophisticated Interiors | Vacant
+16779076|Apartment|2|1639|285000|Ready to Move in | Sea View | Study Room

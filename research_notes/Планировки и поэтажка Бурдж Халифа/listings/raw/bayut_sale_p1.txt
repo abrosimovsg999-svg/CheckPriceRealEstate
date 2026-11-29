@@ -1,0 +1,30 @@
+16185488|Apartment|2|2056|5500000|One Elevator | Maids | Vacant | DIFC & Sea View
+17077667|Apartment|2|1778|7999999|Full Fountain View | Panoramic Views | Type F
+17077138|Apartment|2|1716|5999999|Full Fountain View | Fully Upgraded | Vacant
+17250405|Apartment|2|1546|7750000|Turnkey | Full Fountain view | Upgraded | Furnished
+17269016|Apartment|1|1378|3600000|Largest Size | High Floor | Spacious | Furnished
+16796187|Apartment|2|2036|6950000|Rare Type I |Vacant |In Demand layout| Maids Room
+16606365|Apartment|1|1096|3200000|Motivated seller| Vacant | In demand
+16583378|Apartment|2|1778|6249000|Enhanced Type F | Panoramic Sea & Fountain Views
+15783263|Apartment|3|2333|8500000|Stunning Views | Luxury Living | Vacant | Premium 3 B/R
+16623943|Apartment|2|1716|4914000|High Floor 2BR | Spacious Layout | Stunning Views
+16245733|Apartment|2|1639|5100000|2BR + Study, Multiple Options Available, DIFC View
+17221037|Apartment|2|1888|6250000|In demand| Fully upgraded | Full Fountain view
+17291230|Apartment|2|2056|5400000|BURJ KHALIFA | 2 BED + MAID | HIGH FLOOR
+17237757|Apartment|3|2333|8500000|Exclusive Apt plus Maids Room | Furnished | Vacant
+17314220|Apartment|2|1715|5500000|Full Fountain View | Vacant | Walk in Closet
+17314152|Apartment|2|1777|6450000|Vacant | Panoramic | No Pillars | Type F
+16576415|Apartment|1|1102|3200000|Built In Storage | Vacant | Opera and Lake View
+16171834|Apartment|2|2038|6999000|High Floor | No Pillars | Study + Maid's
+16551918|Apartment|2|2057|11950000|Fully Renovated | Rare High Ceiling | Vacant
+17237751|Apartment|2|1639|6500000|Luxe Apt plus Study Room | Vacant | Fountain View
+15531752|Apartment|4|3941|26500000|Luxury Living | Custom Built | Fully Upgraded
+17174784|Apartment|3|2663|10500000|HIGH FLOOR | VACANT NOW | + MAIDS ROOM
+17174780|Apartment|3|2333|8500000|PANORAMIC LIVING ROOM |NO PILLARS |VACANT
+16288079|Apartment|2|1639|4700000|Vacant | Multiple Options | Full Sea View
+17071400|Apartment|1|1096|3500000|HIGH FLOOR|MOTIVATED SELLER|LARGE LAYOUT
+16185467|Apartment|1|986|3149888|Branded | ARMANI Residence | Furnished | Serviced
+17139154|Penthouse|4|7161|85000000|Burj Khalifa Sky Mansion | Iconic Fountain Views
+16800961|Apartment|2|2038|5900000|Vacant | High Floor | Ample Storage | Spacious
+14464572|Apartment|1|1102|3300000|Stunning Full Fountain View | Large Layout
+15586400|Apartment|2|1639|4600000|Ready to Move in | Study Room | Walk in Closet

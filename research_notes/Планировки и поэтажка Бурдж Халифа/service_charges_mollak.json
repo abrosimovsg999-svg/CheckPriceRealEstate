@@ -1,0 +1,1490 @@
+[
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Commercial",
+  "year": 2025,
+  "total_aed_per_sqft": 77.25,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 14.53,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 25.79,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 18.68,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.13,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.54,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.38,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.11,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 6.09,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 10,
+    "year": 2025,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Commercial",
+  "year": 2026,
+  "total_aed_per_sqft": 81.98,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 15.33,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 28.79,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 19.05,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.13,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.04,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.44,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.1,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 6.08,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 10,
+    "year": 2026,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Hospitality",
+  "year": 2025,
+  "total_aed_per_sqft": 36.33,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 3.39,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 6.92,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 9.8,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 1.98,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.61,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.87,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.7,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 7.06,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 13,
+    "year": 2025,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Hospitality",
+  "year": 2026,
+  "total_aed_per_sqft": 39.44,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 3.77,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 7.9,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 9.95,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 1.98,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.29,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.91,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.69,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 7.93,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 13,
+    "year": 2026,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Hotel",
+  "year": 2025,
+  "total_aed_per_sqft": 41.81,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 3.77,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 10.69,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 9.95,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.09,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.69,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.92,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.74,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 7.96,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 27,
+    "year": 2025,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Hotel",
+  "year": 2026,
+  "total_aed_per_sqft": 42.95,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 3.88,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 12.34,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 10.09,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.09,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.36,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.96,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.73,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 6.48,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 27,
+    "year": 2026,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Retail",
+  "year": 2025,
+  "total_aed_per_sqft": 137.94,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 8.91,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 30.59,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 15.7,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.52,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.04,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.11,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.9,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 72.17,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 4,
+    "year": 2025,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Retail",
+  "year": 2026,
+  "total_aed_per_sqft": 148.55,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 9.45,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 33.35,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 16,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.52,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.64,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.16,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.88,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 78.53,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 4,
+    "year": 2026,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Stores",
+  "year": 2025,
+  "total_aed_per_sqft": 22.68,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 7.84,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 2.84,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 2.67,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.02,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.63,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.89,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.72,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4.07,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 7,
+    "year": 2025,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1094955456,
+  "property_group": "Burj Khalifa (main)",
+  "usage": "Stores",
+  "year": 2026,
+  "total_aed_per_sqft": 24.1,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 8.16,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 3.17,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 2.68,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 2.02,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 1.32,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 0.93,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 0.71,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.11,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 7,
+    "year": 2026,
+    "propertyGroupId": 1094955456,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167840831,
+  "property_group": "Armani Residences",
+  "usage": "Residential",
+  "year": 2025,
+  "total_aed_per_sqft": 61.28,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 7.75,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 28.19,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 7.89,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.31,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.69,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.46,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.18,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 4.81,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 1,
+    "year": 2025,
+    "propertyGroupId": 1167840831,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167840831,
+  "property_group": "Armani Residences",
+  "usage": "Residential",
+  "year": 2026,
+  "total_aed_per_sqft": 66.16,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 8.49,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 31.59,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 8.1,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.31,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.16,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.53,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.16,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 4.8,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 1,
+    "year": 2026,
+    "propertyGroupId": 1167840831,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1169301573,
+  "property_group": "The Residences",
+  "usage": "Residential",
+  "year": 2025,
+  "total_aed_per_sqft": 55.74,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 12.53,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 16.67,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 10.37,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.37,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.73,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.48,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.2,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 3.43,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 3.96,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 1,
+    "year": 2025,
+    "propertyGroupId": 1169301573,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1169301573,
+  "property_group": "The Residences",
+  "usage": "Residential",
+  "year": 2026,
+  "total_aed_per_sqft": 58.64,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 12.89,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 18.45,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 10.61,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 3.37,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 2.2,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 1.55,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.18,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 3.42,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4.97,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 1,
+    "year": 2026,
+    "propertyGroupId": 1169301573,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167843520,
+  "property_group": "At the Top",
+  "usage": "Offices",
+  "year": 2025,
+  "total_aed_per_sqft": 363.9,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 146.44,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 131.48,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 26,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 6.46,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 5.24,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 2.85,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 2.3,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 39.13,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 2,
+    "year": 2025,
+    "propertyGroupId": 1167843520,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167843520,
+  "property_group": "At the Top",
+  "usage": "Offices",
+  "year": 2026,
+  "total_aed_per_sqft": 381.2,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 156.47,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 139.92,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 26.49,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 6.46,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 4.22,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 2.98,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 2.27,
+    "fixed": false
+   },
+   {
+    "category": "Unit A/C (Charges)",
+    "fund": "Additional Charges",
+    "cost": 37.37,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 2,
+    "year": 2026,
+    "propertyGroupId": 1167843520,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167843427,
+  "property_group": "Sky Unit/Broadcasting",
+  "usage": "Offices",
+  "year": 2025,
+  "total_aed_per_sqft": 61.31,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 8.88,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 27.9,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 7.91,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 4.84,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 3.93,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 2.13,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.72,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 4,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2025-01-01T20:00:00",
+   "endDate": "2025-12-31T20:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 2,
+    "year": 2025,
+    "propertyGroupId": 1167843427,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ },
+ {
+  "property_group_id": 1167843427,
+  "property_group": "Sky Unit/Broadcasting",
+  "usage": "Offices",
+  "year": 2026,
+  "total_aed_per_sqft": 65.74,
+  "items": [
+   {
+    "category": "Services",
+    "fund": "General Fund",
+    "cost": 9.32,
+    "fixed": false
+   },
+   {
+    "category": "Maintenance",
+    "fund": "General Fund",
+    "cost": 31.2,
+    "fixed": false
+   },
+   {
+    "category": "Utilities Services",
+    "fund": "General Fund",
+    "cost": 8.27,
+    "fixed": false
+   },
+   {
+    "category": "Management Services ",
+    "fund": "General Fund",
+    "cost": 4.84,
+    "fixed": false
+   },
+   {
+    "category": "Insurance",
+    "fund": "General Fund",
+    "cost": 3.16,
+    "fixed": false
+   },
+   {
+    "category": "Master Community ",
+    "fund": "General Fund",
+    "cost": 2.23,
+    "fixed": false
+   },
+   {
+    "category": "Fire Related Provisions",
+    "fund": "General Fund",
+    "cost": 1.7,
+    "fixed": false
+   },
+   {
+    "category": "Reserved Fund",
+    "fund": "Reserved Fund",
+    "cost": 5.02,
+    "fixed": false
+   }
+  ],
+  "manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "other": {
+   "startDate": "2026-01-01T00:00:00",
+   "endDate": "2026-12-31T00:00:00",
+   "request": {
+    "areaId": 0,
+    "masterCommunityId": 0,
+    "projectId": 0,
+    "usageId": 2,
+    "year": 2026,
+    "propertyGroupId": 1167843427,
+    "tabuPropertyId": 0,
+    "masterCommunityName": null,
+    "areaName": null,
+    "projectName": null,
+    "propertyGroupName": null,
+    "managementCompanyId": 0,
+    "managementCompanyName": null
+   },
+   "additionalData": null
+  }
+ }
+]

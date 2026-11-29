@@ -1,0 +1,137 @@
+[
+ {
+  "floors": "9-16",
+  "units_per_floor": 18,
+  "suffixes": "01-18"
+ },
+ {
+  "floors": "19",
+  "units_per_floor": 22,
+  "suffixes": "01-22"
+ },
+ {
+  "floors": "20-25",
+  "units_per_floor": 23,
+  "suffixes": "01-23"
+ },
+ {
+  "floors": "26",
+  "units_per_floor": 15,
+  "suffixes": "01-15"
+ },
+ {
+  "floors": "27-33",
+  "units_per_floor": 16,
+  "suffixes": "01-16"
+ },
+ {
+  "floors": "34",
+  "units_per_floor": 11,
+  "suffixes": "01-11"
+ },
+ {
+  "floors": "35-37",
+  "units_per_floor": 12,
+  "suffixes": "01-12"
+ },
+ {
+  "floors": "43",
+  "units_per_floor": 9,
+  "suffixes": "01-09"
+ },
+ {
+  "floors": "44",
+  "units_per_floor": 13,
+  "suffixes": "01-13"
+ },
+ {
+  "floors": "45-50",
+  "units_per_floor": 14,
+  "suffixes": "01-14"
+ },
+ {
+  "floors": "51",
+  "units_per_floor": 13,
+  "suffixes": "01,02,03,04,05,06,08,09,10,11,12,13,14"
+ },
+ {
+  "floors": "52",
+  "units_per_floor": 14,
+  "suffixes": "01-14"
+ },
+ {
+  "floors": "53",
+  "units_per_floor": 11,
+  "suffixes": "01-11"
+ },
+ {
+  "floors": "54-63",
+  "units_per_floor": 12,
+  "suffixes": "01-12"
+ },
+ {
+  "floors": "64",
+  "units_per_floor": 9,
+  "suffixes": "01-09"
+ },
+ {
+  "floors": "65-71",
+  "units_per_floor": 10,
+  "suffixes": "01-10"
+ },
+ {
+  "floors": "72",
+  "units_per_floor": 9,
+  "suffixes": "01,02,03,04,05,07,08,09,10"
+ },
+ {
+  "floors": "76",
+  "units_per_floor": 6,
+  "suffixes": "01-06"
+ },
+ {
+  "floors": "77",
+  "units_per_floor": 8,
+  "suffixes": "01-08"
+ },
+ {
+  "floors": "78-86",
+  "units_per_floor": 9,
+  "suffixes": "01-09"
+ },
+ {
+  "floors": "87",
+  "units_per_floor": 6,
+  "suffixes": "01-06"
+ },
+ {
+  "floors": "88",
+  "units_per_floor": 5,
+  "suffixes": "01-05"
+ },
+ {
+  "floors": "89-98",
+  "units_per_floor": 7,
+  "suffixes": "01-07"
+ },
+ {
+  "floors": "99-103",
+  "units_per_floor": 3,
+  "suffixes": "01-03"
+ },
+ {
+  "floors": "104-105",
+  "units_per_floor": 6,
+  "suffixes": "01-06"
+ },
+ {
+  "floors": "106",
+  "units_per_floor": 3,
+  "suffixes": "01-03"
+ },
+ {
+  "floors": "107",
+  "units_per_floor": 2,
+  "suffixes": "01,07"
+ }
+]

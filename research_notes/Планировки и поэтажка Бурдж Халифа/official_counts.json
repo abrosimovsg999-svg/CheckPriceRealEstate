@@ -1,0 +1,291 @@
+{
+ "retrieved": "2026-11-29",
+ "dld_identifiers": {
+  "dld_area": {
+   "name": "Burj Khalifa",
+   "area_id": 390,
+   "gateway_codes": {
+    "A-390": "Burj Khalifa",
+    "C-18": "BURJ KHALIFA"
+   },
+   "note": "DLD area = all of Downtown Dubai, not the tower",
+   "source": "https://gateway.dubailand.gov.ae/open-data/carea-lookup"
+  },
+  "plot": {
+   "land_number": "155",
+   "land_sub_number": "0",
+   "municipality_number": "345-829",
+   "parcel_id": "3450829",
+   "land_type": "Commercial",
+   "source": "dld_units-open rows for project 1462 + gateway transactions PARCEL_ID"
+  },
+  "projects": [
+   {
+    "project_id": 1462,
+    "name": "BURJ KHALIFA TOWERS",
+    "dld_building_number": "1",
+    "parent_property_id": "1281618245",
+    "registered_units": 1078
+   },
+   {
+    "project_id": 434404087,
+    "name": "THE RESIDENCE | Burj Khalifa",
+    "dld_building_number": "2",
+    "parent_property_id": "1362976415",
+    "registered_units": 35,
+    "note": "separate 14-storey building next to the tower, same plot"
+   },
+   {
+    "project_id": 1151,
+    "name": "BURJ DUBAI",
+    "note": "master land 147 (parcel 3450002, 'Main Land_EMAAR_BURJ KHALIFA'); 28 unregistered 2009 rows, a different building, excluded"
+   }
+  ],
+  "grandparent_property_id": "1242569186",
+  "master_project": {
+   "id": 541,
+   "name": "DownTown Dubai"
+  },
+  "mollak_property_groups": [
+   {
+    "id": 1094955456,
+    "name": "Burj Khalifa - DownTown Dubai",
+    "usages": [
+     "Commercial",
+     "Hospitality",
+     "Hotel",
+     "Retail",
+     "Stores"
+    ]
+   },
+   {
+    "id": 1167840831,
+    "name": "Burj Khalifa - Armani Residences - DownTown Dubai"
+   },
+   {
+    "id": 1169301573,
+    "name": "Burj Khalifa - The Residences - DownTown Dubai"
+   },
+   {
+    "id": 1167843520,
+    "name": "Burj Khalifa - At the Top - DownTown Dubai"
+   },
+   {
+    "id": 1167843427,
+    "name": "Burj Khalifa - Sky Unit/Broadcasting - DownTown Dubai"
+   }
+  ],
+  "makani_number": null,
+  "makani_note": "not found in any source reached"
+ },
+ "management": {
+  "property_manager": "EMAAR COMMUNITY MANAGEMENT (L.L.C)",
+  "general_fund_account_title": "BURJ KHALIFA GENERAL FUND ACC",
+  "reserve_fund_account_title": "BURJ KHALIFA RESERVE FUND ACC",
+  "bank": "Abu Dhabi Commercial Bank P.J.S.C.",
+  "source": "https://gateway.dubailand.gov.ae/servicecharges/detail/propertygroup/1169301573/usage/1/2026"
+ },
+ "registry_counts_from_dld_units_open_snapshot_2026_10_22": {
+  "total_registered_units_on_plot": 1114,
+  "tower_building_1_total": 1078,
+  "tower_flats": 1038,
+  "flats_floors_9_16": {
+   "count": 144,
+   "1BR": 96,
+   "2BR": 48,
+   "units_per_floor": 18
+  },
+  "flats_floors_19_107": {
+   "count": 894,
+   "studio": 28,
+   "1BR": 266,
+   "2BR": 463,
+   "3BR": 109,
+   "4BR": 26,
+   "5BR": 2,
+   "floors_with_units": "19-37, 43-72, 76-107"
+  },
+  "offices": {
+   "count": 33,
+   "floors": "112-121, 126-135, 139-147, 149-151, 160",
+   "note": "one whole-floor unit per floor, unit number = floor + 01"
+  },
+  "shops": {
+   "count": 6,
+   "units": [
+    "GRD-T1-057",
+    "3FR01",
+    "12201",
+    "12501",
+    "14801",
+    "15201"
+   ]
+  },
+  "hotel": {
+   "count": 1,
+   "unit": "V1-6 HOTEL",
+   "area_sqm": 96261.76,
+   "note": "the hotel is one registered volume; individual hotel rooms are not separate DLD units"
+  },
+  "sized_partition": {
+   "count": 1,
+   "unit": "V3-BURJ CLUB",
+   "area_sqm": 13400.73
+  },
+  "the_residence_building_2": {
+   "count": 35,
+   "floors": "G, 1-12",
+   "3BR": 11,
+   "4BR": 12,
+   "5BR": 11,
+   "7BR": 1
+  },
+  "sum_flat_area_sqm": {
+   "floors_9_16": 18939.3,
+   "floors_19_107": 148810.0
+  }
+ },
+ "published_counts": [
+  {
+   "item": "Corporate Suites floors",
+   "value": 37,
+   "source": "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "verification": "search snippet only; PDF returned 403"
+  },
+  {
+   "item": "Armani Hotel Dubai rooms",
+   "value": 160,
+   "source": "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+   "verification": "search snippet only; also stated by https://propsearch.ae/dubai/burj-khalifa"
+  },
+  {
+   "item": "Armani Residences",
+   "value": 144,
+   "source": "https://propsearch.ae/dubai/burj-khalifa",
+   "verification": "third party; equals the 144 registered flats on floors 9-16"
+  },
+  {
+   "item": "Residences",
+   "value": 900,
+   "source": "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+   "verification": "third party, search snippet; registry shows 894 flats on floors 19-107"
+  },
+  {
+   "item": "Apartments (YallaValue)",
+   "value": 899,
+   "source": "https://yallavalue.com/dubai/downtown-dubai/burj-khalifa",
+   "verification": "search snippet only; page returned 403"
+  }
+ ],
+ "service_charge_aed_per_sqft": [
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Commercial",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 77.25
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Commercial",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 81.98
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Hospitality",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 36.33
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Hospitality",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 39.44
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Hotel",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 41.81
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Hotel",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 42.95
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Retail",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 137.94
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Retail",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 148.55
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Stores",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 22.68
+  },
+  {
+   "property_group": "Burj Khalifa (main)",
+   "usage": "Stores",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 24.1
+  },
+  {
+   "property_group": "Armani Residences",
+   "usage": "Residential",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 61.28
+  },
+  {
+   "property_group": "Armani Residences",
+   "usage": "Residential",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 66.16
+  },
+  {
+   "property_group": "The Residences",
+   "usage": "Residential",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 55.74
+  },
+  {
+   "property_group": "The Residences",
+   "usage": "Residential",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 58.64
+  },
+  {
+   "property_group": "At the Top",
+   "usage": "Offices",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 363.9
+  },
+  {
+   "property_group": "At the Top",
+   "usage": "Offices",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 381.2
+  },
+  {
+   "property_group": "Sky Unit/Broadcasting",
+   "usage": "Offices",
+   "year": 2025,
+   "total_incl_unit_ac_and_reserve": 61.31
+  },
+  {
+   "property_group": "Sky Unit/Broadcasting",
+   "usage": "Offices",
+   "year": 2026,
+   "total_incl_unit_ac_and_reserve": 65.74
+  }
+ ],
+ "service_charge_source": "https://gateway.dubailand.gov.ae/servicecharges/detail/propertygroup/{id}/usage/{usageId}/{year} (DLD Mollak Service Charge Index); full breakdown in service_charges_mollak.json"
+}

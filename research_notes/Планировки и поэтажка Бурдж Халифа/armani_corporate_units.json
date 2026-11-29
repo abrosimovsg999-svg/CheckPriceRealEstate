@@ -1,0 +1,930 @@
+{
+ "_meta": {
+  "compiled": "2026-11-29",
+  "rule": "Nothing here is invented. null = not found in any public source. confidence: high = official/primary document read directly; medium = single broker/portal source or consistent secondary sources; low = search-snippet only, or sources conflict.",
+  "blocked_sources": [
+   "burjkhalifa.ae (HTTP 403 for curl and WebFetch)",
+   "web.archive.org (blocked by the session proxy and by WebFetch)",
+   "armanihotels.com 2021 PDFs (Residences brochure now redirects to /en/press-news; Hotel fact sheet and General brochure return 404)",
+   "bayut.com HTML via curl (503; WebFetch works; images.bayut.com works via curl)",
+   "famproperties.com (503)",
+   "commercialproperty.ae (503)",
+   "alabbargroup.com (403)",
+   "dubizzle listing pages (404/expired)"
+  ]
+ },
+ "armani_residences": {
+  "levels": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "levels_source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+  "total_units": 144,
+  "unit_types": [
+   "1BR",
+   "2BR"
+  ],
+  "official_size_range_sqm": [
+   100,
+   200
+  ],
+  "official_size_range_note": "armanihotels.com press text, read as a search snippet only (the page/PDF is no longer served)",
+  "area_ranges_sqft": {
+   "1BR": [
+    986,
+    1263
+   ],
+   "2BR": [
+    1926,
+    2237
+   ]
+  },
+  "area_ranges_source": "https://www.bayut.com/buildings/armani-residence",
+  "units_per_floor": {
+   "value": 18,
+   "basis": "Bayut lists exactly 18 floor plans named Suite 01..018 (12 x 1BR, 6 x 2BR); 144 / 8 floors = 18. The match is an inference, not a published stacking plan.",
+   "confidence": "medium"
+  },
+  "per_floor_mix_inferred": {
+   "1BR": 12,
+   "2BR": 6,
+   "confidence": "medium",
+   "note": "Implies 96 x 1BR + 48 x 2BR over 8 floors IF every floor is identical; not confirmed by any official document."
+  },
+  "positions_2br": [
+   4,
+   6,
+   7,
+   9,
+   11,
+   12
+  ],
+  "positions_1br": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   10,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "numbering_scheme": {
+   "verified": false,
+   "note": "No public source states the door-number format (e.g. 901-918). What is evidenced: Bayut labels layouts 'Suite 01'...'Suite 018' and one Burj Khalifa plan 'Unit 17 FLOOR 9-16'; brokers advertise '07 series' and '09 series'. So a two-digit position 01-18 repeated on each of floors 9-16 is supported; floor+position concatenation (e.g. 907, 1609) is a plausible but UNVERIFIED inference.",
+   "sources": [
+    "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "https://www.bayut.com/floorplans/details-51817.html",
+    "https://www.dubizzle.com/property-for-rent/residential/apartmentflat/2026/4/10/2br-fountain-view-suite-in-armani-07-se-2-273437/"
+   ],
+   "confidence": "low"
+  },
+  "wing_view_mapping": {
+   "verified": false,
+   "note": "No source maps suite positions to wings or compass direction. Only listing-level hints: '07 series' 2BR = fountain view (~1,926 sq ft); '09 series' 2BR corner = fountain and opera views (~2,172 sq ft). Suite 9 2D drawing is a symmetric wing-tip ('nose') unit with living room at the tip and a study.",
+   "confidence": "low"
+  },
+  "typical_floor_plate": null,
+  "typical_floor_plate_note": "No whole-floor plan for levels 9-16 found publicly.",
+  "layouts": [
+   {
+    "layout_name_bayut": "Suite 01",
+    "position_no": 1,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2718.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167987-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167986-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167987.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167986.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 02",
+    "position_no": 2,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2719.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167985-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167984-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167985.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167984.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 03",
+    "position_no": 3,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2720.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167983-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167982-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167983.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167982.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 04",
+    "position_no": 4,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2728.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167967-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167966-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167967.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167966.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 05",
+    "position_no": 5,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2721.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167981-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167980-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167981.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167980.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 06",
+    "position_no": 6,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2729.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167965-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167964-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167965.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167964.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 07",
+    "position_no": 7,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2730.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167963-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167962-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167963.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167962.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 08",
+    "position_no": 8,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2722.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167979-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167978-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167979.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167978.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 9",
+    "position_no": 9,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2731.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167961-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167960-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167961.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167960.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 010",
+    "position_no": 10,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2723.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167977-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167976-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167977.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167976.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 11",
+    "position_no": 11,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2732.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167959-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167958-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167959.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167958.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 12",
+    "position_no": 12,
+    "bedrooms": 2,
+    "bathrooms_bayut": 3,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2733.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167957-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167956-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167957.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167956.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 013",
+    "position_no": 13,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2724.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167975-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167974-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167975.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167974.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 14",
+    "position_no": 14,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2734.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167955-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167954-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167955.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167954.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 15",
+    "position_no": 15,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2735.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167953-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167952-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167953.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167952.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 016",
+    "position_no": 16,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2725.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167973-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167972-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167973.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167972.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 017",
+    "position_no": 17,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2726.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167971-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167970-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167971.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167970.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   },
+   {
+    "layout_name_bayut": "Suite 018",
+    "position_no": 18,
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "area_note": "Bayut floor-plan pages show no area",
+    "details_url": "https://www.bayut.com/floorplans/details-2727.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/73167969-800x600.jpeg",
+    "image_2d_url": "https://images.bayut.com/thumbnails/73167968-800x600.jpeg",
+    "image_2d_note": "2D image id = 3D thumbnail id minus 1 (pattern checked visually on Suites 9, 11, 12, 14, 016, 010, 013, 08; not checked on the rest)",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167969.jpg",
+    "local_2d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_73167968.jpg",
+    "source": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+    "confidence": "medium"
+   }
+  ],
+  "other_layout_refs": [
+   {
+    "layout_name_bayut": "Unit 17 FLOOR 9-16 (listed under building 'Burj Khalifa')",
+    "bedrooms": 1,
+    "bathrooms_bayut": 2,
+    "area_sqft": null,
+    "listing_area_range_sqft_shown_on_page": [
+     826,
+     1133
+    ],
+    "area_note": "range is of listings attached to the plan, may include mis-tagged units",
+    "details_url": "https://www.bayut.com/floorplans/details-51817.html",
+    "image_3d_url": "https://images.bayut.com/thumbnails/793004520-800x600.jpeg",
+    "local_3d": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_bk_unit17_f9-16_793004520.jpg",
+    "confidence": "medium"
+   }
+  ],
+  "verified_units": [
+   {
+    "unit": null,
+    "level": null,
+    "type": "1BR",
+    "area_sqft": 1051,
+    "view": "Dubai Fountain (listing title)",
+    "source": "https://www.bayut.com/property/details-5284693.html",
+    "confidence": "medium",
+    "note": "unit number not published"
+   },
+   {
+    "unit": "07 series (floor not stated)",
+    "level": null,
+    "type": "2BR",
+    "area_sqft": 1926,
+    "view": "Fountain",
+    "source": "https://www.dubizzle.com/property-for-rent/residential/apartmentflat/2026/4/10/2br-fountain-view-suite-in-armani-07-se-2-273437/",
+    "confidence": "low",
+    "note": "search snippet only; page returned 404 on fetch; size taken from a parallel listing of 'the same unit type'"
+   },
+   {
+    "unit": "09 series (floor not stated)",
+    "level": null,
+    "type": "2BR corner",
+    "area_sqft": 2172,
+    "view": "Fountain and Opera",
+    "source": "https://www.dubizzle.com/ (search snippet, listing URL not resolved)",
+    "confidence": "low"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "1BR",
+    "area_sqft": 986,
+    "view": null,
+    "source": "https://propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-12034360.html",
+    "confidence": "low",
+    "note": "search snippet: sold AED 3,000,000 on 16 Dec 2024"
+   }
+  ],
+  "services": "Access to Armani Hotel services (concierge, 24/7 room service, housekeeping, library, spa, gym, pool) per fact sheet",
+  "sources": [
+   "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+   "https://www.bayut.com/buildings/armani-residence",
+   "https://www.bayut.com/floorplans/details-51817.html",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  ],
+  "confidence": "medium"
+ },
+ "armani_hotel": {
+  "status_note": "Propsearch timeline: hotel closed for full refurbishment in April 2026, reopening scheduled Q4 2026 (not confirmed on the hotel site).",
+  "status_source": "https://propsearch.ae/dubai/burj-khalifa",
+  "total_keys": 160,
+  "levels": {
+   "public_and_rooms": "Concourse, Ground, Levels 1-8",
+   "upper_suites": [
+    38,
+    39
+   ]
+  },
+  "levels_source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+  "floor_count_conflict": "Fact sheet lists concourse + ground + 1-8 + 38-39 (12 levels); emaar.com says the hotel 'spans eleven floors'; Wikipedia says '304-room hotel occupies 15 of the lower 39 floors' (304 = 160 rooms + 144 residences).",
+  "room_categories": [
+   {
+    "name": "Armani Deluxe Room",
+    "sqm": 45,
+    "sqft": 484,
+    "count": 24,
+    "count_confidence": "low",
+    "level": null
+   },
+   {
+    "name": "Armani Premiere Room",
+    "sqm": 70,
+    "sqft": 753,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Premiere Suite",
+    "sqm": 95,
+    "sqft": 1023,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Premiere Suite with Balcony",
+    "sqm": 95,
+    "sqft": 1023,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Fountain View Suite",
+    "sqm": 80,
+    "sqft": 861,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Fountain View Suite with Balcony",
+    "sqm": 80,
+    "sqft": 861,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Executive Suite Fountain View",
+    "sqm": 95,
+    "sqft": 1023,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Ambassador Suite",
+    "sqm": 150,
+    "sqft": 1615,
+    "count": null,
+    "level": null
+   },
+   {
+    "name": "Armani Ambassador Suite with Balcony",
+    "sqm": 150,
+    "sqft": 1615,
+    "count": 3,
+    "count_confidence": "low",
+    "level": null
+   },
+   {
+    "name": "Armani Signature Suite",
+    "sqm": 235,
+    "sqft": 2530,
+    "count": 5,
+    "count_confidence": "low",
+    "level": "38-39 (travel-site search snippet, low confidence)"
+   },
+   {
+    "name": "Armani Dubai Suite",
+    "sqm": 390,
+    "sqft": 4198,
+    "count": 1,
+    "count_confidence": "low",
+    "level": "39 (travel-site search snippet, low confidence)"
+   }
+  ],
+  "room_categories_source": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/rooms-and-suites",
+  "room_sizes_confidence": "high",
+  "counts_note": "Counts (24 Deluxe, 3 Ambassador w/ Balcony, 5 Signature, 1 Dubai Suite) are from a search snippet of the official Armani Hotel Dubai Fact Sheet PDF (URL now 404); the other categories' counts were not visible, so they do not sum to 160.",
+  "counts_source": "https://www.armanihotels.com/wp-content/uploads/2021/11/Armani-Hotel-Dubai-Fact-Sheet.pdf",
+  "legacy_category_names_note": "'Armani Classic' appears on older travel sites (70 sqm or 50 sqm, conflicting); the current official list has 'Armani Premiere Room' at 70 sqm instead. 'Fountain Suite' on level 5 with balcony at 150 sqm is a travel-site snippet that conflicts with the official 80 sqm Fountain View Suite.",
+  "room_to_floor_map": null,
+  "room_to_floor_note": "No public per-floor room count or room-number plan found.",
+  "venues": [
+   {
+    "name": "Armani/SPA",
+    "level": "3",
+    "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+    "confidence": "high"
+   },
+   {
+    "name": "Cigar Club",
+    "level": "1",
+    "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+    "confidence": "medium",
+    "conflict": "Guinness World Records article says cigar lounge on the 13th floor"
+   },
+   {
+    "name": "Armani/Ristorante (Italian)",
+    "level": null,
+    "source": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+    "confidence": "high"
+   },
+   {
+    "name": "Armani/Mediterraneo (all-day dining)",
+    "level": null,
+    "source": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+    "confidence": "high"
+   },
+   {
+    "name": "Armani/Amal (Indian)",
+    "level": null,
+    "source": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+    "confidence": "high"
+   },
+   {
+    "name": "Armani/Hashi (Japanese)",
+    "level": null,
+    "source": "https://www.emaar.com/en/armani-hotel-dubai",
+    "confidence": "medium",
+    "note": "on emaar.com but not on the current armanihotels.com dine page"
+   },
+   {
+    "name": "Armani/Deli",
+    "level": null,
+    "source": "https://www.emaar.com/en/armani-hotel-dubai",
+    "confidence": "medium"
+   },
+   {
+    "name": "Armani/Lounge (Dubai Fountain views)",
+    "level": null,
+    "source": "https://www.emaar.com/en/armani-hotel-dubai",
+    "confidence": "medium"
+   },
+   {
+    "name": "Lobby / Twilight Bar",
+    "level": null,
+    "source": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+    "confidence": "high"
+   },
+   {
+    "name": "Armani/Prive (lounge/club)",
+    "level": null,
+    "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+    "confidence": "medium"
+   }
+  ],
+  "venue_levels_note": "Apart from the spa (L3) and cigar club (L1), no official source gives restaurant levels.",
+  "sources": [
+   "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/rooms-and-suites",
+   "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+   "https://www.emaar.com/en/armani-hotel-dubai",
+   "https://propsearch.ae/dubai/burj-khalifa",
+   "https://elitetraveler.com/travel/destination-guides/top-100-suites-2020/armani-dubai-suite-armani-hotel-dubai"
+  ],
+  "confidence": "medium"
+ },
+ "corporate_suites": {
+  "official_levels": "112-121; 125-154",
+  "official_floor_count": 37,
+  "official_source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+  "official_statements": [
+   "They occupy 37 floors, with the top three floors merged into a single office",
+   "Entrance lobby at the Concourse; express lifts to a lounge lobby at Level 123",
+   "over 300,000 sq ft of prime office space"
+  ],
+  "level_table_secondary": {
+   "112-121": "Corporate suites",
+   "122": "At.mosphere",
+   "123": "Sky lobby",
+   "124-125": "At the Top",
+   "126-135": "Corporate suites",
+   "136-138": "Mechanical",
+   "139-147": "Corporate suites",
+   "148": "At the Top SKY",
+   "149-151": "Corporate suites",
+   "152-154": "The Lounge",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  "count_conflict": "Wikipedia ranges give 10+10+9+3 = 32 office levels (35 with 152-154). The official '37 floors' cannot be reconciled with any public level table; do not hard-code which 37 levels.",
+  "sold_as": "Whole floors, shell and core; one owner per floor; owner fits out with own designer. Elevator lobbies are unfinished and part of the suite allotment.",
+  "sold_as_sources": [
+   "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+   "https://www.bayut.com/property/details-6002464.html",
+   "https://www.bayut.com/property/details-4328186.html"
+  ],
+  "subdivision": "No evidence of developer-subdivided floors or multi-unit floor plans.",
+  "numbering_scheme": {
+   "verified": false,
+   "note": "No office unit numbers (e.g. 'Office 13501') found in any public listing or document; listings identify suites by level only."
+  },
+  "shell_spec": "Ceiling height min 3100 mm from finished floor, up to 3600 mm subject to coordination; allowance up to 75 mm floor build-up; fully sprinklered",
+  "shell_spec_source": "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+  "floor_plate_by_level": [
+   {
+    "levels": "128-134",
+    "area_sqft": 8807,
+    "source": "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+    "basis": "Emaar brochure page read from drawing: 'Level 128 to 134 Corporate Suites Total area: 8,807 Sqft.'",
+    "confidence": "high",
+    "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/jll_337751_lvl128to134.jpg"
+   },
+   {
+    "levels": "114",
+    "area_sqft": 11187.15,
+    "source": "https://www.bayut.com/property/details-4563067.html",
+    "basis": "broker listing text, full floor, 18 parking",
+    "confidence": "medium"
+   }
+  ],
+  "verified_units": [
+   {
+    "unit": null,
+    "level": 114,
+    "type": "full-floor office, fitted and furnished",
+    "area_sqft": 11187.15,
+    "view": "360",
+    "parking": 18,
+    "source": "https://www.bayut.com/property/details-4563067.html",
+    "confidence": "medium"
+   },
+   {
+    "unit": null,
+    "level": 130,
+    "type": "full-floor office, shell and core",
+    "area_sqft": 8800,
+    "view": "360",
+    "parking": 14,
+    "source": "https://property-mena.jll.com/en-ae/rent-office/office-for-rent-337751",
+    "confidence": "high",
+    "note": "JLL brochure: 'Unit - 130th Floor 8,800 sq ft / 817.55 sq m'; Emaar plan says 8,807"
+   },
+   {
+    "unit": null,
+    "level": "128-134 (not specified which)",
+    "type": "full-floor office, shell and core",
+    "area_sqft": 8445,
+    "view": null,
+    "source": "https://www.bayut.com/property/details-5940004.html",
+    "confidence": "low",
+    "note": "conflicts with 8,807 sq ft on the Emaar plan for the same level band"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "full-floor office, shell and core",
+    "area_sqft": 11354,
+    "view": "360",
+    "parking": 18,
+    "source": "https://www.bayut.com/property/details-6002464.html",
+    "confidence": "medium",
+    "note": "level not stated; 'one of 37 full-floor offices'; description heading says 11,355"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "full-floor office, shell and core",
+    "area_sqft": 6073,
+    "view": "360",
+    "parking": 10,
+    "source": "https://www.bayut.com/property/details-6657565.html",
+    "confidence": "medium",
+    "note": "level not stated. A Dubizzle listing for the same size shows 'floor 139' in a data field (search snippet, unconfirmed). Listing photos show an outdoor observation terrace directly below the windows."
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "full-floor office",
+    "area_sqft": 4527,
+    "view": "360",
+    "parking": 7,
+    "source": "https://www.bayut.com/property/details-4328186.html",
+    "confidence": "medium",
+    "note": "'very high floor', '555m'; level not stated"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "office, fitted",
+    "area_sqft": 6286,
+    "view": "360",
+    "source": "https://www.propertyfinder.ae/en/commercial-buy/dubai/offices-for-sale-downtown-dubai-burj-khalifa-area-burj-khalifa.html",
+    "confidence": "medium",
+    "note": "level not stated"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "office, shell and core",
+    "area_sqft": 5374,
+    "view": "360",
+    "source": "https://www.propertyfinder.ae/en/commercial-buy/dubai/offices-for-sale-downtown-dubai-burj-khalifa-area-burj-khalifa.html",
+    "confidence": "medium",
+    "note": "level not stated; also shown as 5,374.74 / 5,375"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "office, shell and core",
+    "area_sqft": 8445,
+    "view": null,
+    "source": "https://www.propertyfinder.ae/en/commercial-buy/dubai/offices-for-sale-downtown-dubai-burj-khalifa-area-burj-khalifa.html",
+    "confidence": "medium",
+    "note": "level not stated"
+   },
+   {
+    "unit": null,
+    "level": null,
+    "type": "office",
+    "area_sqft": 12706.04,
+    "view": null,
+    "source": "https://www.bayut.com/property/details-8580035.html",
+    "confidence": "low",
+    "note": "search snippet only; 'above level 100'; which listing URL carries the figure was not confirmed"
+   }
+  ],
+  "size_pattern_inference": "Plates shrink with height: ~11,200-11,350 sq ft (L114 band, 18 parking), ~8,800 (L128-134, 14 parking), ~6,000-6,300 (10 parking), ~5,375, ~4,527 (7 parking). Only L114 and L128-134 are tied to levels by a source.",
+  "amenities": [
+   {
+    "name": "Corporate Suites / Residential Lounge, lounge lobby",
+    "level": 123,
+    "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+    "confidence": "high"
+   },
+   {
+    "name": "Entrance lobby",
+    "level": "Concourse",
+    "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+    "confidence": "high"
+   }
+  ],
+  "sources": [
+   "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "https://property-mena.jll.com/en-ae/rent-office/office-for-rent-337751",
+   "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+   "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/pdf/82d721d3ee375a7213fcf484b984e87e.pdf",
+   "https://www.bayut.com/property/details-4563067.html",
+   "https://www.bayut.com/property/details-5940004.html",
+   "https://www.bayut.com/property/details-4328186.html",
+   "https://www.bayut.com/property/details-6002464.html",
+   "https://www.bayut.com/property/details-6657565.html",
+   "https://www.propertyfinder.ae/en/commercial-buy/dubai/offices-for-sale-downtown-dubai-burj-khalifa-area-burj-khalifa.html"
+  ],
+  "confidence": "medium"
+ },
+ "venues": [
+  {
+   "name": "The Lounge, Burj Khalifa",
+   "levels": "152-154",
+   "note": "opened 18 Feb 2019, 585 m; formerly the top three office floors per fact sheet wording (inference)",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "confidence": "medium",
+   "conflict": "Guinness article says 154th floor"
+  },
+  {
+   "name": "At the Top, Burj Khalifa SKY",
+   "levels": "148",
+   "note": "555 m, outdoor terrace, premium lounge",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "At the Top, Burj Khalifa",
+   "levels": "124-125",
+   "note": "outdoor deck on 124 (452 m)",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "Sky lobby / Corporate Suites & Residential Lounge / Library",
+   "levels": "123",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "At.mosphere (restaurant + lounge)",
+   "levels": "122",
+   "note": "over 210 guests; lounge 130 seats + private area 35; access via Armani Hotel / Corporate Suites entrance per visitor guide",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "Sky lobby 76",
+   "levels": "76 (official: 76-77)",
+   "note": "pool, gym, jacuzzi, recreation room",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "Sky lobby 43",
+   "levels": "43 (official: 43-44)",
+   "note": "pool, gym, jacuzzi, recreation room",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "Mechanical floors",
+   "levels": "17-18, 40-42, 73-75, 109-111, 136-138, 155, 160-163; 156-159 communication/broadcast",
+   "source": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+   "confidence": "medium"
+  },
+  {
+   "name": "Armani/SPA",
+   "levels": "3",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "The Residence lobby incl. Downtown Deli (gourmet/convenience store), 'World Voices' installation",
+   "levels": "lobby level not numbered in source",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high"
+  },
+  {
+   "name": "The Club (health club, 'annexure'; four-storey per Guinness; pools at Concourse and rooftop)",
+   "levels": "annex building, not tower floors",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "medium"
+  },
+  {
+   "name": "Burj Club",
+   "levels": null,
+   "note": "named only in a ticket-combo context; no level/location source found. Relationship to 'The Club' not confirmed.",
+   "source": "https://thebettervacation.com/dubai/floor-guide-burj-khalifa/",
+   "confidence": "low"
+  },
+  {
+   "name": "The Offices",
+   "levels": "separate annex building, not tower floors",
+   "note": "described as a connected 12-storey annex of prime office space (search snippet); Wikipedia mentions a 6-storey addition to the office annex. Not part of levels 112-154.",
+   "source": "https://daleeeel.com/en-ae/location/1957/burj-khalifa-dubai",
+   "confidence": "low"
+  },
+  {
+   "name": "The Annex, Burj Khalifa (events venue, unveiled 2015)",
+   "levels": "adjoining the tower",
+   "source": "https://www.zawya.com/en/press-release/emaar-unveils-avant-garde-the-annex-burj-khalifa-the-citys-most-prestigious-events-venue-nnmmuk76",
+   "confidence": "low"
+  },
+  {
+   "name": "Parking",
+   "levels": "B1-B2 (3,000 spaces)",
+   "source": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+   "confidence": "high",
+   "conflict": "Propsearch and visitor guides say three basement levels"
+  }
+ ],
+ "stacking_plan": {
+  "found": false,
+  "note": "No published stacking plan for Armani Residences, the hotel or Corporate Suites. Zone-level table only (fact sheet + Wikipedia)."
+ }
+}

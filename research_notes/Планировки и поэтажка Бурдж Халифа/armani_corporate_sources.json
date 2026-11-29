@@ -1,0 +1,375 @@
+[
+ {
+  "url": "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf",
+  "site": "dxboffplan.com (mirror of Emaar fact sheet)",
+  "title": "Fact Sheet - Burj Khalifa (15 pp)",
+  "content": "Official zone levels: Residence 19-37/43-72/76-108; Corporate Suites 37 floors 112-121 & 125-154; lounge+library L123; Armani Hotel 160 rooms concourse/ground/1-8/38-39; Armani Residences 144 suites L9-16; At.mosphere 122; spa L3; cigar club L1; pools; parking B1-B2.",
+  "zone": "all",
+  "direct_files": [
+   "https://dxboffplan.com/wp-content/uploads/2018/10/Burj-Khalifa-Fact-Sheet.pdf"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/dxboffplan_bk_fact_sheet.pdf"
+ },
+ {
+  "url": "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+  "site": "burjkhalifa.ae",
+  "title": "FACT SHEET (official original)",
+  "content": "Same fact sheet; HTTP 403 to curl and WebFetch. Wayback snapshot 20240813022138 exists but archive.org is blocked here.",
+  "zone": "all",
+  "direct_files": [
+   "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf"
+  ],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.burjkhalifa.ae/en/the-tower",
+  "site": "burjkhalifa.ae",
+  "title": "The Tower (level list)",
+  "content": "Official level-by-level page; HTTP 403. Wayback snapshot 20250907185522 exists, not reachable.",
+  "zone": "all",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "site": "wikipedia.org",
+  "title": "Burj Khalifa",
+  "content": "Floor table for every level band incl. corporate suites 112-121/126-135/139-147/149-151, The Lounge 152-154, mechanical floors.",
+  "zone": "all",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bayut.com/floorplans/dubai/downtown-dubai/armani-hotel-and-residences/",
+  "site": "bayut.com",
+  "title": "Floor plans - Armani Hotel and Residences",
+  "content": "18 layouts Suite 01..018: 12 x 1BR/2BA, 6 x 2BR/3BA, 2D+3D images, no areas.",
+  "zone": "armani_residences",
+  "direct_files": [
+   "https://images.bayut.com/thumbnails/73167986-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167984-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167982-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167966-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167980-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167964-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167962-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167978-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167960-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167976-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167958-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167956-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167974-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167954-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167952-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167972-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167970-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167968-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167987-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167985-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167983-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167967-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167981-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167965-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167963-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167979-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167961-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167977-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167959-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167957-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167975-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167955-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167953-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167973-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167971-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/73167969-800x600.jpeg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_armani_fp_731679NN.jpg (36 files, ids 73167952-73167987)"
+ },
+ {
+  "url": "https://www.bayut.com/floorplans/details-51817.html",
+  "site": "bayut.com",
+  "title": "Unit 17 FLOOR 9-16 floor plan (Burj Khalifa)",
+  "content": "1BR/2BA plan explicitly labelled for floors 9-16; 3D image.",
+  "zone": "armani_residences",
+  "direct_files": [
+   "https://images.bayut.com/thumbnails/793004520-800x600.jpeg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_bk_unit17_f9-16_793004520.jpg"
+ },
+ {
+  "url": "https://www.bayut.com/buildings/armani-residence",
+  "site": "bayut.com",
+  "title": "Armani Residence building guide",
+  "content": "Floors 9-16; 1BR 986-1,263 sq ft; 2BR 1,926-2,237 sq ft; furnished; no pets.",
+  "zone": "armani_residences",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bayut.com/property/details-5284693.html",
+  "site": "bayut.com",
+  "title": "Armani Signature 1-BR, Dubai Fountains View",
+  "content": "1BR, 1,051 sq ft, fountain view; no unit number.",
+  "zone": "armani_residences",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.armanihotels.com/wp-content/uploads/2021/11/Armani-Residences-Brochure.pdf",
+  "site": "armanihotels.com",
+  "title": "Armani Residences Brochure (PDF)",
+  "content": "Official brochure; URL now redirects to /en/press-news (HTML). Wayback snapshot 20240626191211 exists, not reachable.",
+  "zone": "armani_residences",
+  "direct_files": [
+   "https://www.armanihotels.com/wp-content/uploads/2021/11/Armani-Residences-Brochure.pdf"
+  ],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.armanihotels.com/wp-content/uploads/2021/11/Armani-Hotel-Dubai-Fact-Sheet.pdf",
+  "site": "armanihotels.com",
+  "title": "Armani Hotel Dubai Fact Sheet (PDF)",
+  "content": "404. Search snippet only: 24 Deluxe Rooms, 3 Ambassador Suites with Balcony, 5 Signature Suites, 1 Dubai Suite; seven restaurants.",
+  "zone": "armani_hotel",
+  "direct_files": [
+   "https://www.armanihotels.com/wp-content/uploads/2021/11/Armani-Hotel-Dubai-Fact-Sheet.pdf"
+  ],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/rooms-and-suites",
+  "site": "armanihotels.com",
+  "title": "Rooms and Suites",
+  "content": "11 categories with official sizes 45-390 sqm; no floors or counts.",
+  "zone": "armani_hotel",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.armanihotels.com/en/hotels/armani-hotel-dubai/dine",
+  "site": "armanihotels.com",
+  "title": "Dine",
+  "content": "Current venues: Armani/Ristorante, Mediterraneo, Amal, Lobby, Twilight Bar; no levels.",
+  "zone": "armani_hotel",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.emaar.com/en/armani-hotel-dubai",
+  "site": "emaar.com",
+  "title": "Armani Hotel Dubai",
+  "content": "'Spans eleven floors'; lists Ristorante, Hashi, Amal, Mediterraneo, Deli, Lounge, SPA.",
+  "zone": "armani_hotel",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://elitetraveler.com/travel/destination-guides/top-100-suites-2020/armani-dubai-suite-armani-hotel-dubai",
+  "site": "elitetraveler.com",
+  "title": "Armani Dubai Suite",
+  "content": "4,198 sq ft, two bedrooms (search snippet).",
+  "zone": "armani_hotel",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://property-mena.jll.com/en-ae/rent-office/office-for-rent-337751",
+  "site": "property-mena.jll.com",
+  "title": "Office to let, Burj Khalifa 130th floor",
+  "content": "8,800 sq ft shell and core, ~14 parking, AED 320-350/sq ft, service charge AED 75/sq ft; links Emaar floor plan and PDF.",
+  "zone": "corporate_suites",
+  "direct_files": [
+   "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+   "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/pdf/82d721d3ee375a7213fcf484b984e87e.pdf"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/jll_337751_lvl128to134.jpg ; /tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/jll_337751_brochure.pdf"
+ },
+ {
+  "url": "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg",
+  "site": "res.cloudinary.com (JLL)",
+  "title": "Emaar Corporate Suites plan, Level 128 to 134",
+  "content": "Drawing text: 'Level 128 to 134 Corporate Suites Total area: 8,807 Sqft'; 22-item legend; shell & core spec; triangular core with 3 passenger lifts + 2 service lifts, three terraces.",
+  "zone": "corporate_suites",
+  "direct_files": [
+   "https://res.cloudinary.com/global-demand-gen-prod/image/upload/t_main/olm-global/properties/ae/337751/floorplans/lvl128to-134.jpg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/jll_337751_lvl128to134.jpg"
+ },
+ {
+  "url": "https://www.bayut.com/property/details-4563067.html",
+  "site": "bayut.com",
+  "title": "Luxury Fitted and Furnished - Level 114",
+  "content": "Full floor 11,187.15 sq ft, L114, 18 parking; 37 floors; L123 lounge lobby.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bayut.com/property/details-5940004.html",
+  "site": "bayut.com",
+  "title": "Full Floor Corporate Suites, 3 years payment plan",
+  "content": "8,445 sq ft, level '128 to 134', shell and core, copies the Emaar legend text. 8 photos (no plan).",
+  "zone": "corporate_suites",
+  "direct_files": [
+   "https://images.bayut.com/thumbnails/211869847-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869848-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869849-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869850-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869851-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869852-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869853-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/211869854-800x600.jpeg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_5940004_2118698NN.jpg"
+ },
+ {
+  "url": "https://www.bayut.com/property/details-4328186.html",
+  "site": "bayut.com",
+  "title": "Highest Office Available on Earth",
+  "content": "4,527 sq ft full floor, '555m', 7 parking, level not stated.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bayut.com/property/details-6002464.html",
+  "site": "bayut.com",
+  "title": "Largest Floor, Customizable",
+  "content": "11,354 sq ft full floor, 18 parking, level not stated.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bayut.com/property/details-6657565.html",
+  "site": "bayut.com",
+  "title": "On top of the World, Full Floor",
+  "content": "6,073 sq ft full floor, 10 parking, level not stated; 16 photos of shell floor.",
+  "zone": "corporate_suites",
+  "direct_files": [
+   "https://images.bayut.com/thumbnails/316216185-800x600.jpeg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/bayut_6657565_*.jpg"
+ },
+ {
+  "url": "https://dubai.dubizzle.com/property-for-sale/commercial/office/2025/8/15/burj-khalifa-corporate-suite-shell-and--2-411071/",
+  "site": "dubizzle.com",
+  "title": "Burj Khalifa Corporate Suite, Shell and Core",
+  "content": "6,073 sq ft, 10 parking, AED 51M; floor not stated in fetched page.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.propertyfinder.ae/en/commercial-buy/dubai/offices-for-sale-downtown-dubai-burj-khalifa-area-burj-khalifa.html",
+  "site": "propertyfinder.ae",
+  "title": "Offices for sale in Burj Khalifa",
+  "content": "9 listings: 6,073 / 5,374-5,375 / 6,286 / 8,445 sq ft; no levels or unit numbers.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://propsearch.ae/dubai/burj-khalifa",
+  "site": "propsearch.ae",
+  "title": "Burj Khalifa building guide",
+  "content": "167 storeys +3 basements (their count); timeline incl. Armani Hotel closure Apr 2026; 6,073 sq ft 'world's highest office' listed Feb 2025. No floor plans on page. /dubai/armani-residences returns 404.",
+  "zone": "all",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans_armani_corp/propsearch_bk.html"
+ },
+ {
+  "url": "https://thebettervacation.com/dubai/floor-guide-burj-khalifa/",
+  "site": "thebettervacation.com",
+  "title": "Burj Khalifa floor guide",
+  "content": "Secondary floor table; sky lobby notes; Burj Club combo ticket.",
+  "zone": "venues",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999",
+  "site": "guinnessworldrecords.com",
+  "title": "What it's like to live inside the world's tallest building",
+  "content": "Library L123, pools L43/L76/The Club rooftop, The Club four-storey with two gyms, cigar lounge '13th floor', The Lounge 154.",
+  "zone": "venues",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://daleeeel.com/en-ae/location/1957/burj-khalifa-dubai",
+  "site": "daleeeel.com",
+  "title": "Burj Khalifa",
+  "content": "Search snippet: 'The Offices, a 12-storey annex of prime office space'.",
+  "zone": "venues",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.zawya.com/en/press-release/emaar-unveils-avant-garde-the-annex-burj-khalifa-the-citys-most-prestigious-events-venue-nnmmuk76",
+  "site": "zawya.com",
+  "title": "Emaar unveils The Annex, Burj Khalifa (2015)",
+  "content": "Events venue adjoining the tower (search snippet).",
+  "zone": "venues",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://famproperties.com/downtown-dubai/armani-residences",
+  "site": "famproperties.com",
+  "title": "Armani Residences",
+  "content": "HTTP 503 to curl; not read.",
+  "zone": "armani_residences",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.commercialproperty.ae/dubai/office-for-sale/downtown-dubai/burj-khalifa/cp0097",
+  "site": "commercialproperty.ae",
+  "title": "Burj Khalifa office for sale",
+  "content": "HTTP 503; snippet says corporate suites between floors 111 and 154.",
+  "zone": "corporate_suites",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.alabbargroup.com/?p=6282",
+  "site": "alabbargroup.com",
+  "title": "Burj Khalifa - Podium & Office Annex Developments",
+  "content": "HTTP 403; contractor page on podium and office annex.",
+  "zone": "venues",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ }
+]

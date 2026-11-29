@@ -89,6 +89,34 @@ for n, sec in ev:
             b = facing(u, start, d); ok = inrange(b, SECT[sec][1], SECT[sec][2])
             c = fit[z]["%s%s" % (WN[start], "+" if d == 1 else "-")]; c[1] += 1; c[0] += ok
             if not ok: c[2].append(n)
+# --- объявления без номера: сторона по фото + возможные квартиры по площади
+mk = {}
+for fn in glob.glob(os.path.join(RN, "listings", "market_cards.json")): mk = {c["id"]: c for c in json.load(open(fn, encoding="utf-8"))}
+sqft_idx = collections.defaultdict(list)
+for u in D["units"]:
+    if u["kind"] == "flat": sqft_idx[u["sqft"]].append(u)
+mev, seen = [], set()
+for fn in sorted(glob.glob(os.path.join(RN, "listings", "mresult*.json"))):
+    for r in json.load(open(fn, encoding="utf-8")):
+        sec = r.get("photo_sector")
+        if sec not in SECT or r.get("photo_confidence") not in ("high", "medium") or r["id"] not in mk: continue
+        sq = round(mk[r["id"]]["size_sqft"] if "size_sqft" in mk[r["id"]] else mk[r["id"]]["sqft"])
+        cands = [u for k in (sq - 1, sq, sq + 1) for u in sqft_idx.get(k, [])]
+        if not cands: continue
+        key = (sq, sec, tuple(sorted(set(u["p"] for u in cands))))
+        if key in seen: continue          # одна и та же квартира у нескольких брокеров считается один раз
+        seen.add(key); mev.append((r["id"], sec, cands, r.get("floor_number")))
+mfit = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
+for mid, sec, cands, fl in mev:
+    byz = collections.defaultdict(list)
+    for u in cands: byz[zone(u["f"])].append(u)
+    for z, us in byz.items():
+        if len(us) > 60: continue
+        for start in range(3):
+            c = mfit[z]["%s+" % WN[start]]; c[1] += 1
+            c[0] += any(inrange(facing(u, start, 1), SECT[sec][1], SECT[sec][2]) for u in us)
+for z in sorted(mfit, key=lambda z: int(z.split("-")[0])):
+    print("market", z, {k: "%d/%d" % tuple(v) for k, v in sorted(mfit[z].items(), key=lambda kv: -kv[1][0])})
 out = {"sectors": {k: {"what": v[0], "from": v[1], "to": v[2]} for k, v in SECT.items()},
        "evidence": [{"unit": n, "sector": s} for n, s in sorted(ev, key=lambda e: int(e[0]))], "zones": {}}
 for z in sorted(fit, key=lambda z: int(z.split("-")[0])):
@@ -97,4 +125,6 @@ for z in sorted(fit, key=lambda z: int(z.split("-")[0])):
     out["zones"][z] = {"n": best[1][1], "best": best[0], "best_ok": best[1][0], "best_miss": best[1][2],
                        "all": {k: v[0] for k, v in rows}}
     print(z, "n=%d" % best[1][1], {k: v[0] for k, v in rows}, "miss(best):", best[1][2])
+out["market"] = {z: {k: v for k, v in d.items()} for z, d in mfit.items()}
+out["market_n"] = len(mev)
 json.dump(out, open(os.path.join(RN, "listings", "view_fit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

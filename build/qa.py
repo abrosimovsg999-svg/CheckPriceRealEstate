@@ -116,6 +116,16 @@ ok_fit = all(zs[z["id"]]["best"] == "ESW"[z["start"]] + "+" for z in D["meta"]["
 check("Раскладка по крыльям соответствует лучшему варианту по фото из окон", ok_fit,
       "; ".join("ур. %s: %d из %d" % (k, v["best_ok"], v["n"]) for k, v in zs.items()) + " (зона 76–107 подтверждена слабо)")
 
+# 8b. Рынок: все объявления привязаны к реестру по площади
+mk = D.get("market", [])
+bad = [m["id"] for m in mk if m["n"] == 0]
+check("Рынок: объявления порталов по башне сопоставлены с реестром по площади", len(mk) > 600 and not bad,
+      "%d объявлений (%d продажа, %d аренда); у каждого есть кандидаты в реестре; %d с просмотренными фото" % (
+          len(mk), sum(1 for m in mk if m["deal"] == "sale"), sum(1 for m in mk if m["deal"] == "rent"), sum(1 for m in mk if m.get("d"))))
+mf = (vf.get("market") or {})
+check("Раскладка проверена независимо по объявлениям без номера", all(mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 0])[0] * 2 > mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 1])[1] for z in D["meta"]["layout_zones"] if mf.get(z["id"], {}).get("ESW"[z["start"]] + "+", [0, 0])[1] >= 5),
+      "; ".join("ур. %s: %d из %d" % (k, v["ESW"[next(z for z in D["meta"]["layout_zones"] if z["id"] == k)["start"]] + "+"][0], v["ESW"[next(z for z in D["meta"]["layout_zones"] if z["id"] == k)["start"]] + "+"][1]) for k, v in mf.items() if k in [z["id"] for z in D["meta"]["layout_zones"]]))
+
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""
 for fn in glob.glob(os.path.join(ROOT, "site", "*")):

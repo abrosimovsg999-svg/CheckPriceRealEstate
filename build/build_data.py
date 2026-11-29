@@ -322,7 +322,7 @@ def main():
                 {"id": "9-16", "from": 0, "to": 18, "start": 0, "fixed": True, "basis": "key plan Emaar с номерами сьютов и стрелкой севера"},
                 {"id": "19-37", "from": 19, "to": 42, "start": 2, "basis": "фото из окон в объявлениях + группы площадей в реестре DLD"},
                 {"id": "43-72", "from": 43, "to": 75, "start": 1, "basis": "фото из окон в объявлениях"},
-                {"id": "76-107", "from": 76, "to": 163, "start": 1, "basis": "по аналогии с зоной 43–72; своих фото почти нет"},
+                {"id": "76-107", "from": 76, "to": 163, "start": 1, "basis": "фото из объявлений без номера квартиры (по площади и стояку), своих объявлений с номером почти нет"},
             ],
             "service_charges": [{"group": c["property_group"], "usage": c["usage"], "year": c["year"], "aed_sqft": c["total_aed_per_sqft"]}
                                 for c in charges],

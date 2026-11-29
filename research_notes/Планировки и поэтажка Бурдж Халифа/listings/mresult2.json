@@ -1,0 +1,831 @@
+[
+ {
+  "id": "m022",
+  "url": "https://www.bayut.com/property/details-12252923.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Brand New | Sophisticated Interiors | Vacant",
+  "deal": "rent",
+  "bedrooms": "1",
+  "size_sqft": 1011,
+  "price_aed": 300000,
+  "view_phrases": [
+   "stunning views",
+   "Floor to ceiling windows"
+  ],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Furnished (property info field)",
+  "occupancy": "Vacant (title)",
+  "floor_plan_url": "https://images.bayut.com/thumbnails/94341519-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. Shows 1-bed wedge-shaped unit with curved glazed facade.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/785180268-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/785180357-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/785180358-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1 (view shot from low floor, tower fin at left edge): arrival roundabout and landscaped drop-off directly below; Address Sky View twin towers with sky bridge centre; Boulevard Plaza tower with \"noon\" sign and second Boulevard Plaza tower with EMAAR sign right; tall lattice-facade tower left; Sheikh Zayed Road towers in haze. Photo 3: window shows mid-rise towers, not identifiable.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m048",
+  "url": "https://www.bayut.com/property/details-12434351.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Fountain Views | High Floor | Vacant",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 1968,
+  "price_aed": 279988,
+  "view_phrases": [
+   "Fountain Views"
+  ],
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Furnished (property info field)",
+  "occupancy": "Vacant (title)",
+  "floor_plan_url": "https://images.bayut.com/thumbnails/601421922-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. 2-bed type.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/788183830-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/788183831-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/788183832-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1 taken through the unit window (window frame and sill visible), looking steeply down: Dubai Fountain basin / Burj lake with fountain rings, Souk Al Bahar, Address Downtown tower, Dubai Mall roof, Old Town behind.",
+  "photo_sector": "FOUNT",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m100",
+  "url": "https://www.bayut.com/property/details-17000242.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "LUXURY 2 BR + MAIDS | FURNISHED | BURJ KHALIFA",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 2038,
+  "price_aed": 330000,
+  "view_phrases": [],
+  "floor_phrases": [
+   "Floor: 13",
+   "Total Floors: 75"
+  ],
+  "floor_number": 13,
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/875963397-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/875963398-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/875963399-800x600.jpeg"
+  ],
+  "photo_view_observation": "Interior shots only (living room, bedroom); no window view visible. Same furniture/interior as m127 and m578 (apparently the same unit). CAUTION: stated \"Floor: 13\" conflicts with candidate floors 65-72 for this size - likely unreliable portal field.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m127",
+  "url": "https://www.bayut.com/property/details-17267038.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "LUXURY | 2BR+M | Furnished | Burj Khalifa Downtown",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 2038,
+  "price_aed": 329999,
+  "view_phrases": [],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": "Vacant and ready to move in",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/881273043-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/881273044-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/881273045-800x600.jpeg"
+  ],
+  "photo_view_observation": "Interior shots only; no window view visible. Same interior as m100 and m578.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m145",
+  "url": "https://www.bayut.com/property/details-16597907.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Burj Khalifa Living | Fountain Views | Maids room",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 1968,
+  "price_aed": 310000,
+  "view_phrases": [
+   "Fountain Views",
+   "breathtaking views of the Dubai Fountain",
+   "Stunning Dubai Fountain views"
+  ],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": "https://images.bayut.com/thumbnails/601428844-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. 2-bed type with round column in living area.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/868034636-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/868034637-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/868034638-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1 (view shot from high floor, tower edge at left, no window frame): Dubai Fountain basin with fountain rings, Souk Al Bahar / Palace hotel island, Address Downtown, Dubai Mall roof, Old Town, Burj lake arm at right. Photo 2: living-room window shows only distant towers. Same interior (grey sofa, swag curtains) as m223.",
+  "photo_sector": "FOUNT",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m175",
+  "url": "https://www.bayut.com/property/details-15600365.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Unique Living Experience | Very High Floor",
+  "deal": "rent",
+  "bedrooms": "4 + study",
+  "size_sqft": 4278,
+  "price_aed": 670000,
+  "view_phrases": [
+   "With floor-to-ceiling windows, the apartment overlooks Downtown, the Fountains and the Coastline.",
+   "Panoramic Views",
+   "Floor to Ceiling Windows"
+  ],
+  "floor_phrases": [
+   "Very High Floor",
+   "Located above the 100th floor, this residence offers a perspective of Dubai that very few people get to experience."
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/847526515-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/847526516-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/847526568-800x600.jpeg"
+  ],
+  "photo_view_observation": "Empty unit with long curved glazing; an outdoor setback terrace/ledge with brown-tiled parapet is visible outside the windows. Beyond it only hazy flat horizon and one distant tower with crane; no identifiable landmark. Same photos as m536.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m223",
+  "url": "https://www.bayut.com/property/details-17049406.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Fully Furnished | Fountain View | High Floor",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 1968,
+  "price_aed": 310000,
+  "view_phrases": [
+   "Fountain View",
+   "offering stunning views of Dubai Fountains",
+   "Stunning views of Dubai Fountains"
+  ],
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": "https://images.bayut.com/thumbnails/601462225-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. 2-bed type with round column in living area.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/876937256-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/876937257-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/876937258-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1 taken through window (frame/glass edge at right), looking down: full Dubai Fountain basin with fountain rings, Souk Al Bahar / Palace island, Address Downtown, Dubai Mall roof, Old Town, Burj Park lawn at right edge. Same interior as m145.",
+  "photo_sector": "FOUNT",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m266",
+  "url": "https://www.bayut.com/property/details-15531752.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Luxury Living | Custom Built | Fully Upgraded",
+  "deal": "sale",
+  "bedrooms": "4",
+  "size_sqft": 3941,
+  "price_aed": 26500000,
+  "view_phrases": [
+   "View: DIFC/Sea",
+   "Sea/Water view",
+   "View of Landmark"
+  ],
+  "floor_phrases": [
+   "Mid Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/881275007-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/881275008-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/881275009-800x600.jpeg"
+  ],
+  "photo_view_observation": "Fully renovated interior. Windows show tall residential towers at similar height, incl. a lattice-facade tower at right of photo 3; not identifiable on these three photos alone. Same interior (red-marble kitchen island) as m362, whose photo shows the view clearly - see m362.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m286",
+  "url": "https://www.bayut.com/property/details-17074059.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "ULTRA-HIGH FLOOR | PENTHOUSE | VACANT NOW",
+  "deal": "sale",
+  "bedrooms": "4",
+  "size_sqft": 4493,
+  "price_aed": 35000000,
+  "view_phrases": [
+   "Fountain View and Sea View"
+  ],
+  "floor_phrases": [
+   "ULTRA-HIGH FLOOR",
+   "Ultra-High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished (field); description says \"Fully Equipped\"",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/877403157-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877403158-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/877403159-800x600.jpeg"
+  ],
+  "photo_view_observation": "Renovated interior with long glazing; windows show only hazy distant skyline far below, no identifiable landmark.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m303",
+  "url": "https://www.bayut.com/property/details-16703372.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Largest Layout | Maid's | Sea View | Exclusive",
+  "deal": "sale",
+  "bedrooms": "2 + maid",
+  "size_sqft": 2203,
+  "price_aed": 7700000,
+  "view_phrases": [
+   "Sea View",
+   "breathtaking sea view and downtown"
+  ],
+  "floor_phrases": [
+   "Situated on a high floor",
+   "High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant soon",
+  "floor_plan_url": "https://images.bayut.com/thumbnails/601466209-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. 2-bed type, two entrances marked.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/870059316-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/870059322-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/870059318-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 2 (through glass, reflection visible): Address Sky View twin towers with sky bridge at right, large lattice-facade tower centre, pointed-top tower and Sheikh Zayed Road with interchange behind, low-rise Jumeirah/Satwa and sea/coastline on horizon. Photo 3: living-room window shows the same lattice tower, Sky View towers and Sheikh Zayed Road tower row. Photo 1: Sheikh Zayed Road tower row through curved corner glazing.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m324",
+  "url": "https://www.bayut.com/property/details-10949558.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Unobstructed Layout | Spacious | Vacant Unit",
+  "deal": "sale",
+  "bedrooms": "2",
+  "size_sqft": 2038,
+  "price_aed": 7499999,
+  "view_phrases": [
+   "Sea View",
+   "gorgeous views",
+   "Floor to Ceiling Window"
+  ],
+  "floor_phrases": [
+   "Mid Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished (property info); features list says Furnished",
+  "occupancy": "Vacant (title)",
+  "floor_plan_url": "https://images.bayut.com/thumbnails/601455064-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. 2-bed type, two entrances marked.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/838140813-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/838140814-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/838140815-800x600.jpeg"
+  ],
+  "photo_view_observation": "Renovated empty unit. Photo 1 window: EMAAR rooftop sign roughly at eye level at left, pointed-top tower (Sheikh Zayed Road side) centre, lattice-facade tower right. Photo 2/3 bedroom windows: tall towers incl. one under construction with cranes and an EMAAR-signed lattice tower. NOTE: the lattice-facade tower with rooftop EMAAR sign is taken to be Burj Vista (Opera District tower nearest the Address Sky View); neither the Dubai Opera building/Burj Park nor Address Sky View/Boulevard Plaza is visible, so this is the OPERA/BLVD boundary (roughly west) - classified OPERA only because Burj Vista is an Opera District tower.",
+  "photo_sector": "OPERA",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m346",
+  "url": "https://www.bayut.com/property/details-16594180.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "High-Floor | 2BR + Maid | Fountain View",
+  "deal": "sale",
+  "bedrooms": "2 + maid",
+  "size_sqft": 1968,
+  "price_aed": 5500000,
+  "view_phrases": [
+   "Fountain View",
+   "offering breathtaking panoramic views of the Dubai Fountain and Downtown skyline",
+   "Fountain & Downtown Panoramic Views",
+   "iconic city views"
+  ],
+  "floor_phrases": [
+   "High-Floor",
+   "one of the highest floors of the iconic Burj Khalifa",
+   "Above 80th Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/867966940-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/867966941-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/867966942-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1: fisheye aerial of Dubai Fountain basin, Souk Al Bahar, Address Downtown, Dubai Mall (older image - several towers still under construction; may be a stock shot). Photo 2: empty room, through the 3-panel window the Address Downtown tower is visible in haze well below eye level.",
+  "photo_sector": "FOUNT",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m362",
+  "url": "https://www.bayut.com/property/details-16455751.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Fully Renovated | Furnished | Vacant",
+  "deal": "sale",
+  "bedrooms": "4 + maid",
+  "size_sqft": 3941,
+  "price_aed": 28000000,
+  "view_phrases": [],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/865289886-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/865289887-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/865289888-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 2, curved living-room glazing: lattice-facade towers filling the windows with a rooftop \"EMAAR\" sign roughly at eye level, pointed-top tower (Sheikh Zayed Road side) between them. Photo 3 bedroom window: tall towers, not identifiable. Same interior as m266. NOTE: the lattice-facade tower with rooftop EMAAR sign is taken to be Burj Vista (Opera District tower nearest the Address Sky View); neither the Dubai Opera building/Burj Park nor Address Sky View/Boulevard Plaza is visible, so this is the OPERA/BLVD boundary (roughly west) - classified OPERA only because Burj Vista is an Opera District tower.",
+  "photo_sector": "OPERA",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m404",
+  "url": "https://www.bayut.com/property/details-15790853.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Luxury Furnished Studio | Burj Khalifa | Vacant",
+  "deal": "sale",
+  "bedrooms": "Studio",
+  "size_sqft": 548,
+  "price_aed": 3000000,
+  "view_phrases": [
+   "a peaceful community view",
+   "View: Community View"
+  ],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Fully furnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": "https://images.bayut.com/thumbnails/600736378-600x450.jpeg",
+  "floor_plan_notes": "Bayut generic 3D isometric furnished render of the unit type (bayut watermark, \"ENTRANCE\" arrow only). No label, no area, no key plan / position marker, no compass. Narrow rectangular studio with glazing on the short end.",
+  "photo_urls": [
+   "https://images.bayut.com/thumbnails/858573136-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/858573144-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/858573148-800x600.jpeg"
+  ],
+  "photo_view_observation": "Photo 1 (view shot from low/mid floor): arrival roundabout and landscaped loop below, lattice tower with EMAAR sign left, Address Sky View twin towers with sky bridge, Boulevard Plaza tower with \"noon\" sign, second Boulevard Plaza tower, Address Boulevard at right. Photo 3: studio window shows the two curved Boulevard Plaza towers and Sheikh Zayed Road skyline. Same unit as m701.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m450",
+  "url": "https://www.propertyfinder.ae/en/plp/rent/apartment-for-rent-dubai-downtown-dubai-burj-khalifa-178253141.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Signature High Floor | Biggest Layout | Fountain View",
+  "deal": "rent",
+  "bedrooms": "2 + maid",
+  "size_sqft": 1868,
+  "price_aed": 480000,
+  "view_phrases": [
+   "Fountain View",
+   "Residents enjoy breathtaking skyline views, direct access to Dubai Mall, close proximity to Dubai Opera, ..."
+  ],
+  "floor_phrases": [
+   "Signature High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Fully furnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/PRQES7SFMAMJ80Y2BGNB1PVF64/ad1227e1-aa31-43ce-acf8-daac27cd99d7/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/PRQES7SFMAMJ80Y2BGNB1PVF64/a01eb81d-3458-41ee-a435-c4af0ad4639e/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/PRQES7SFMAMJ80Y2BGNB1PVF64/83a6968c-cbd5-4ac8-9c9f-3bf4063768ea/1312x894.webp"
+  ],
+  "photo_view_observation": "Corner living room with flat + curved glazing. Windows show a very high, far horizon: flat sandy/low-rise land, a water body with a distant tower cluster at left, tower tops far below at right. No fountain basin, Opera, Sky View or coastline identifiable in these photos (does not confirm the titled \"Fountain View\").",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m487",
+  "url": "https://www.propertyfinder.ae/en/plp/rent/apartment-for-rent-dubai-downtown-dubai-burj-khalifa-175580132.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "2BR Fountain View | Downtown Dubai | 2 Parking",
+  "deal": "rent",
+  "bedrooms": "2",
+  "size_sqft": 1868,
+  "price_aed": 330000,
+  "view_phrases": [
+   "Fountain View",
+   "a fountain view",
+   "Fountain view",
+   "View of Water",
+   "View of Landmark"
+  ],
+  "floor_phrases": [
+   "this high-floor residence offers",
+   "High-floor apartment"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant and ready to move in",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/H025V1F03Y0CJ1EFDGPR57P2B4/4c56ac6e-9d9f-4174-b4dc-bef7cd176110/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/H025V1F03Y0CJ1EFDGPR57P2B4/0fd455f5-f05b-4d8b-a203-8384a924df02/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/H025V1F03Y0CJ1EFDGPR57P2B4/4dba4c21-113a-4b4d-9dc0-9c24d2e5e601/1312x894.webp"
+  ],
+  "photo_view_observation": "Photo 1: downward aerial of Dubai Fountain basin, Souk Al Bahar, Address Downtown, Dubai Mall, Burj Park lawn - no window frame, cannot be tied to the unit (could be generic). Photo 2: empty corner living room; through the windows only a hazy flat horizon with sandy land, distant water/tower cluster and a tower under construction - same kind of outlook as m450; fountain not visible from the room shot. Not classified.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m536",
+  "url": "https://www.propertyfinder.ae/en/plp/rent/penthouse-for-rent-dubai-downtown-dubai-burj-khalifa-169279426.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Unique Living Experience | Very High Floor",
+  "deal": "rent",
+  "bedrooms": "4 + study",
+  "size_sqft": 4278,
+  "price_aed": 670000,
+  "view_phrases": [
+   "With floor-to-ceiling windows, the apartment overlooks Downtown, the Fountains and the Coastline.",
+   "Panoramic Views",
+   "Floor to Ceiling Windows",
+   "View of Landmark"
+  ],
+  "floor_phrases": [
+   "Very High Floor",
+   "Located above the 100th floor, this residence offers a perspective of Dubai that very few people get to experience."
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/ZRJ9B2H0CTSBXSSC2XPN8BSJ9W/d4900167-5935-4574-a962-960589a480d3/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/ZRJ9B2H0CTSBXSSC2XPN8BSJ9W/5780934f-93fe-47c5-9b21-e21217f0561d/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/ZRJ9B2H0CTSBXSSC2XPN8BSJ9W/ec50b4e2-0ed5-4f92-8176-626865ce6a9a/1312x894.webp"
+  ],
+  "photo_view_observation": "Same photos as m175 (same listing on the other portal): empty unit, setback terrace/ledge outside the curved glazing, hazy horizon, no identifiable landmark.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m563",
+  "url": "https://www.propertyfinder.ae/en/plp/rent/apartment-for-rent-dubai-downtown-dubai-burj-khalifa-158684976.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Huge Layout | Dubai Opera View | Fully Furnished",
+  "deal": "rent",
+  "bedrooms": "1",
+  "size_sqft": 1378,
+  "price_aed": 190000,
+  "view_phrases": [
+   "Dubai Opera view",
+   "impressive views across Dubai Opera"
+  ],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/H45RFSQ4EYX2TQZ0BSPVWRK4QR/edad33e6-48a4-44b6-9538-32a54dcac965/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/H45RFSQ4EYX2TQZ0BSPVWRK4QR/bb85078e-c0ce-4be1-ba41-58b42bd8356e/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/H45RFSQ4EYX2TQZ0BSPVWRK4QR/f7f74e22-a0ea-48ec-a7b2-350995cea0ee/1312x894.webp"
+  ],
+  "photo_view_observation": "Photo 2: living-room window shows a dark lattice-facade tower at left filling the pane and a pointed-top tower (Sheikh Zayed Road side) to the right. Dubai Opera building itself not visible in the photos. NOTE: the lattice-facade tower with rooftop EMAAR sign is taken to be Burj Vista (Opera District tower nearest the Address Sky View); neither the Dubai Opera building/Burj Park nor Address Sky View/Boulevard Plaza is visible, so this is the OPERA/BLVD boundary (roughly west) - classified OPERA only because Burj Vista is an Opera District tower.",
+  "photo_sector": "OPERA",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m578",
+  "url": "https://www.propertyfinder.ae/en/plp/rent/apartment-for-rent-dubai-downtown-dubai-burj-khalifa-178276498.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Fully Furnished | High Floor | Best Location",
+  "deal": "rent",
+  "bedrooms": "2",
+  "size_sqft": 2038,
+  "price_aed": 300000,
+  "view_phrases": [],
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/1SMK0X0RKK98V1QK9RKQXHPBS4/0d72f46f-4490-426d-8bd0-449e4d889ba5/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/1SMK0X0RKK98V1QK9RKQXHPBS4/af5a936c-933d-42c0-8bf0-e1c580f3ed3a/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/1SMK0X0RKK98V1QK9RKQXHPBS4/7afbe1e2-525b-4bbf-b024-d5cd7be086ce/1312x894.webp"
+  ],
+  "photo_view_observation": "Photos 1-2 interior only, same unit as m100/m127. Photo 3 bedroom with window showing generic towers - image looks retouched/staged and differs in style; not usable.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ },
+ {
+  "id": "m616",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-161399595.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "High Floor - Sunset + Sea View - with Maids",
+  "deal": "sale",
+  "bedrooms": "2 + maid",
+  "size_sqft": 2038,
+  "price_aed": 5900000,
+  "view_phrases": [
+   "Sunset + Sea View",
+   "Full sea & sunset view",
+   "View of Water"
+  ],
+  "floor_phrases": [
+   "High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant on transfer",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/WYCA5N21ZV43WNDK2SXGBAT8H4/e0a99b03-74c2-4034-be2a-7c0699418aaa/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/WYCA5N21ZV43WNDK2SXGBAT8H4/c1955b55-4213-4e5b-b80e-8a0490196fb3/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/WYCA5N21ZV43WNDK2SXGBAT8H4/eb3ff68c-39b4-495d-8320-fef840a1f96a/1312x894.webp"
+  ],
+  "photo_view_observation": "Photos 1-2, living-room window: pointed-top tower (Sheikh Zayed Road side) at left, tower top with \"EMAAR\" rooftop sign roughly at eye level beside it (crane on a taller tower behind), second EMAAR sign on a lower roof at bottom left; hazy low-rise beyond. NOTE: the lattice-facade tower with rooftop EMAAR sign is taken to be Burj Vista (Opera District tower nearest the Address Sky View); neither the Dubai Opera building/Burj Park nor Address Sky View/Boulevard Plaza is visible, so this is the OPERA/BLVD boundary (roughly west) - classified OPERA only because Burj Vista is an Opera District tower.",
+  "photo_sector": "OPERA",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m663",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-176032476.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Prime Location | High Floor | Downtown Views",
+  "deal": "sale",
+  "bedrooms": "1",
+  "size_sqft": 1148,
+  "price_aed": 3650000,
+  "view_phrases": [
+   "Downtown Views",
+   "boasts breathtaking views over Downtown Dubai",
+   "High floor position with Downtown views, a standout within the tower",
+   "At the Top view"
+  ],
+  "floor_phrases": [
+   "High Floor",
+   "Located on a high floor, this luxurious suite",
+   "Positioned on a high floor, the suite delivers"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/MZS853M6KQWZ9Y1PY78B082N30/b587e677-a3db-495f-a37b-2d2490f2363e/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/MZS853M6KQWZ9Y1PY78B082N30/ee4fd746-d70a-4f2d-889e-c76fcaac091c/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/MZS853M6KQWZ9Y1PY78B082N30/53c8a28f-6c22-4426-8fe6-b7abf14529c3/1312x894.webp"
+  ],
+  "photo_view_observation": "Photo 1 taken through the window (dark frames both sides): Boulevard Plaza tower with \"noon\" sign and second tower with EMAAR sign directly below, Address Sky View tower with sky bridge at left edge, Address Boulevard (stepped spired tower) right, Sheikh Zayed Road interchange and DIFC/Sheikh Zayed Road tower row behind. Photos 2-3: room windows show the same spired Address Boulevard tower and Sheikh Zayed Road skyline.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m683",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-178709597.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "High Floor | DIFC View | Trophy Asset",
+  "deal": "sale",
+  "bedrooms": "1 + study",
+  "size_sqft": 1405,
+  "price_aed": 4100000,
+  "view_phrases": [
+   "DIFC View",
+   "Full Arabian Gulf and DIFC views"
+  ],
+  "floor_phrases": [
+   "High Floor",
+   "High floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": "Vacant and ready to move in",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/NEFWESZFA2220F242NV59QEDQ8/b06b01e8-f7bc-45f6-8b6d-4b14e6f8657d/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NEFWESZFA2220F242NV59QEDQ8/fe1c9d7e-dd16-4355-b8b9-bb96e4a9910d/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NEFWESZFA2220F242NV59QEDQ8/6704e5a7-2e86-42cf-816e-56d9a4baa976/1312x894.webp"
+  ],
+  "photo_view_observation": "Photo 2 straight through the unit window (frame visible, Burj Khalifa wing at left): Address Sky View twin towers with sky bridge, Boulevard Plaza tower with \"noon\" sign, second Boulevard Plaza tower, Sheikh Zayed Road / DIFC tower row, sea on horizon. Photo 1 wider view shot: same plus EMAAR-signed lattice tower at far left, Address Boulevard at right, boulevard road below. Description gives 1,450 sq ft vs field 1,405.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m701",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-114600232.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Luxury Furnished Studio | Burj Khalifa | Vacant",
+  "deal": "sale",
+  "bedrooms": "Studio",
+  "size_sqft": 548,
+  "price_aed": 3000000,
+  "view_phrases": [
+   "a peaceful community view",
+   "View: Community View",
+   "View of Landmark"
+  ],
+  "floor_phrases": [],
+  "floor_number": null,
+  "furnishing": "Fully furnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/P5BM69JR9ZQ02P8MZF9FFTW31R/d8d29acb-3be1-494a-a5ad-bea56d49c631/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/P5BM69JR9ZQ02P8MZF9FFTW31R/de109dc7-9d69-4137-9cbb-d2148ed5d0ae/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/P5BM69JR9ZQ02P8MZF9FFTW31R/b1072e7f-dab5-4064-bd49-bc19addd49ca/1312x894.webp"
+  ],
+  "photo_view_observation": "Photo 1: studio window shows Address Sky View twin towers with sky bridge. Photo 2: same window from another angle shows the two curved Boulevard Plaza towers and Sheikh Zayed Road skyline. Same unit as m404.",
+  "photo_sector": "BLVD",
+  "photo_confidence": "high",
+  "size_matches_card": true
+ },
+ {
+  "id": "m723",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-166552396.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "1BR + Study |Partial Sea View | Rare Layout",
+  "deal": "sale",
+  "bedrooms": "1 + study (description also says \"3 bedroom apartment\" and \"Both bedrooms\")",
+  "size_sqft": 1378,
+  "price_aed": 3750000,
+  "view_phrases": [
+   "Partial Sea View",
+   "Boulevard, partial sea views",
+   "spacious living room tastefully decorated with sea and Dubai Opera view.",
+   "Both bedrooms have direct view towards Dubai Fountains."
+  ],
+  "floor_phrases": [
+   "Above 50th floor, one elevator"
+  ],
+  "floor_number": null,
+  "furnishing": "Unfurnished",
+  "occupancy": null,
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/D35S8WP8GYBGQH5HETHSYMADA4/ee54fbec-0f35-4464-a267-ab12e6f9759f/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/D35S8WP8GYBGQH5HETHSYMADA4/7b5f90b1-4829-4f33-8eb4-ffab34e03af0/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/D35S8WP8GYBGQH5HETHSYMADA4/934e7c32-a35e-49a3-96d2-de8bc1b6f34d/1312x894.webp"
+  ],
+  "photo_view_observation": "Photos 1-2, living-room window at dusk: two lattice-facade towers with rooftop \"EMAAR\" signs (the nearer one above eye level, the second slightly below), sunset sky. Photo 3 (night, Burj Khalifa wing at left edge): curved edge of Burj lake at bottom left, cluster of residential towers across it (one with small EMAAR sign), tall dark tower at right - specific buildings not identified. NOTE: the lattice-facade tower with rooftop EMAAR sign is taken to be Burj Vista (Opera District tower nearest the Address Sky View); neither the Dubai Opera building/Burj Park nor Address Sky View/Boulevard Plaza is visible, so this is the OPERA/BLVD boundary (roughly west) - classified OPERA only because Burj Vista is an Opera District tower.",
+  "photo_sector": "OPERA",
+  "photo_confidence": "medium",
+  "size_matches_card": true
+ },
+ {
+  "id": "m741",
+  "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-172885557.html",
+  "fetched": true,
+  "fetch_note": "WebFetch OK; page shows as active (no \"no longer available\" notice). Only first 3-4 gallery photos exposed.",
+  "live": true,
+  "title": "Large Layout | Fully Upgraded and Furnished",
+  "deal": "sale",
+  "bedrooms": "1",
+  "size_sqft": 1253,
+  "price_aed": 5800000,
+  "view_phrases": [
+   "stunning views of the Dubai Fountain and iconic Burj Khalifa",
+   "View: Dubai Fountain and Burj Khalifa",
+   "Landmark Views",
+   "View of Landmark"
+  ],
+  "floor_phrases": [
+   "Situated on a high floor",
+   "Floor: High Floor"
+  ],
+  "floor_number": null,
+  "furnishing": "Furnished",
+  "occupancy": "Vacant",
+  "floor_plan_url": null,
+  "floor_plan_notes": null,
+  "photo_urls": [
+   "https://static.shared.propertyfinder.ae/media/images/listing/NVPS28WNX0W024ZYWYW7P37790/ab8accc2-407f-4932-9622-2b7d14755c06/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NVPS28WNX0W024ZYWYW7P37790/0de55e75-552a-4c88-8981-e6b050bb5faa/1312x894.webp",
+   "https://static.shared.propertyfinder.ae/media/images/listing/NVPS28WNX0W024ZYWYW7P37790/4d6d030f-d604-4fdc-835e-3831f469937c/1312x894.webp"
+  ],
+  "photo_view_observation": "Interior shots only (living/dining); windows blown out, no view visible.",
+  "photo_sector": null,
+  "photo_confidence": "low",
+  "size_matches_card": true
+ }
+]

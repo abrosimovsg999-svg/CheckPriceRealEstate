@@ -63,6 +63,10 @@ class TelegramAPI:
             p["reply_markup"] = reply_markup
         return self.call("sendMessage", p)
 
+    def send_chat_action(self, chat_id, action: str = "typing") -> None:
+        """Shows «печатает…» under the bot's name for ~5 s (Telegram clears it on the next message)."""
+        self.call("sendChatAction", {"chat_id": chat_id, "action": action}, timeout=10)
+
     def answer_callback_query(self, cb_id: str, text: str = "") -> None:
         self.call("answerCallbackQuery", {"callback_query_id": cb_id, "text": text})
 

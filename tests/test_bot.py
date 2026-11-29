@@ -9,13 +9,16 @@ from tests.test_render import card
 
 class FakeAPI:
     def __init__(self):
-        self.sent, self.answered = [], []
+        self.sent, self.answered, self.actions = [], [], []
 
     def send_message(self, chat_id, text, reply_markup=None):
         self.sent.append((chat_id, text, reply_markup))
 
     def answer_callback_query(self, cb_id, text=""):
         self.answered.append(cb_id)
+
+    def send_chat_action(self, chat_id, action="typing"):
+        self.actions.append((chat_id, action))
 
     def download_file(self, file_id, dest, max_bytes):
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -239,3 +242,32 @@ def test_concurrent_jobs_bounded_by_worker_pool(tmp_path, monkeypatch):
     assert state["max"] <= 2 and sum(1 for s in api.sent if s[1] == "OK") == 8
     assert sum(1 for s in api.sent if "ещё в обработке" in s[1]) == 8
     assert not b.busy and not list((tmp_path / "inbox").glob("*"))
+
+
+def test_typing_indicator_shown_while_job_runs(tmp_path, monkeypatch):
+    import time as _t
+    monkeypatch.setattr(botmod, "TYPING_EVERY_S", 0.01)
+    b, api = make(tmp_path)
+    b.busy.add(1)
+
+    def slow():
+        deadline = _t.monotonic() + 2
+        while len(api.actions) < 2 and _t.monotonic() < deadline:
+            _t.sleep(0.01)
+        return pipeline.PipelineResult("answer", "ГОТОВО")
+
+    b._job(1, slow)
+    assert len(api.actions) >= 2 and all(a == (1, "typing") for a in api.actions)
+    assert api.sent[-1][1] == "ГОТОВО"
+
+
+def test_typing_failure_does_not_break_job(tmp_path):
+    b, api = make(tmp_path)
+    b.busy.add(1)
+
+    def boom(chat_id, action="typing"):
+        raise RuntimeError("telegram down")
+
+    api.send_chat_action = boom
+    b._job(1, lambda: pipeline.PipelineResult("answer", "ГОТОВО"))
+    assert api.sent[-1][1] == "ГОТОВО" and 1 not in b.busy

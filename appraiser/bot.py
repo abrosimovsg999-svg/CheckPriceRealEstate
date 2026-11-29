@@ -22,6 +22,9 @@ MAX_LEN = 4096
 GROUP_WAIT_S = 2.0          # an album arrives as separate updates: wait this long for the rest
 MAX_GROUP_FILES = 10        # Telegram albums hold at most 10 items
 DENY_REPLY_EVERY_S = 3600
+TYPING_EVERY_S = 4.0
+TYPING_MAX_S = 900.0
+
 HELP = ("Пришлите Oqood или Title Deed — PDF, фото, Word или архив ZIP Через 1–2 минуты "
         "пришлю предварительный диапазон цены и список того, что дослать для более точной оценки.\n\n"
         "Команды:\n/sold <юнит> <цена> [ГГГГ-ММ-ДД] — записать реальную цену сделки\n"
@@ -283,13 +286,28 @@ class Bot:
         self.say(chat_id, "Принято, считаю…")
         self.pool.submit(self._job, chat_id, lambda: pipeline.process_card(card, chat_id))
 
+    def _typing(self, chat_id, stop: threading.Event) -> None:
+        """While a job runs, keep «печатает…» visible so the broker sees the bot is working.
+        Telegram shows the status for ~5 s, so it is re-sent every TYPING_EVERY_S; capped in time."""
+        deadline = time.monotonic() + TYPING_MAX_S
+        while time.monotonic() < deadline:
+            try:
+                self.api.send_chat_action(chat_id, "typing")
+            except Exception:  # noqa: BLE001 - a status line must never break a job
+                log.debug("chat action failed", exc_info=True)
+            if stop.wait(TYPING_EVERY_S):
+                return
+
     def _job(self, chat_id, fn) -> None:
+        stop = threading.Event()
+        threading.Thread(target=self._typing, args=(chat_id, stop), daemon=True).start()
         try:
             res = fn()
         except Exception:  # noqa: BLE001
             log.exception("job crashed")
             res = pipeline.PipelineResult("error", pipeline.render.FALLBACK)
         finally:
+            stop.set()
             with self.lock:
                 self.busy.discard(chat_id)
         if res is None:                      # the job already told the broker everything (e.g. file too big)

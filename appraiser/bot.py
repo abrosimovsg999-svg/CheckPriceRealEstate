@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import logging.handlers
 import re
 import shutil
 import sys
@@ -13,7 +14,8 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-from . import config, journal, pipeline
+from . import admin, config, journal, notify, pipeline
+from .redact import RedactingFormatter
 from .telegram_api import FileTooBig, TelegramAPI, TelegramError
 
 log = logging.getLogger("appraiser.bot")
@@ -29,10 +31,34 @@ HELP = ("Пришлите Oqood или Title Deed — PDF, фото, Word или
         "пришлю предварительный диапазон цены и список того, что дослать для более точной оценки.\n\n"
         "Команды:\n/sold <юнит> <цена> [ГГГГ-ММ-ДД] — записать реальную цену сделки\n"
         "/accuracy — точность прошлых оценок\n/help — эта справка")
+ADMIN_HELP = ("\n\nАдминистратор:\n/status — состояние сервера и бота\n/logs [N] — последние N строк лога (до 150)\n"
+              "/update — проверить и применить новую версию кода сейчас")
+LOG_FILE_BYTES, LOG_FILE_KEEP = 1_000_000, 3
 BEDROOM_KEYBOARD = {"inline_keyboard": [[
     {"text": "Студия", "callback_data": "bd:0"}, {"text": "1", "callback_data": "bd:1"},
     {"text": "2", "callback_data": "bd:2"}, {"text": "3", "callback_data": "bd:3"},
     {"text": "4+", "callback_data": "bd:4"}]]}
+
+
+def setup_logging(log_dir=None) -> Optional[logging.Handler]:
+    """stdout (journald) plus a rotating file log/bot.log (1 MB x 3) that /logs reads. Secrets are redacted in both."""
+    fmt = RedactingFormatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+    out = logging.StreamHandler(sys.stdout)
+    out.setFormatter(fmt)
+    root = logging.getLogger()
+    root.handlers[:] = [out]
+    root.setLevel(logging.INFO)
+    try:
+        d = Path(log_dir or config.LOG_DIR)
+        d.mkdir(parents=True, exist_ok=True)
+        fh = logging.handlers.RotatingFileHandler(d / admin.LOG_NAME, maxBytes=LOG_FILE_BYTES,
+                                                  backupCount=LOG_FILE_KEEP, encoding="utf-8")
+    except OSError:
+        logging.getLogger("appraiser.bot").warning("cannot write log/bot.log; /logs will be empty")
+        return None
+    fh.setFormatter(fmt)
+    root.addHandler(fh)
+    return fh
 
 
 def split_message(text: str, limit: int = MAX_LEN) -> list[str]:
@@ -56,9 +82,14 @@ def split_message(text: str, limit: int = MAX_LEN) -> list[str]:
 
 class Bot:
     def __init__(self, api, allowed_ids=None, inbox: Optional[Path] = None, workers: Optional[int] = None,
-                 max_mb: Optional[int] = None, group_wait: float = GROUP_WAIT_S):
+                 max_mb: Optional[int] = None, group_wait: float = GROUP_WAIT_S, admin_ids=None):
         self.api = api
         self.allowed = set(config.ALLOWED_CHAT_IDS if allowed_ids is None else allowed_ids)
+        if admin_ids is None:
+            admin_ids = config.ADMIN_CHAT_IDS if allowed_ids is None else set()
+        self.admins = set(admin_ids)
+        self.allowed |= self.admins      # an administrator is always allowed to talk to the bot
+        self.started = time.time()
         self.inbox = Path(inbox or config.INBOX_DIR)
         self.max_bytes = (max_mb or config.MAX_FILE_MB) * 1024 * 1024
         self.pool = ThreadPoolExecutor(max_workers=workers or config.WORKERS)
@@ -137,14 +168,45 @@ class Bot:
             return self.say(chat_id, "Видео и аудио пока не учитываются. Пришлите Oqood или Title Deed — "
                                      "PDF, фото, Word или архив ZIP.")
         cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+        if cmd in ("/status", "/logs", "/update") and chat_id in self.admins:
+            return self._admin(chat_id, cmd, text.split()[1:])
         if cmd in ("/start", "/help"):
-            self.say(chat_id, HELP)
+            self.say(chat_id, HELP + (ADMIN_HELP if chat_id in self.admins else ""))
         elif cmd == "/sold":
             self._sold(chat_id, text.split()[1:])
         elif cmd == "/accuracy":
             self.say(chat_id, journal.format_accuracy(journal.accuracy_report()))
         else:
             self.say(chat_id, "Пришлите Oqood или Title Deed — PDF, фото, Word или архив ZIP. Справка: /help")
+
+    def _spawn(self, fn) -> None:
+        threading.Thread(target=fn, daemon=True).start()
+
+    def _admin(self, chat_id, cmd: str, args: list) -> None:
+        """Service commands run off the polling loop: they call subprocesses and /update waits minutes."""
+        def work():
+            try:
+                if cmd == "/status":
+                    self.say(chat_id, admin.status_text(self, self.started))
+                elif cmd == "/logs":
+                    self.say(chat_id, admin.logs_text(admin.parse_n(args)))
+                else:
+                    self.say(chat_id, "Запрашиваю обновление, жду итог до 3 минут…")
+                    self.say(chat_id, admin.request_update())
+            except Exception:  # noqa: BLE001
+                log.exception("admin command failed")
+                self.say(chat_id, "Команда не выполнилась, подробности: /logs")
+        self._spawn(work)
+
+    def announce_start(self) -> None:
+        """Tell the admins the bot (re)started and on which version. One notice per version per hour:
+        a crash loop does not flood the chat, a new version is always announced."""
+        try:
+            ver = admin._version(Path(config.ROOT))
+            notify.send_notice(f"start:{ver.split()[0] if ver != admin.NA else 'x'}",
+                               f"Бот запущен. Версия: {ver}", api=self.api, admins=self.admins)
+        except Exception:  # noqa: BLE001
+            log.exception("start notice failed")
 
     def _sold(self, chat_id, args: list) -> None:
         try:
@@ -322,7 +384,9 @@ class Bot:
     # --- loop
     def run(self, once: bool = False) -> None:
         offset, delay = None, 1
-        log.info("bot started; whitelisted chats: %d", len(self.allowed))
+        log.info("bot started; whitelisted chats: %d, admins: %d", len(self.allowed), len(self.admins))
+        if not once:
+            self.announce_start()
         while True:
             try:
                 updates = self.api.get_updates(offset)
@@ -345,8 +409,7 @@ class Bot:
 
 
 def main() -> int:
-    logging.basicConfig(stream=sys.stdout, level=logging.INFO,
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    setup_logging()
     if not config.TELEGRAM_BOT_TOKEN:
         print("TELEGRAM_BOT_TOKEN не задан в .env", file=sys.stderr)
         return 1

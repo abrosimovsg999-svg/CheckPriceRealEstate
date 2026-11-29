@@ -1,4 +1,5 @@
 [Unit]
+OnFailure=appraiser-notify@%n.service
 Description=Real estate appraiser Telegram bot
 After=network-online.target
 Wants=network-online.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the update now when an admin sends /update to the bot
+
+# The bot cannot call sudo (its unit has NoNewPrivileges=true), so /update just creates this file;
+# appraiser.autoupdate deletes it at the start of the run.
+[Path]
+PathExists=__REPO__/log/autoupdate.request
+Unit=appraiser-autoupdate.service
+
+[Install]
+WantedBy=multi-user.target

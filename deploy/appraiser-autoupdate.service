@@ -1,0 +1,20 @@
+[Unit]
+Description=Unattended update of the appraiser bot code (git fast-forward, tests, restart, rollback)
+After=network-online.target
+Wants=network-online.target
+
+# Failures are reported to the admin chat by the script itself (appraiser/autoupdate.py), no OnFailure= here.
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHON=__PYTHON__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__REPO__/deploy/auto-update.sh
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=appraiser-autoupdate
+TimeoutStartSec=45min
+# No NoNewPrivileges=true here on purpose: the script runs `sudo -n systemctl restart appraiser-bot.service`
+# (allowed by /etc/sudoers.d/appraiser), and sudo does not work under NoNewPrivileges.
+UMask=0077

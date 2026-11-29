@@ -44,17 +44,26 @@ def _int(name: str, default: int) -> int:
         return default
 
 
-def _ids(raw: str) -> set[int]:
-    out: set[int] = set()
+def _id_list(raw: str) -> list[int]:
+    out: list[int] = []
     for part in raw.replace(";", ",").split(","):
         part = part.strip()
-        if part.lstrip("-").isdigit():
-            out.add(int(part))
+        if part.lstrip("-").isdigit() and int(part) not in out:
+            out.append(int(part))
     return out
+
+
+def _ids(raw: str) -> set[int]:
+    return set(_id_list(raw))
 
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 ALLOWED_CHAT_IDS = _ids(os.environ.get("ALLOWED_CHAT_IDS", ""))
+_ALLOWED_ORDERED = _id_list(os.environ.get("ALLOWED_CHAT_IDS", ""))
+# administrators: service commands (/status, /logs, /update) and service notices. Default: the first allowed id.
+ADMIN_CHAT_IDS = _ids(os.environ.get("ADMIN_CHAT_IDS", "")) or set(_ALLOWED_ORDERED[:1])
+# branch the unattended updater follows; empty = the branch checked out on the server
+AUTOUPDATE_BRANCH = os.environ.get("AUTOUPDATE_BRANCH", "").strip()
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
 EXTRACT_TIMEOUT_S = _int("EXTRACT_TIMEOUT_S", 150)

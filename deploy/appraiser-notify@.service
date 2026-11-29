@@ -1,0 +1,13 @@
+[Unit]
+Description=Tell the admin chat that %i failed
+
+# Started by OnFailure=appraiser-notify@%n.service of the other units. Sends only to ADMIN_CHAT_IDS.
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO__
+# lets the notice include the tail of the failed unit's journal even if the user is not in that group
+SupplementaryGroups=systemd-journal
+ExecStart=__PYTHON__ -m appraiser.notify --kind %i --unit %i
+TimeoutStartSec=2min
+NoNewPrivileges=true

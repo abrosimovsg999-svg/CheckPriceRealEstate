@@ -18,6 +18,7 @@ import random
 import sys
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from pathlib import Path
 from typing import Callable, Optional
 
 from appraiser import buildings
@@ -150,8 +151,22 @@ def format_report(checks: list[Check], keys: list[str], today: date) -> str:
     return "\n".join(L)
 
 
+def _store_result(path, rc: int, summary: str) -> None:
+    """Remember the last verdict for the bot's /status. Best effort: never changes the exit code."""
+    if path is None:
+        return
+    try:
+        from datetime import datetime, timezone
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        path.write_text(f"{stamp} rc={rc} {summary[:300]}\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
 def main(argv=None, fetcher: Callable[[date, date], list[dict]] = fetch.fetch_window,
-         today: Optional[date] = None, data_dir=fetch.DATA_DIR) -> int:
+         today: Optional[date] = None, data_dir=fetch.DATA_DIR, result_path=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--building", default=None, help="registry key; default: all buildings")
     ap.add_argument("--n", type=int, default=5, help="random sales per building (the 3 newest are always added)")
@@ -167,10 +182,14 @@ def main(argv=None, fetcher: Callable[[date, date], list[dict]] = fetch.fetch_wi
         checks = run(keys, a.n, today, data_dir, fetcher, a.seed)
     except Exception as e:  # noqa: BLE001 - an unreachable API must be a visible failure, not a silent pass
         print(f"СВЕРКА НЕ ВЫПОЛНЕНА: не удалось получить данные API DLD ({type(e).__name__}: {e})", file=sys.stderr)
+        _store_result(result_path, 1, f"не выполнена: {type(e).__name__}")
         return 1
     print(format_report(checks, keys, today))
-    return 1 if any(c.status in ("mismatch", "missing") for c in checks) else 0
+    bad = [c for c in checks if c.status in ("mismatch", "missing")]
+    _store_result(result_path, 1 if bad else 0, f"расхождений: {len(bad)} из {len(checks)} проверок")
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from appraiser import config
+    sys.exit(main(result_path=config.LOG_DIR / "verify.last"))

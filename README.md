@@ -13,13 +13,44 @@
 5. `bash deploy/install.sh` (под обычным пользователем, не root) — проверит python и claude, поставит systemd-юниты.
 6. Напишите боту: он ответит вашим chat id. Впишите его в `ALLOWED_CHAT_IDS` в `.env`.
 7. `sudo systemctl restart appraiser-bot`
-8. Логи: `journalctl -u appraiser-bot -f`. Обновление: `bash deploy/update.sh`.
+8. Логи: `journalctl -u appraiser-bot -f`. Обновление: само (см. «Сервер обслуживает себя») или вручную `bash deploy/update.sh`.
 9. Данные DLD всех зданий обновляются каждую ночь одним проходом по Дубаю (`appraiser-dld.timer`); вручную: `python -m appraiser.dld.fetch` (занимает несколько минут: ~145 тыс. строк).
    Раз в неделю `appraiser-dld-verify.timer` сверяет сохранённые сделки с живым API; при расхождении юнит падает
    (`systemctl --failed`, отчёт: `journalctl -u appraiser-dld-verify`).
    API DLD отдаёт только текущий год, поэтому файл `data/dld/*.csv` на сервере — единственная копия
    прошлых сделок: обновляйте код только через `deploy/update.sh` (он сохраняет копию в `backup/` и
    объединяет данные) и включите `data/dld/` и `backup/` в резервное копирование сервера.
+
+## Сервер обслуживает себя (без входа по SSH)
+
+Единственное, что нужно владельцу на сервере, один раз: `git pull && ./deploy/install.sh`.
+
+- **Автообновление.** `appraiser-autoupdate.timer` раз в ~10 минут запускает `deploy/auto-update.sh`
+  (логика в `appraiser/autoupdate.py`): `git fetch origin <ветка>`; если нового нет, тихо выходит. Иначе: копия
+  `data/dld` в `backup/`, только fast-forward, слияние данных DLD (ни одна сделка не теряется), `pytest`, сверка DLD,
+  перезапуск бота. Тесты упали — откат на прежний коммит, бот не перезапускается. Бот не стал `active` за 20 с — откат
+  и повторный перезапуск. Итог — `log/autoupdate.last` и сообщение администратору. `.env`, `units/`, `log/`,
+  история `data/` не затрагиваются. Коммит, не прошедший проверку, повторно не берётся, пока не придёт новый или
+  администратор не пришлёт `/update`. Грязное дерево или разошедшаяся история — отказ, ничего не перезаписывается.
+  Ветка: `AUTOUPDATE_BRANCH` в `.env` или ветка, выбранная на сервере. Для `git fetch` без пароля нужен deploy key
+  (read-only) или сохранённый токен; `install.sh` предупредит, если fetch не работает.
+- **sudo.** `install.sh` создаёт `/etc/sudoers.d/appraiser` (проверяется `visudo -cf`): пользователю бота разрешены
+  только `systemctl restart|is-active|status appraiser-bot.service` и `systemctl start appraiser-autoupdate.service`.
+  `deploy/update.sh` работает по-прежнему вручную.
+- **Команды администратора** (`ADMIN_CHAT_IDS` в `.env`, по умолчанию первый id из `ALLOWED_CHAT_IDS`; остальным
+  они недоступны): `/status` (версия, аптайм, systemd, данные DLD, сверка, оценки за 24 ч, автообновление, диск,
+  Claude CLI, задачи), `/logs [N]` (последние N строк `log/bot.log`, 40 по умолчанию, до 150; токен и api_hash
+  вырезаются), `/update` (проверить и применить обновление сейчас; бот создаёт `log/autoupdate.request`, его
+  подхватывает `appraiser-autoupdate.path`, итог приходит ответом; после успешного обновления бот перезапускается
+  и сам пишет о запуске с версией).
+- **Уведомления администратору** (и только ему, не чаще раза в час на вид): запуск бота с версией, сбой или откат
+  обновления, сбой юнитов бота, загрузки DLD и сверки DLD (`OnFailure=` -> `appraiser-notify@.service` ->
+  `python -m appraiser.notify`). Лог бота пишется ещё и в `log/bot.log` (1 МБ x 3 файла).
+
+**Безопасность.** Кто может сделать push в ветку автообновления, тот меняет код, исполняемый на сервере.
+Держите репозиторий приватным и доступным только владельцу, включите защиту ветки (запрет force-push,
+обязательный review/зелёные тесты), deploy key сервера сделайте read-only. Отключить автообновление:
+`sudo systemctl disable --now appraiser-autoupdate.timer appraiser-autoupdate.path`.
 
 ## Какие файлы принимает бот
 

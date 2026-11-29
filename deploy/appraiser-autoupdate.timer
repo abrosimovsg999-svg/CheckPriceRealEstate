@@ -1,0 +1,12 @@
+[Unit]
+Description=Check for new bot code every 10 minutes
+
+# Disable: systemctl disable --now appraiser-autoupdate.timer appraiser-autoupdate.path
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+RandomizedDelaySec=120
+Persistent=true
+
+[Install]
+WantedBy=timers.target

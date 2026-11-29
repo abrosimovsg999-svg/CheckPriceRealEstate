@@ -56,12 +56,43 @@ if [ "${#MISSING_PKGS[@]}" -gt 0 ]; then
   echo "  (без них бот работает: PDF, JPG, PNG, WEBP, DOCX и ZIP открываются штатно)"
 fi
 
-for f in appraiser-bot.service appraiser-dld.service appraiser-dld.timer appraiser-dld-verify.service appraiser-dld-verify.timer; do
+# pytest нужен автообновлению: без него оно не применяет новый код
+if ! "$PYTHON" -c 'import pytest' 2>/dev/null; then
+  echo "pytest не найден — ставлю python3-pytest (нужен автообновлению и deploy/update.sh)…"
+  sudo apt-get install -y python3-pytest >/dev/null 2>&1 || echo "Не удалось поставить pytest: sudo apt install python3-pytest" >&2
+fi
+# git должен ходить в origin без пароля, иначе автообновление не сможет делать fetch
+GIT_TERMINAL_PROMPT=0 git -C "$REPO" fetch origin >/dev/null 2>&1 \
+  || echo "ВНИМАНИЕ: 'git fetch origin' без ввода пароля не работает — автообновление не получит код (нужен deploy key или сохранённый токен)." >&2
+
+# sudo без пароля ровно для четырёх команд systemctl (перезапуск бота после обновления, проверка, запуск обновления)
+case "$RUN_USER" in
+  [a-z_]*) ;; *) echo "Неожиданное имя пользователя: $RUN_USER" >&2; exit 1 ;;
+esac
+case "$RUN_USER" in *[!a-z0-9_-]*) echo "Неожиданное имя пользователя: $RUN_USER" >&2; exit 1 ;; esac
+SYSTEMCTL="$(command -v systemctl)"
+SYSTEMCTL_REAL="$(readlink -f "$SYSTEMCTL")"
+SUDOERS_TMP="$(mktemp)"
+{
+  echo "# Создано deploy/install.sh. Только эти команды, только для пользователя бота."
+  for sc in $(printf '%s\n' "$SYSTEMCTL" "$SYSTEMCTL_REAL" | sort -u); do
+    echo "$RUN_USER ALL=(root) NOPASSWD: $sc restart appraiser-bot.service, $sc is-active appraiser-bot.service, $sc status appraiser-bot.service, $sc start appraiser-autoupdate.service"
+  done
+} > "$SUDOERS_TMP"
+if sudo visudo -cf "$SUDOERS_TMP" >/dev/null; then
+  sudo install -m 0440 -o root -g root "$SUDOERS_TMP" /etc/sudoers.d/appraiser
+else
+  echo "Файл sudoers не прошёл visudo -c — не установлен. Автообновление не сможет перезапускать бота." >&2
+fi
+rm -f "$SUDOERS_TMP"
+
+for f in appraiser-bot.service appraiser-dld.service appraiser-dld.timer appraiser-dld-verify.service appraiser-dld-verify.timer \
+         appraiser-autoupdate.service appraiser-autoupdate.timer appraiser-autoupdate.path 'appraiser-notify@.service'; do
   sed -e "s#__REPO__#$REPO#g" -e "s#__USER__#$RUN_USER#g" -e "s#__CLAUDE_DIR__#$CLAUDE_DIR#g" \
       -e "s#__PYTHON__#$PYTHON#g" "$REPO/deploy/$f" | sudo tee "/etc/systemd/system/$f" >/dev/null
 done
 sudo systemctl daemon-reload
-sudo systemctl enable --now appraiser-dld.timer appraiser-dld-verify.timer
+sudo systemctl enable --now appraiser-dld.timer appraiser-dld-verify.timer appraiser-autoupdate.timer appraiser-autoupdate.path
 echo "Обновляю сделки DLD всех зданий (может занять несколько минут)…"
 sudo systemctl start appraiser-dld.service || echo "Загрузка DLD не удалась — см. journalctl -u appraiser-dld" >&2
 echo "Сверяю сохранённые сделки с живым API DLD…"
@@ -72,7 +103,7 @@ sudo systemctl start appraiser-dld-verify.service \
 if grep -Eq '^TELEGRAM_BOT_TOKEN=.+' "$REPO/.env"; then
   sudo systemctl enable appraiser-bot.service
   sudo systemctl restart appraiser-bot.service
-  echo "Готово. Логи: journalctl -u appraiser-bot -f"
+  echo "Готово. Логи: journalctl -u appraiser-bot -f (или /logs в боте). Автообновление включено (раз в ~10 минут)."
 else
   sudo systemctl enable appraiser-bot.service
   echo "TELEGRAM_BOT_TOKEN в .env пуст — бот не запущен."

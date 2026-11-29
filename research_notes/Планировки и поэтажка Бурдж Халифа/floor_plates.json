@@ -1,0 +1,422 @@
+[
+ {
+  "floors": "9-16",
+  "zone": "Armani Residences (outside the requested 19-108 range; included because it is the only whole-floor key plan found)",
+  "units_per_floor": 18,
+  "units_per_floor_basis": "Key plan printed on each Armani Residences suite sheet shows suites 01-18; consistent with 144 Armani residences / 8 floors",
+  "positions": [
+   {
+    "suffix": "01",
+    "bedrooms": 1,
+    "wing": "drawing lower-right wing, at core",
+    "view": null,
+    "area_sqft": 1068,
+    "note": null
+   },
+   {
+    "suffix": "02",
+    "bedrooms": 1,
+    "wing": "drawing lower-right wing",
+    "view": null,
+    "area_sqft": 1088,
+    "note": null
+   },
+   {
+    "suffix": "03",
+    "bedrooms": 1,
+    "wing": "drawing lower-right wing",
+    "view": null,
+    "area_sqft": 1263,
+    "note": null
+   },
+   {
+    "suffix": "04",
+    "bedrooms": 2,
+    "wing": "drawing lower-right wing, tip",
+    "view": null,
+    "area_sqft": 2237,
+    "note": null
+   },
+   {
+    "suffix": "05",
+    "bedrooms": 1,
+    "wing": "drawing lower-right wing, inner (south-facing in drawing) side",
+    "view": null,
+    "area_sqft": 1254,
+    "note": null
+   },
+   {
+    "suffix": "06",
+    "bedrooms": 2,
+    "wing": "between lower-right and lower-left wings, at core",
+    "view": null,
+    "area_sqft": 2019,
+    "note": null
+   },
+   {
+    "suffix": "07",
+    "bedrooms": null,
+    "wing": "between lower-left and lower-right wings, at core",
+    "view": null,
+    "area_sqft": null,
+    "note": "sheet not available: file named suite-7 actually shows Suite 03"
+   },
+   {
+    "suffix": "08",
+    "bedrooms": null,
+    "wing": "drawing lower-left wing",
+    "view": null,
+    "area_sqft": null,
+    "note": "sheet not available: file named suite-8 actually shows Suite 10"
+   },
+   {
+    "suffix": "09",
+    "bedrooms": 2,
+    "wing": "drawing lower-left wing, tip",
+    "view": null,
+    "area_sqft": 2237,
+    "note": null
+   },
+   {
+    "suffix": "10",
+    "bedrooms": 1,
+    "wing": "drawing lower-left wing",
+    "view": null,
+    "area_sqft": 1263,
+    "note": null
+   },
+   {
+    "suffix": "11",
+    "bedrooms": 2,
+    "wing": "drawing lower-left wing, at core",
+    "view": null,
+    "area_sqft": 2168,
+    "note": null
+   },
+   {
+    "suffix": "12",
+    "bedrooms": 2,
+    "wing": "drawing top wing, at core, left side",
+    "view": null,
+    "area_sqft": 2019,
+    "note": null
+   },
+   {
+    "suffix": "13",
+    "bedrooms": 1,
+    "wing": "drawing top wing, left side",
+    "view": null,
+    "area_sqft": 1254,
+    "note": null
+   },
+   {
+    "suffix": "14",
+    "bedrooms": 2,
+    "wing": "drawing top wing, tip, left half",
+    "view": null,
+    "area_sqft": 2019,
+    "note": null
+   },
+   {
+    "suffix": "15",
+    "bedrooms": null,
+    "wing": "drawing top wing, tip, right half",
+    "view": null,
+    "area_sqft": 1095,
+    "note": "file name says 2BR, sheet header not legible in crop; 1,095 sq ft suggests 1BR - unconfirmed"
+   },
+   {
+    "suffix": "16",
+    "bedrooms": 1,
+    "wing": "drawing top wing, right side",
+    "view": null,
+    "area_sqft": 1263,
+    "note": null
+   },
+   {
+    "suffix": "17",
+    "bedrooms": 1,
+    "wing": "drawing top wing, right side",
+    "view": null,
+    "area_sqft": 1088,
+    "note": null
+   },
+   {
+    "suffix": "18",
+    "bedrooms": 1,
+    "wing": "drawing top wing, at core, right side",
+    "view": null,
+    "area_sqft": 1068,
+    "note": null
+   }
+  ],
+  "numbering_direction": "clockwise in the drawing: 01 next to the core on the lower-right wing, out to the tip (04), back along the other side (05-06), across to the lower-left wing (07-11, tip 09), then the top wing (12-18, tip 14/15)",
+  "orientation_note": "North arrow on the sheet points to the upper-right of the drawing (roughly 45 deg clockwise from up) - read from a small raster; compass bearing of each wing NOT verified against a site plan",
+  "sources": [
+   "https://caspian-properties.com/floor-plan/burj-khalifa-floor-plans/"
+  ],
+  "local_copy": [
+   "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/caspian/",
+   "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/derived/armani_keyplan_suite17_x4.png"
+  ],
+  "confidence": "medium",
+  "confidence_note": "positions 01-18 read directly from key plan (high); areas read from sheets, with bedroom count partly taken from file names (medium); suites 07, 08 missing"
+ },
+ {
+  "floors": "19-37",
+  "zone": "lower residential zone (called \"Zone 2\"/\"Zone 2B\" on portals - label-to-floor mapping not confirmed by a primary source)",
+  "units_per_floor": null,
+  "units_per_floor_basis": "NOT FOUND. Only a lower bound: unit 2117 exists, so floor 21 has position numbers up to at least 17",
+  "positions": [
+   {
+    "suffix": "01",
+    "bedrooms": 1,
+    "wing": null,
+    "view": null,
+    "area_sqft": 1103,
+    "note": "unit 2301 (DLD via dxboffplan)"
+   },
+   {
+    "suffix": "03",
+    "bedrooms": 3,
+    "wing": null,
+    "view": "DIFC & sea view (broker)",
+    "area_sqft": 2333,
+    "note": "unit 2903 (VVS Estate), 3BR+maid"
+   },
+   {
+    "suffix": "04",
+    "bedrooms": 2,
+    "wing": null,
+    "view": "DIFC view (broker)",
+    "area_sqft": 1639,
+    "note": "unit 2704 (VVS Estate), 2BR+study"
+   },
+   {
+    "suffix": "06",
+    "bedrooms": 1,
+    "wing": null,
+    "view": null,
+    "area_sqft": 1103,
+    "note": "unit 2106 (DLD via dxboffplan)"
+   },
+   {
+    "suffix": "09",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 1639,
+    "note": "unit 3609 (DLD via dxboffplan)"
+   },
+   {
+    "suffix": "10",
+    "bedrooms": 1,
+    "wing": null,
+    "view": "Sea view (broker)",
+    "area_sqft": 986,
+    "note": "unit 2010 (VVS Estate)"
+   },
+   {
+    "suffix": "17",
+    "bedrooms": 1,
+    "wing": null,
+    "view": null,
+    "area_sqft": 936,
+    "note": "unit 2117 (DLD via dxboffplan)"
+   }
+  ],
+  "caveat": "Each position is evidenced on ONE floor only. The plate shrinks with setbacks, so a suffix is not guaranteed to hold the same type on every floor of the zone (e.g. 1,639 sq ft appears as xx04 on 27 and xx09 on 36).",
+  "sources": [
+   "https://dxboffplan.com/properties/burj-khalifa-residence-downtown-dubai/",
+   "https://vvsestate.com/property/burj-khalifa-tower-3/",
+   "https://vvsestate.com/property/burj-khalifa-tower-8/",
+   "https://vvsestate.com/property/burj-khalifa-2-2/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "floors": "44-72",
+  "zone": "middle residential zone (\"Zone 3\" on portals - mapping not confirmed by a primary source)",
+  "units_per_floor": 10,
+  "units_per_floor_basis": "Abdulla Al Rostamani Properties owns one whole residential floor and states it \"comprises 10 exclusive apartments\" (1BR 1,096; 2BR 1,716-2,056; 3BR 2,663 sq ft). The floor number is not stated; these sizes cluster on ~floors 47-69 in DLD data, and unit 6210 exists. Applies to that floor only - other floors in the zone may differ.",
+  "positions": [
+   {
+    "suffix": "02",
+    "bedrooms": 2,
+    "wing": null,
+    "view": "Fountain view (broker)",
+    "area_sqft": 1778,
+    "note": "unit 4302 (VVS Estate) - floor 43 as printed"
+   },
+   {
+    "suffix": "03",
+    "bedrooms": 2,
+    "wing": null,
+    "view": "Partial fountain view (broker)",
+    "area_sqft": 1778,
+    "note": "unit 5103 (VVS Estate)"
+   },
+   {
+    "suffix": "06",
+    "bedrooms": 1,
+    "wing": null,
+    "view": "Fountain view (broker, unit 5606)",
+    "area_sqft": 1096,
+    "note": "units 5606 (VVS Estate) and 6106 (DLD via dxboffplan)"
+   },
+   {
+    "suffix": "10",
+    "bedrooms": 3,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2663,
+    "note": "unit 6210 (DLD via dxboffplan)"
+   }
+  ],
+  "caveat": "Position-to-type links are evidenced on the listed floors only.",
+  "sources": [
+   "https://aarp.ae/properties/burj-khalifa/",
+   "https://dxboffplan.com/properties/burj-khalifa-residence-downtown-dubai/",
+   "https://vvsestate.com/property/burj-khalifa/",
+   "https://vvsestate.com/property/burj-khalifa-tower-4/",
+   "https://vvsestate.com/property/burj-khalifa-tower-5/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "floors": "77-99",
+  "zone": "Zone 4 (Emaar LOC. CODE \"Burj Khalifa Zone 4-91-...\")",
+  "units_per_floor": null,
+  "units_per_floor_basis": "NOT FOUND. Lower bound: position 06 exists on floor 91.",
+  "positions": [
+   {
+    "suffix": "01",
+    "bedrooms": 1,
+    "wing": null,
+    "view": null,
+    "area_sqft": 1133,
+    "note": "unit 8801 (DLD via dxboffplan)"
+   },
+   {
+    "suffix": "02",
+    "bedrooms": 2,
+    "wing": null,
+    "view": "Fountain view (broker, units 7802 and 8202)",
+    "area_sqft": 2036,
+    "note": "2BR + maid. Same 189.15 sq m on floors 78, 82, 88 and 91 (7802, 8202 VVS; 8802 DLD; loc code 9102 Emaar) - the best-supported stack in this research"
+   },
+   {
+    "suffix": "03",
+    "bedrooms": null,
+    "wing": null,
+    "view": null,
+    "area_sqft": null,
+    "note": "units 7803, 8203 exist and adjoin xx02 (sold as pairs); type not stated"
+   },
+   {
+    "suffix": "06",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2033,
+    "note": "loc code 9106 (Emaar PDF), no maid room"
+   }
+  ],
+  "sources": [
+   "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf",
+   "https://dxboffplan.com/properties/burj-khalifa-residence-downtown-dubai/",
+   "https://vvsestate.com/property/burj-khalifa-tower-6/",
+   "https://vvsestate.com/property/burj-khalifa-tower-7/"
+  ],
+  "confidence": "medium",
+  "confidence_note": "xx02 stack: medium-high (4 floors, 3 independent sources); everything else single-source"
+ },
+ {
+  "floors": "104-105",
+  "zone": "Zone 4 (Emaar LOC. CODE \"Burj Khalifa Zone 4-104-...\", \"...-105-...\")",
+  "units_per_floor": null,
+  "units_per_floor_basis": "At least 5 on floor 104 (loc codes 10401-10405 all appear in the Emaar set). Whether a 06+ exists is NOT known. Floor 105: 10502-10504 shown.",
+  "positions": [
+   {
+    "suffix": "01",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2108,
+    "note": "floor 104; Emaar sales unit no. 10422"
+   },
+   {
+    "suffix": "02",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2108,
+    "note": "floors 104 and 105 (mirror of 01); Emaar unit nos. 10423, 10523"
+   },
+   {
+    "suffix": "03",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2358,
+    "note": "2BR + maid; floors 104 and 105; Emaar unit nos. 10424, 10524"
+   },
+   {
+    "suffix": "04",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2218,
+    "note": "floors 104 and 105; Emaar unit nos. 10425, 10525"
+   },
+   {
+    "suffix": "05",
+    "bedrooms": 2,
+    "wing": null,
+    "view": null,
+    "area_sqft": 2108,
+    "note": "floor 104; Emaar unit no. 10426"
+   }
+  ],
+  "sources": [
+   "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf",
+   "https://storage.dxboffplan.com/files/2021/01/Burj-Khalifa-Residence-floor-Plan.pdf"
+  ],
+  "confidence": "high",
+  "confidence_note": "type and area per position: high (developer drawings). Wing/view per position: not shown on the drawings (no key plan, no north arrow)."
+ },
+ {
+  "floors": "100-103",
+  "zone": "upper residential",
+  "units_per_floor": null,
+  "units_per_floor_basis": "NOT FOUND",
+  "positions": [
+   {
+    "suffix": "03",
+    "bedrooms": 4,
+    "wing": null,
+    "view": "Full fountain & full sea view (broker)",
+    "area_sqft": 4493,
+    "note": "unit 10103 (VVS Estate); 4,493 sq ft sales cluster on floors 101-105 in DLD data"
+   }
+  ],
+  "sources": [
+   "https://vvsestate.com/property/burj-khalifa-tower-9/",
+   "https://mrburjkhalifa.com/apartments/4-bedroom/4493-sq-ft/"
+  ],
+  "confidence": "low"
+ },
+ {
+  "floors": "107-108",
+  "zone": "penthouse",
+  "units_per_floor": null,
+  "units_per_floor_basis": "Press: one duplex \"Sky Palace\", ~21,000 sq ft, sold as shell; DLD data has one 5-bedroom size of 20,979 sq ft. Sources differ on whether it is \"floors 107-108\" or \"the entire 108th floor\". No floor plan found.",
+  "positions": [],
+  "sources": [
+   "https://propsearch.ae/dubai/burj-khalifa",
+   "https://mrburjkhalifa.com/apartments/5-bedroom/",
+   "https://www.khaleejtimes.com/lifestyle/inside-burj-khalifa-penthouse"
+  ],
+  "confidence": "low"
+ }
+]

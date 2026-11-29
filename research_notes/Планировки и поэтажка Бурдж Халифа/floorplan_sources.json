@@ -1,0 +1,402 @@
+[
+ {
+  "url": "https://www.bayut.com/floorplans/dubai/downtown-dubai/burj-khalifa-area/burj-khalifa/",
+  "site": "bayut.com",
+  "title": "Burj Khalifa floor plans (building catalogue)",
+  "content": "63 floor-plan entries (2 studio, 18 1BR, 28 2BR, 7 3BR, 8 4BR) with Bayut type labels and areas; images are furnished 3D renders WITHOUT unit numbers, key plan or north arrow. Readable via WebFetch; direct curl gets an anti-bot \"Security check\" (HTTP 503). Image CDN is open.",
+  "unit_types": [
+   "studio",
+   "1BR",
+   "2BR",
+   "3BR",
+   "4BR"
+  ],
+  "floors": "not stated (two entries labelled \"FLOOR 44\" and \"FLOOR 9-16\")",
+  "direct_files": [
+   "https://images.bayut.com/thumbnails/600735695-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600736377-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/833460200-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/793004518-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/793004039-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600752216-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600747577-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/506891203-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600738622-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600739411-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600740371-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600742726-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600741815-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/482918517-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600743384-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600745199-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601414818-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600746159-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/600741072-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601416780-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601477137-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601439619-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601428843-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601434515-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601473617-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/269512467-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601417988-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601419192-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/376214180-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601458676-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/568669800-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601455061-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/568669992-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/284532908-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/568669868-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601461308-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/352837455-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/608392730-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601462224-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601478609-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601454324-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601457635-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601452998-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/482834228-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601427779-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601466199-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601421921-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601420263-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601475400-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601471667-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601483056-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601496065-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601500449-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601502451-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601504387-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601510568-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601525497-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601516808-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601515551-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601518211-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601507373-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601513114-800x600.jpeg",
+   "https://images.bayut.com/thumbnails/601518908-800x600.jpeg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/bayut/"
+ },
+ {
+  "url": "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf",
+  "site": "mitchellscommercialrealty.com (hosting an Emaar PDF)",
+  "title": "Burj Khalifa Residences - Floor Plans (Emaar, PDF created 27 Jun 2021, 11 pages)",
+  "content": "PRIMARY. 10 dimensioned 2D unit plans with UNIT NO., LOC. CODE (zone-floor-position), total area sq m/sq ft and room areas: 9122, 9126, 10422-10426, 10523-10525. No key plan / north arrow.",
+  "unit_types": [
+   "2BR",
+   "2BR+maid"
+  ],
+  "floors": "91, 104, 105",
+  "direct_files": [
+   "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/mitchells/BURJ_KHALIFA_RESIDENCES_FLOOR_PLANS.pdf"
+ },
+ {
+  "url": "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_APARTMENTS_BROCHURE.pdf",
+  "site": "mitchellscommercialrealty.com (hosting an Emaar PDF)",
+  "title": "Burj Khalifa apartments brochure (Emaar, 2021, 15 pages)",
+  "content": "Marketing brochure: tower facts, amenities on levels 43, 76, 77; penthouse \"extending over two floors\". No floor plans, no unit data.",
+  "unit_types": [],
+  "floors": "n/a",
+  "direct_files": [
+   "https://www.mitchellscommercialrealty.com/downloads/burj-khalifa-residences/BURJ_KHALIFA_APARTMENTS_BROCHURE.pdf"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/mitchells/BURJ_KHALIFA_APARTMENTS_BROCHURE.pdf"
+ },
+ {
+  "url": "https://www.mitchellscommercialrealty.com/projects/burj-khalifa-residences",
+  "site": "mitchellscommercialrealty.com",
+  "title": "Burj Khalifa Residences project brief",
+  "content": "HTML table transcribing the 10 units of the Emaar PDF (unit no., level, layout, area) + download links.",
+  "unit_types": [
+   "2BR"
+  ],
+  "floors": "91, 104, 105",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://dxboffplan.com/properties/burj-khalifa-residence-downtown-dubai/",
+  "site": "dxboffplan.com",
+  "title": "Burj Khalifa Residence resale page",
+  "content": "DLD transaction table WITH unit numbers, floor, rooms, sq m (374 transactions claimed; only the latest 10 are in the public HTML - the rest load from the site API, which I was not permitted to query). Also DLD project record: project no. 1462 \"Burj Khalifa Towers\", total_units 1078. Same Emaar floor-plan PDF and brochure re-hosted. Its \"Floor Plans\" gallery (3-8 BR, 5,734-8,230 sq ft) belongs to the separate project \"The Residence | Burj Khalifa\", not the tower.",
+  "unit_types": [
+   "1BR",
+   "2BR",
+   "3BR"
+  ],
+  "floors": "14, 21, 23, 36, 61, 62, 88",
+  "direct_files": [
+   "https://storage.dxboffplan.com/files/2021/01/Burj-Khalifa-Residence-floor-Plan.pdf",
+   "https://storage.dxboffplan.com/files/2021/01/Burj-Khalifa-Residence-Brochure.pdf"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/dxboffplan/"
+ },
+ {
+  "url": "https://mrburjkhalifa.com/apartments/",
+  "site": "mrburjkhalifa.com",
+  "title": "Burj Khalifa apartment layouts (DLD sales analysis by a Dubai brokerage)",
+  "content": "49 exact sizes with >=10 DLD sales, each with its own page: sales count, median price and the floor band where that size trades (10th-90th percentile, from 883 sales / 562 units with known floor). Full size lists per bedroom incl. rare sizes. States explicitly that facing/view per layout is \"being confirmed\" and that agents' type letters are not Emaar codes. No drawings, no unit numbers.",
+  "unit_types": [
+   "studio",
+   "1BR",
+   "2BR",
+   "3BR",
+   "4BR",
+   "5BR"
+  ],
+  "floors": "9-107",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/html/mrbk/"
+ },
+ {
+  "url": "https://caspian-properties.com/floor-plan/burj-khalifa-floor-plans/",
+  "site": "caspian-properties.com",
+  "title": "BURJ KHALIFA Floor Plans (actually Armani Residences, \"Burj Dubai typical floor levels 9 to 16\")",
+  "content": "18 JPG sheets of original Emaar/Armani suite plans with area AND a whole-floor KEY PLAN showing suites 01-18 and a north arrow. Two files are mislabelled (suite-7 shows Suite 03, suite-8 shows Suite 10).",
+  "unit_types": [
+   "1BR",
+   "2BR"
+  ],
+  "floors": "9-16 (Armani Residences)",
+  "direct_files": [
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-1-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-10-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-13-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-16-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-17-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-18-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-2-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-3-2.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-5-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-1br-suite-8-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-11-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-12-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-14-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-15-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-4-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-6-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-7-1.jpg",
+   "https://caspian-properties.com/wp-content/uploads/2024/10/armani-2br-suite-9-1.jpg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/caspian/"
+ },
+ {
+  "url": "https://vvsestate.com/?s=burj+khalifa",
+  "site": "vvsestate.com",
+  "title": "VVS Estate Burj Khalifa resale listings",
+  "content": "About 20 listing pages; 9 state the unit number with bedrooms, approx. sq ft and view (2010, 2704, 2903, 4302, 5103, 5606, 7802(+7803), 8202(+8203), 10103). No plans.",
+  "unit_types": [
+   "studio",
+   "1BR",
+   "2BR",
+   "3BR",
+   "4BR"
+  ],
+  "floors": "20-101",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/html/vvs/"
+ },
+ {
+  "url": "https://aarp.ae/properties/burj-khalifa/",
+  "site": "aarp.ae (Abdulla Al Rostamani Properties)",
+  "title": "Residential Floor in Burj Khalifa",
+  "content": "Owner of a whole residential floor: \"comprises 10 exclusive apartments\" - 1BR 1,096; 2BR 1,716-2,056; 3BR 2,663 sq ft. Floor number not stated.",
+  "unit_types": [
+   "1BR",
+   "2BR",
+   "3BR"
+  ],
+  "floors": "one unnamed floor",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.domusweb.it/en/buildings/burj-khalifa.html",
+  "site": "domusweb.it",
+  "title": "Burj Khalifa (SOM drawings)",
+  "content": "SOM \"Typical floor plan\" - structural/core plan of a Y-shaped floor, no unit divisions or numbers.",
+  "unit_types": [],
+  "floors": "unspecified typical floor",
+  "direct_files": [
+   "https://www.domusweb.it/content/dam/domusweb/it/buildings/gallery/2020/01/16/burj-khalifa/gallery/burj-khalifa-domus-22.jpg"
+  ],
+  "accessible": true,
+  "local_copy": "/tmp/claude-0/-home-user-CheckPriceRealEstate/86475c8c-c003-5136-886d-0e880c3dc9f2/scratchpad/floorplans/domus/domus-22.jpg"
+ },
+ {
+  "url": "https://propsearch.ae/dubai/burj-khalifa",
+  "site": "propsearch.ae",
+  "title": "Burj Khalifa building guide",
+  "content": "General facts, timeline (108th-floor penthouse listings), DLD transactions with floor but explicitly WITHOUT unit numbers. No floor plans.",
+  "unit_types": [
+   "1BR",
+   "2BR",
+   "3BR"
+  ],
+  "floors": "n/a",
+  "direct_files": [],
+  "accessible": true,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.propertyfinder.ae/en/area-insights/dubai/downtown-dubai-burj-khalifa-area-burj-khalifa",
+  "site": "propertyfinder.ae",
+  "title": "Burj Khalifa tower insights / listings; sub-locations \"Burj Khalifa Zone 2\", \"Zone 2B\", \"Zone 3\"",
+  "content": "Listings with sizes; page too long for the fetch tool, floor-plan section not reached; direct curl returns empty HTTP 202 (anti-bot).",
+  "unit_types": [
+   "1BR",
+   "2BR",
+   "3BR"
+  ],
+  "floors": "n/a",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://famproperties.com/downtown-dubai/burj-khalifa-area/floorplans",
+  "site": "famproperties.com",
+  "title": "Burj Khalifa floor plans",
+  "content": "Per search snippet: 62 floor plans, studio-4BR, 546-4,983 sq ft (2 studio, 17 1BR, 29 2BR, 6 3BR, 8 4BR). HTTP 503 on every attempt - not read.",
+  "unit_types": [
+   "studio",
+   "1BR",
+   "2BR",
+   "3BR",
+   "4BR"
+  ],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.binayah.com/dubai/floor-plans/downtown-dubai/burj-khalifa/",
+  "site": "binayah.com",
+  "title": "Burj Khalifa Floor Plans",
+  "content": "Per search snippet: table of types by bedroom with sizes (e.g. studio Type A 548, 4BR Type B 4,983) - appears to mirror the Bayut catalogue. Page loads but plan table is rendered client-side; not extracted.",
+  "unit_types": [
+   "studio",
+   "1BR",
+   "2BR",
+   "3BR",
+   "4BR"
+  ],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.tanamiproperties.com/Projects/Burj-Khalifa",
+  "site": "tanamiproperties.com",
+  "title": "(not accessible)",
+  "content": "HTTP 403",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.luxhabitat.ae/developments/dubai/burj-khalifa-tower/",
+  "site": "luxhabitat.ae",
+  "title": "(not accessible)",
+  "content": "HTTP 403",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.bhomes.com/en/buildings/burj-khalifa",
+  "site": "bhomes.com (Betterhomes)",
+  "title": "(not accessible)",
+  "content": "HTTP 429; search snippet gives size ranges from PropertyMonitor: studio 546; 1BR 826-1,405; 2BR 1,370-2,387; 3BR 2,322-2,923",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.fazwaz.ae/apartment-for-sale/united-arab-emirates/dubai/downtown-dubai/burj-khalifa-area",
+  "site": "fazwaz.ae",
+  "title": "(not accessible)",
+  "content": "HTTP 403",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://yallavalue.com/dubai/downtown-dubai/burj-khalifa",
+  "site": "yallavalue.com",
+  "title": "(not accessible)",
+  "content": "Cloudflare challenge",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.squareyards.ae/new-projects/property-in-dubai/burj-khalifa-148137/floor-plans",
+  "site": "squareyards.ae",
+  "title": "(not accessible)",
+  "content": "site under maintenance",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.slideshare.net/slideshow/burj-khalifa-residence-in-dubai-uae-brochurepdf/252084180",
+  "site": "slideshare.net",
+  "title": "(not accessible)",
+  "content": "\"Burj Khalifa Residence in Dubai UAE Brochure.pdf\" - page returns a JS stub; content not read",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://www.burjkhalifa.ae/en/assets/FACT-SHEET.pdf",
+  "site": "burjkhalifa.ae",
+  "title": "(not accessible)",
+  "content": "HTTP 403; snippet: \"900 residences including studios and one, two, three and four-bedroom apartments\"",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ },
+ {
+  "url": "https://web.archive.org/",
+  "site": "web.archive.org",
+  "title": "(not accessible)",
+  "content": "blocked by this environment's network policy - no archived copies could be checked",
+  "unit_types": [],
+  "floors": "unknown",
+  "direct_files": [],
+  "accessible": false,
+  "local_copy": null
+ }
+]

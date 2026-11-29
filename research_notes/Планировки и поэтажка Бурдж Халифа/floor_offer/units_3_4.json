@@ -1,0 +1,240 @@
+{
+ "units": [
+  {
+   "unit_folder": "Unit_03",
+   "type_label": "3 Bedroom + Maids room",
+   "total_area_sqft": 2663,
+   "total_area_sqm": null,
+   "printed_unit_number": "Unit No 03 (title text only; no loc code)",
+   "floor_number": null,
+   "key_plan": {
+    "present": false,
+    "description": "No key plan on the sheet. Only title text, a type/size line, the plan, and a faded decorative curtain photo at right.",
+    "north_arrow": "none",
+    "highlighted_position": "n/a"
+   },
+   "geometry_notes": "Plan drawn with the core/entrance (ENT LOBBY, maid, WCs, utility) along the bottom edge; all glazing is a convex curved edge on top and right. Left: master bedroom with curved NW corner; Bedroom 2 and Bedroom 3 under two successive lobes of the curve (a shallow notch between them); living room on the right under a long arc running down to a sharp pointed tip at bottom-right where DINING sits; kitchen behind dining. Looks like a rounded wing tip/rounded corner on a Y-tower arm: glazing wraps ~180 deg around top-right, flat/core side at bottom. Not stated whether mirrored. Only unit-relative orientation (plan up = glass side), no compass given. Areas printed in metres only; only the total is printed in sq ft.",
+   "rooms": [
+    {
+     "name": "Master bedroom",
+     "area_sqm": null,
+     "dimensions": "3.8M X 6.3M"
+    },
+    {
+     "name": "Bedroom 2",
+     "area_sqm": null,
+     "dimensions": "4.3M X 6.1M"
+    },
+    {
+     "name": "Bedroom 3",
+     "area_sqm": null,
+     "dimensions": "3.6M X 4.4M"
+    },
+    {
+     "name": "Living room",
+     "area_sqm": null,
+     "dimensions": "9.9M X 8.6M"
+    },
+    {
+     "name": "Dining",
+     "area_sqm": null,
+     "dimensions": "5.9M X 8.5M"
+    },
+    {
+     "name": "Kitchen",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "En suite (master)",
+     "area_sqm": null,
+     "dimensions": "2.8M X 2.6M"
+    },
+    {
+     "name": "Walk-in dressing",
+     "area_sqm": null,
+     "dimensions": "2.6M X 2.5M"
+    },
+    {
+     "name": "En suite (bed 2)",
+     "area_sqm": null,
+     "dimensions": "3.1M X 1.7M"
+    },
+    {
+     "name": "En suite (bed 3)",
+     "area_sqm": null,
+     "dimensions": "1.6M X 2.7M"
+    },
+    {
+     "name": "Maid's room",
+     "area_sqm": null,
+     "dimensions": "1.5M X 2.0M"
+    },
+    {
+     "name": "Utility room",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "Powder room",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "W.C (x2)",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "W/D",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    }
+   ],
+   "photos": [
+    {
+     "file": "Unit_03_Photo_01_4K.jpg",
+     "what_visible": "Living area/corner with big round column; floor-to-ceiling glass on a curved edge at left. Through glass: hazy flat low-rise city to far horizon, a dark glass tower with lattice/crown top at lower left at similar/lower height, faint coast at horizon. Built-in wall unit and kitchen island at the back. very hazy; steep downward view; apparent high floor",
+     "sector": "OTHER",
+     "confidence": "low",
+     "room": "Living/dining area (curved glazing)",
+     "facade_part": "curved lobe (glass bends around corner in back)"
+    },
+    {
+     "file": "Unit_03_Photo_02_4K.jpg",
+     "what_visible": "Bedroom, narrow room, single window wall with blue curtains. Through glass: hazy low-rise city, coastline and artificial island (Palm-like) on horizon, a sail/spire-shaped tower top at bottom of window. Steep down view.",
+     "sector": "SEA",
+     "confidence": "medium",
+     "room": "Bedroom (Bedroom 2 or 3 likely; inference)",
+     "facade_part": "lobe glazing, slightly curved"
+    },
+    {
+     "file": "Unit_03_Photo_03_4K.jpg",
+     "what_visible": "Furnished bedroom (blue bed, white fitted wardrobes, mirror). Left window: dense high-rise cluster (Dubai Marina/JLT-style towers, one with EMAAR sign on a building), Dubai Mall rooftop/Boulevard-area buildings at lower left, Business Bay/desert haze beyond.",
+     "sector": "BLVD",
+     "confidence": "medium",
+     "room": "Bedroom (furnished, likely master or bedroom 2)",
+     "facade_part": "glazed side wall (flat/slightly curved)"
+    },
+    {
+     "file": "Unit_03_Photo_04_4K.jpg",
+     "what_visible": "Empty corner bedroom with 3-panel glass wall. View: hazy low-rise Jumeirah/Al Safa grid, coastline with Palm-like islands on horizon; in the foreground a pointed lattice-crowned tower and an oval EMAAR-signed roof (Dubai Mall area) and Sheikh Zayed Road below. Same direction as photo 2.",
+     "sector": "SEA",
+     "confidence": "medium",
+     "room": "Bedroom",
+     "facade_part": "slightly curved glazing, corner"
+    },
+    {
+     "file": "Unit_03_Photo_05_4K.jpg",
+     "what_visible": "Small empty room with doors only, no window (probably maid's room or utility).",
+     "sector": "NONE",
+     "confidence": "high",
+     "room": "Maid's room (inferred)",
+     "facade_part": "none"
+    },
+    {
+     "file": "Unit_03_Photo_06_4K.jpg",
+     "what_visible": "Empty bedroom, no window in frame; ensuite door open, sun patch on wall suggests window opposite camera.",
+     "sector": "NONE",
+     "confidence": "high",
+     "room": "Bedroom with en suite (inferred)",
+     "facade_part": "none"
+    }
+   ]
+  },
+  {
+   "unit_folder": "Unit_04",
+   "type_label": "3 Bedroom + Maids room",
+   "total_area_sqft": 2923,
+   "total_area_sqm": null,
+   "printed_unit_number": "Unit No 04 (title text only; no loc code)",
+   "floor_number": null,
+   "key_plan": {
+    "present": false,
+    "description": "No key plan on the sheet, same layout as Unit_03 sheet.",
+    "north_arrow": "none",
+    "highlighted_position": "n/a"
+   },
+   "geometry_notes": "Core/entrance (ENT LOBBY, maid, powder room, lift-side) at bottom centre. Right part is a large convex curved glazed edge (living, dining at bottom-right tip, Bedroom 3 at upper end of arc) very similar to Unit 03 right lobe. Left part is a straight-sided angled wing extending to the upper left with a diagonal flat glazed end: master bedroom, bedroom 2 in a narrow wedge, both with long straight glass edges and a pointed tip at top. A second tiny entrance door lower left off the corridor. Overall shape: curved tip on one side plus a ~35-45 deg angled straight wing: consistent with a unit at the junction of two arms of the Y (inner re-entrant/corner) or an arm end adjacent to another wing; not stated. No mirror statement. Reading room (2.3x2.8M) inside the living side. Areas in metres only except total.",
+   "rooms": [
+    {
+     "name": "Master bedroom",
+     "area_sqm": null,
+     "dimensions": "4.45M X 5.4M"
+    },
+    {
+     "name": "En suite (master)",
+     "area_sqm": null,
+     "dimensions": "2.8M X 3.2M"
+    },
+    {
+     "name": "Walk-in dressing (master)",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "Bedroom 2",
+     "area_sqm": null,
+     "dimensions": "4.45M X 4.4M"
+    },
+    {
+     "name": "En suite (bed 2)",
+     "area_sqm": null,
+     "dimensions": "2.1M X 2.6M"
+    },
+    {
+     "name": "Bedroom 3",
+     "area_sqm": null,
+     "dimensions": "3.9M X 3.8M"
+    },
+    {
+     "name": "En suite (bed 3)",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "Reading room",
+     "area_sqm": null,
+     "dimensions": "2.3M X 2.8M"
+    },
+    {
+     "name": "Living",
+     "area_sqm": null,
+     "dimensions": "6.3M X 7.8M"
+    },
+    {
+     "name": "Dining",
+     "area_sqm": null,
+     "dimensions": "5.2M X 4.3M"
+    },
+    {
+     "name": "Kitchen",
+     "area_sqm": null,
+     "dimensions": "3.8M X 3.0M"
+    },
+    {
+     "name": "Maid's room",
+     "area_sqm": null,
+     "dimensions": "3.2M X 2.2M"
+    },
+    {
+     "name": "Walk-in dressing (corridor)",
+     "area_sqm": null,
+     "dimensions": "2.6M X 2.7M"
+    },
+    {
+     "name": "Powder room",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    },
+    {
+     "name": "W/D",
+     "area_sqm": null,
+     "dimensions": "not printed"
+    }
+   ],
+   "photos": [],
+   "photos_note": "Unit_04 Drive folder contains ONLY the floorplan; no photos exist."
+  }
+ ]
+}

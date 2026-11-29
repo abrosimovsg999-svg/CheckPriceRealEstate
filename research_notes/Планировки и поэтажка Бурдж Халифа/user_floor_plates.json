@@ -1,0 +1,92 @@
+[
+ {
+  "levels": "131 (unit 13101); room tags on drawing T128-134-xxx",
+  "source_file": "BK_CS_UNIT_13101_FLOOR_PLAN.jpg (same image = page 3 of Burj Khalifa CS-131-13101 | Emaar Sales Offer--1696855843624.pdf)",
+  "page": 3,
+  "north_arrow": false,
+  "wings": [
+   {
+    "label": "none on drawing (single whole-floor unit)",
+    "bearing_or_direction": "not shown",
+    "units": [
+     {
+      "position": "01",
+      "unit_numbers_shown": [
+       "13101"
+      ],
+      "bedrooms": null,
+      "area_sqft": 8807,
+      "side": "whole floor around core",
+      "order_from_core": null,
+      "view": "not labelled on drawing"
+     }
+    ]
+   }
+  ],
+  "notes": "Whole floor = one unit. Triangular central core around an 'ELEV LOBBY' (room T128-134-001, marked 'W.P. A CENTER OF TOWER'). Three core blocks around the lobby: (a) long block with 3 passenger lifts in a row tagged BD4, BD5, BD6 plus two escape stairs 'STAIR T12' and 'STAIR T13' (tags T129-ST-T12 / T129-ST-T13), vestibules, IT closet, plumb closet; (b) block with two larger lift shafts (one tagged 'BS/F', the other partly legible 'BS..6'), a large blank shaft/room between them, SERV VEST x2, ELEC CLOSET, EM ELEC CLOSET, 11KV RISER, EM 11KV RISER, STORAGE; (c) smaller block with MECH CLOSET, JANITOR CLOSET, SECURITY CLOSET and a wet room. Corridors T128-134-002/003/004 pass between the blocks from the lobby to the perimeter. Usable space is a continuous ring around the core, tagged as two rooms: 'BOUTIQUE OFFICE T128-134-024' and 'BOUTIQUE OFFICE T128-134-025'; 025 includes a large rounded lobe with 2 round columns projecting beyond the general outline (on one side only). Outline is an irregular rounded 3-lobed shape, not three long wings. No wing labels, no view labels, no north arrow, no dimensions. Header table: UNIT NO. 13101 | LOC. CODE BURJ KHALIFA CS-131-13101 | TOTAL AREA 8,807 SQ.FT."
+ },
+ {
+  "levels": "133 (unit 13301); room tags on drawing T128-134-xxx",
+  "source_file": "BK_CS_UNIT_13301_FLOOR_PLAN.jpg (same image = page 3 of Burj Khalifa CS-133-13301 | Emaar Sales Offer--1696851520418.pdf and of Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf)",
+  "page": 3,
+  "north_arrow": false,
+  "wings": [
+   {
+    "label": "none on drawing (single whole-floor unit)",
+    "bearing_or_direction": "not shown",
+    "units": [
+     {
+      "position": "01",
+      "unit_numbers_shown": [
+       "13301"
+      ],
+      "bedrooms": null,
+      "area_sqft": 8807,
+      "side": "whole floor around core",
+      "order_from_core": null,
+      "view": "not labelled on drawing"
+     }
+    ]
+   }
+  ],
+  "notes": "Whole floor = one unit. Triangular central core around an 'ELEV LOBBY' (room T128-134-001, marked 'W.P. A CENTER OF TOWER'). Three core blocks around the lobby: (a) long block with 3 passenger lifts in a row tagged BD4, BD5, BD6 plus two escape stairs 'STAIR T12' and 'STAIR T13' (tags T129-ST-T12 / T129-ST-T13), vestibules, IT closet, plumb closet; (b) block with two larger lift shafts (one tagged 'BS/F', the other partly legible 'BS..6'), a large blank shaft/room between them, SERV VEST x2, ELEC CLOSET, EM ELEC CLOSET, 11KV RISER, EM 11KV RISER, STORAGE; (c) smaller block with MECH CLOSET, JANITOR CLOSET, SECURITY CLOSET and a wet room. Corridors T128-134-002/003/004 pass between the blocks from the lobby to the perimeter. Usable space is a continuous ring around the core, tagged as two rooms: 'BOUTIQUE OFFICE T128-134-024' and 'BOUTIQUE OFFICE T128-134-025'; 025 includes a large rounded lobe with 2 round columns projecting beyond the general outline (on one side only). Outline is an irregular rounded 3-lobed shape, not three long wings. No wing labels, no view labels, no north arrow, no dimensions. Drawing is pixel-for-pixel the same linework as 13101 (only the header table differs). Header: UNIT NO. 13301 | LOC. CODE BURJ KHALIFA CS-133-13301 | TOTAL AREA 8,807 SQ.FT."
+ },
+ {
+  "levels": "128-134 (printed: 'Level 128 to 134 Corporate Suites')",
+  "source_file": "Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf (zoomed fragments: screenshots 17.30.19, 17.39.29, 17.40.02, 17.40.24)",
+  "page": 4,
+  "north_arrow": false,
+  "wings": [
+   {
+    "label": "none on drawing (single whole-floor unit)",
+    "bearing_or_direction": "not shown",
+    "units": [
+     {
+      "position": "01 (unit model '01' per offer p.1)",
+      "unit_numbers_shown": [],
+      "bedrooms": null,
+      "area_sqft": 8807,
+      "side": "whole floor around core",
+      "order_from_core": null,
+      "view": "not labelled on drawing"
+     }
+    ]
+   }
+  ],
+  "notes": "Illustrative fit-out ('Layout of suite shown to illustrate potential arrangement of rooms'). Legend: 1 Reception, 2 Waiting, 3 Majlis, 4 Executive Suite, 5 Private Office, 6 Open office, 7 Workstation, 8 Restroom, 9 Pantry, 10 Conference, 11 Breakout Zone, 12 File/Copy/Fax, 13 Closet, 14 Network Room, 15 Closet, 16 Executive Secretary, 17 Semi-Private office, 18 Staff Break Area, 19 Storage, 20 Service Lift, 21 Passenger's Lift, 22 Terrace. Numbers actually found on the plan: 1 (reception desk in the central lobby), 2, 4, 5 (x9), 7 (x8), 8 (x2), 9 (x2), 10, 11 (x3), 12, 13, 16, 17 (x3), 19, 20 (x2 = two service lifts in one core block), 21 (x3 = three passenger lifts in a row in the long core block). Numbers 3, 6, 14, 15, 18 and 22 (Terrace) were NOT found on the plan at the available resolution, so the terrace position is not established from this drawing. Same core/outline as the shell & core drawing (mirrored/rotated presentation)."
+ },
+ {
+  "levels": "7 (Tier 0), 19 (Tier 1), 43 (Tier 4), 76 (Tier 7), 99 (Tier 9), 122 (Tier 10), 124 (Tier 11), 139? (Tier 12; digit hard to read, could be 138), 144 (Tier 13), 156 (Tier 16), Spire 1 (Tier 22), Spire 3 (Tier 24)",
+  "source_file": "12228.jpg",
+  "page": null,
+  "north_arrow": false,
+  "wings": [
+   {
+    "label": "three wings in Y shape, unlabelled",
+    "bearing_or_direction": "not shown; in the picture one wing points up, two point down-left and down-right",
+    "units": []
+   }
+  ],
+  "notes": "SOM tier diagram, 1000x818 px. Thumbnail plates only - individual units are drawn but no unit numbers/areas are legible, so no unit positions extracted. What is visible: levels 7, 19, 43, 76 are full Y-shaped plates with three wings, a corridor down the middle of each wing and units on both sides; wings get shorter from level 7 to 76 (grey ghost outline shows the plate below / set-back). Levels 99, 122, 124 are compact three-lobed plates around a triangular core; from 139(?)/144 upward the plate is a single shield shape; level 156 smaller still. Elevation is colour-banded by tier 0-27 with 'TOWER BASE' and 'TOP OF PINNACLE'."
+ }
+]

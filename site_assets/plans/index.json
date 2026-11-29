@@ -1,0 +1,62 @@
+{
+ "bk_corporate_suite_13301_level133_shell_core_plan.jpg": {
+  "source_file": "BK_CS_UNIT_13301_FLOOR_PLAN.jpg",
+  "page": null,
+  "levels": "133 (drawing room tags read T128-134-xxx, i.e. typical for 128-134)",
+  "description": "Emaar unit plan, Corporate Suites unit 13301 (loc. code BURJ KHALIFA CS-133-13301), total area 8,807 sq ft. Shell & core whole-floor plan: central elevator lobby, 3-part core, two 'Boutique Office' zones. No north arrow. Same image is embedded as page 3 of both CS-133-13301 sales offers.",
+  "px": [
+   1600,
+   1068
+  ]
+ },
+ "bk_corporate_suite_13101_level131_shell_core_plan.jpg": {
+  "source_file": "BK_CS_UNIT_13101_FLOOR_PLAN.jpg",
+  "page": null,
+  "levels": "131 (drawing room tags read T128-134-xxx)",
+  "description": "Emaar unit plan, Corporate Suites unit 13101 (loc. code BURJ KHALIFA CS-131-13101), total area 8,807 sq ft. Source image is stored rotated 90 deg; rotated here so the title reads upright. Drawing is identical to 13301. No north arrow. Also page 3 of the CS-131-13101 sales offer.",
+  "px": [
+   1600,
+   1068
+  ]
+ },
+ "bk_corporate_suites_levels128-134_fitout_layout_legend.jpg": {
+  "source_file": "Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf",
+  "page": 4,
+  "levels": "128-134",
+  "description": "Emaar marketing sheet 'Level 128 to 134 Corporate Suites, Total area: 8,807 Sqft.' Illustrative fit-out of a whole floor with numbered legend 1-22 (reception, majlis, executive suite, lifts...). Page as embedded in the PDF (title text runs vertically). No north arrow.",
+  "px": [
+   1600,
+   2398
+  ]
+ },
+ "bk_corporate_suites_levels128-134_fitout_layout_plan_only.jpg": {
+  "source_file": "Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf",
+  "page": 4,
+  "levels": "128-134",
+  "description": "Crop of the same sheet: plan only (room numbers readable).",
+  "px": [
+   1600,
+   2225
+  ]
+ },
+ "bk_corporate_suite_shell_core_plan_screenshot.jpg": {
+  "source_file": "Снимок экрана 2024-10-25 в 17.17.16.png",
+  "page": null,
+  "levels": "128-134 (room tags T128-134-xxx)",
+  "description": "Screenshot crop of the Emaar shell & core Corporate Suite plan (same drawing as 13101/13301), text upside-down as in the source. No north arrow.",
+  "px": [
+   1080,
+   887
+  ]
+ },
+ "bk_som_tiers_typical_floor_plates_diagram.jpg": {
+  "source_file": "12228.jpg",
+  "page": null,
+  "levels": "7, 19, 43, 76, 99, 122, 124, 139(?), 144, 156, spire 1, spire 3",
+  "description": "SOM diagram: tower elevation with tiers 0-27 and thumbnail floor plates for Level 7/Tier 0, 19/Tier 1, 43/Tier 4, 76/Tier 7, 99/Tier 9, 122/Tier 10, 124/Tier 11, 139(?)/Tier 12, 144/Tier 13, 156/Tier 16, Spire 1/Tier 22, Spire 3/Tier 24. 1000x818 px, unit numbers not legible. No north arrow.",
+  "px": [
+   1000,
+   818
+  ]
+ }
+}

@@ -1,0 +1,178 @@
+[
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "Studio",
+  "availability": "Vacant",
+  "furnishing_status": "Furnished",
+  "view": "DIFC",
+  "size_sqft": 548,
+  "size_sqm": 50.91,
+  "price_text": "2.65 Million",
+  "price_aed": 2650000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "1 B/R",
+  "availability": "Vacant",
+  "furnishing_status": "Furnished",
+  "view": "Opera District",
+  "size_sqft": 1096,
+  "size_sqm": 101.82,
+  "price_text": "3.5 Million",
+  "price_aed": 3500000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "1 B/R",
+  "availability": "Rented Until Dec 2024",
+  "furnishing_status": "Unfurnished",
+  "view": "Opera District",
+  "size_sqft": 1378,
+  "size_sqm": 128.02,
+  "price_text": "3.65 Million",
+  "price_aed": 3650000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R",
+  "availability": "Rented Until Jan 2025",
+  "furnishing_status": "Unfurnished",
+  "view": "Fountain",
+  "size_sqft": 1639,
+  "size_sqm": 152.27,
+  "price_text": "5.5 Million",
+  "price_aed": 5500000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R",
+  "availability": "Vacant",
+  "furnishing_status": "Unfurnished",
+  "view": "Fountain",
+  "size_sqft": 1428,
+  "size_sqm": 132.67,
+  "price_text": "5.750 Million",
+  "price_aed": 5750000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R",
+  "availability": "Vacant",
+  "furnishing_status": "Upgraded",
+  "view": "Fountain",
+  "size_sqft": 1716,
+  "size_sqm": 159.42,
+  "price_text": "6 Million",
+  "price_aed": 6000000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R",
+  "availability": "Vacant",
+  "furnishing_status": "Furnished",
+  "view": "Fountain",
+  "size_sqft": 1888,
+  "size_sqm": 175.4,
+  "price_text": "6.750 Million",
+  "price_aed": 6750000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R",
+  "availability": "Vacant",
+  "furnishing_status": "Furnished",
+  "view": "Fountain",
+  "size_sqft": 1778,
+  "size_sqm": 165.18,
+  "price_text": "8 Million",
+  "price_aed": 8000000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Upgraded",
+  "view": "DIFC",
+  "size_sqft": 2056,
+  "size_sqm": 191.01,
+  "price_text": "6 Million",
+  "price_aed": 6000000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Upgraded",
+  "view": "SEA",
+  "size_sqft": 2038,
+  "size_sqm": 189.34,
+  "price_text": "6.750 Million",
+  "price_aed": 6750000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Rented Until July 2025",
+  "furnishing_status": "Unfurnished",
+  "view": "SEA",
+  "size_sqft": 2203,
+  "size_sqm": 204.67,
+  "price_text": "7.65 Million",
+  "price_aed": 7650000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Furnished",
+  "view": "Fountain",
+  "size_sqft": 2036,
+  "size_sqm": 189.15,
+  "price_text": "7.65 Million",
+  "price_aed": 7650000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Unfurnished",
+  "view": "SEA",
+  "size_sqft": 2058,
+  "size_sqm": 191.19,
+  "price_text": "7.5 Million",
+  "price_aed": 7500000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Unfurnished",
+  "view": "Fountain",
+  "size_sqft": 2036,
+  "size_sqm": 189.15,
+  "price_text": "8.5 Million",
+  "price_aed": 8500000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "2 B/R + M",
+  "availability": "Vacant",
+  "furnishing_status": "Unfurnished",
+  "view": "SEA",
+  "size_sqft": 2058,
+  "size_sqm": 191.19,
+  "price_text": "8.5 Million",
+  "price_aed": 8500000
+ },
+ {
+  "building": "Burj Khalifa",
+  "bedrooms": "3 B/R+ M",
+  "availability": "Rented",
+  "furnishing_status": "Unfurnished",
+  "view": "DIFC",
+  "size_sqft": 2333,
+  "size_sqm": 216.74,
+  "price_text": "8 Million",
+  "price_aed": 8000000
+ }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "unit_or_type": "13101 (loc. code BURJ KHALIFA CS-131-13101), Office, unit model 01, 'Boutique Office'",
+  "levels": "131",
+  "bedrooms": null,
+  "area_sqft": 8807,
+  "area_sqm": null,
+  "balcony": null,
+  "source_file": "BK_CS_UNIT_13101_FLOOR_PLAN.jpg; Burj Khalifa CS-131-13101 | Emaar Sales Offer--1696855843624.pdf",
+  "page": 3,
+  "notes": "Total area 8,807 sq ft printed; sq m not printed (8,807 sq ft = approx 818.2 sq m by conversion - computed, not printed). Plot area NA. No dimensions, no balcony/terrace area, no key plan. Whole floor."
+ },
+ {
+  "unit_or_type": "13301 (loc. code BURJ KHALIFA CS-133-13301), Office, unit model 01, 'Boutique Office'",
+  "levels": "133",
+  "bedrooms": null,
+  "area_sqft": 8807,
+  "area_sqm": null,
+  "balcony": null,
+  "source_file": "BK_CS_UNIT_13301_FLOOR_PLAN.jpg; Burj Khalifa CS-133-13301 | Emaar Sales Offer--1696851520418.pdf; Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf",
+  "page": 3,
+  "notes": "Total area 8,807 sq ft printed; sq m not printed (approx 818.2 sq m computed). Plot area NA. No dimensions, no balcony/terrace area, no key plan. Whole floor. Identical drawing to 13101."
+ },
+ {
+  "unit_or_type": "Corporate Suites typical floor, Level 128 to 134 (illustrative fit-out)",
+  "levels": "128-134",
+  "bedrooms": null,
+  "area_sqft": 8807,
+  "area_sqm": null,
+  "balcony": "legend lists '22. Terrace' but number 22 not located on the plan",
+  "source_file": "Burj Khalifa CS-133-13301 _ Emaar Sales Offer--1729851538172.pdf",
+  "page": 4,
+  "notes": "Shell & Core; 75 mm floor build-up allowance; ceiling min 3100 mm, up to 3600 mm; fully sprinklered; elevator lobbies unfinished and part of the suite allotment; 3 passenger lifts + 2 service lifts shown."
+ }
+]

@@ -1,0 +1,954 @@
+{
+ "listings": [
+  {
+   "unit": "2002",
+   "listing_url": "https://www.bayut.com/property/details-16038114.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2002",
+   "date": "15.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 2
+  },
+  {
+   "unit": "1902",
+   "listing_url": "https://www.bayut.com/property/details-15289343.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1902",
+   "date": "09.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 3
+  },
+  {
+   "unit": "2509",
+   "listing_url": "https://www.bayut.com/property/details-16869911.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2509",
+   "date": "15.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 4
+  },
+  {
+   "unit": "2505",
+   "listing_url": "https://www.bayut.com/property/details-8648029.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2505",
+   "date": "21.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 5
+  },
+  {
+   "unit": "2309",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-114600232.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2309",
+   "date": "02.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 6
+  },
+  {
+   "unit": "5006",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-142850282.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5006",
+   "date": "22.05.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 7
+  },
+  {
+   "unit": "2521",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-159608622.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2521",
+   "date": "24.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 8
+  },
+  {
+   "unit": "3314",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154592682.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3314",
+   "date": "01.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 9
+  },
+  {
+   "unit": "2207",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-153730382.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2207",
+   "date": "02.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 10
+  },
+  {
+   "unit": "2421",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151892790.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2421",
+   "date": "28.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 11
+  },
+  {
+   "unit": "2121",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-152852589.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2121",
+   "date": "29.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 12
+  },
+  {
+   "unit": "1416",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161412607.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1416",
+   "date": "03.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 13
+  },
+  {
+   "unit": "4710",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-149581986.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4710",
+   "date": "18.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 14
+  },
+  {
+   "unit": "2110",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150473631.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2110",
+   "date": "13.06.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 15
+  },
+  {
+   "unit": "2210",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-132030640.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2210",
+   "date": "18.06.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 16
+  },
+  {
+   "unit": "5704",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-89202731.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5704",
+   "date": "13.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 17
+  },
+  {
+   "unit": "1317",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-130668200.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1317",
+   "date": "28.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 18
+  },
+  {
+   "unit": "1517",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145505379.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1517",
+   "date": "11.03.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 19
+  },
+  {
+   "unit": "2122",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-146463522.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2122",
+   "date": "20.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 20
+  },
+  {
+   "unit": "2023",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-147332442.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2023",
+   "date": "17.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 21
+  },
+  {
+   "unit": "2415",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161888780.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2415",
+   "date": "04.03.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 22
+  },
+  {
+   "unit": "4505",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151923940.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4505",
+   "date": "27.07.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 24
+  },
+  {
+   "unit": "2507",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-139653731.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2507",
+   "date": "13.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 25
+  },
+  {
+   "unit": "6004",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-158693124.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6004",
+   "date": "10.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 26
+  },
+  {
+   "unit": "2213",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-147789618.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2213",
+   "date": "03.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 27
+  },
+  {
+   "unit": "1602",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150015408.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1602",
+   "date": "25.09.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 28
+  },
+  {
+   "unit": "5004",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-128823284.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5004",
+   "date": "11.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 29
+  },
+  {
+   "unit": "8501",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-158719465.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 8501",
+   "date": "24.03.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 30
+  },
+  {
+   "unit": "5205",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-155997187.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5205",
+   "date": "24.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 31
+  },
+  {
+   "unit": "5906",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-132000635.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5906",
+   "date": "22.10.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 32
+  },
+  {
+   "unit": "5906",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154593576.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5906",
+   "date": "22.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 2
+  },
+  {
+   "unit": "1518",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-96951062.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1518",
+   "date": "09.10.2025",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 3
+  },
+  {
+   "unit": "4610",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-126587355.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4610",
+   "date": "05.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 4
+  },
+  {
+   "unit": "5805",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154605329.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5805",
+   "date": "02.07.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 5
+  },
+  {
+   "unit": "1906",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161853872.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1906",
+   "date": "24.06.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 6
+  },
+  {
+   "unit": "5905",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151350586.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5905",
+   "date": "06.07.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 7
+  },
+  {
+   "unit": "3311",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-128830147.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3311",
+   "date": "07.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 8
+  },
+  {
+   "unit": "7204",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-128843180.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 7204",
+   "date": "10.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 9
+  },
+  {
+   "unit": "7705",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-127480236.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 7705",
+   "date": "26.06.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 10
+  },
+  {
+   "unit": "5205",
+   "listing_url": "https://www.bayut.com/property/details-16925872.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5205",
+   "date": "24.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 11
+  },
+  {
+   "unit": "3209",
+   "listing_url": "https://www.bayut.com/property/details-16595274.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3209",
+   "date": "07.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 12
+  },
+  {
+   "unit": "1210",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-144607068.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1210",
+   "date": "30.01.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 13
+  },
+  {
+   "unit": "3109",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161441629.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3109",
+   "date": "03.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 14
+  },
+  {
+   "unit": "8401",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-152358916.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 8401",
+   "date": "09.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 15
+  },
+  {
+   "unit": "2016",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-125158654.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2016",
+   "date": "31.07.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 16
+  },
+  {
+   "unit": "1617",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145506215.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1617",
+   "date": "09.02.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 17
+  },
+  {
+   "unit": "1103",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145053562.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1103",
+   "date": "11.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 18
+  },
+  {
+   "unit": "9601",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-149584291.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 9601",
+   "date": "18.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 19
+  },
+  {
+   "unit": "4408",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-158712062.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4408",
+   "date": "09.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 20
+  },
+  {
+   "unit": "2815",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150473577.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2815",
+   "date": "13.06.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 21
+  },
+  {
+   "unit": "5311",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-135169901.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5311",
+   "date": "23.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 22
+  },
+  {
+   "unit": "1408",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-147760512.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 1408",
+   "date": "12.09.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 23
+  },
+  {
+   "unit": "2713",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154602104.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2713",
+   "date": "14.05.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 24
+  },
+  {
+   "unit": "2604",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-147788264.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2604",
+   "date": "21.09.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 25
+  },
+  {
+   "unit": "2804",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-160530485.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2804",
+   "date": "31.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 26
+  },
+  {
+   "unit": "3104",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-152355903.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3104",
+   "date": "13.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 27
+  },
+  {
+   "unit": "3605",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-155061905.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3605",
+   "date": "01.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 28
+  },
+  {
+   "unit": "2320",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-116814335.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2320",
+   "date": "09.05.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 29
+  },
+  {
+   "unit": "2605",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-159160887.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2605",
+   "date": "12.10.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 30
+  },
+  {
+   "unit": "4514",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-151922691.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4514",
+   "date": "16.09.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 31
+  },
+  {
+   "unit": "3411",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161879200.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3411",
+   "date": "30.07.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 32
+  },
+  {
+   "unit": "2704",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-152355502.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2704",
+   "date": "10.09.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 34
+  },
+  {
+   "unit": "4401",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-153311245.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4401",
+   "date": "28.07.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 2
+  },
+  {
+   "unit": "2704",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154593706.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2704",
+   "date": "10.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 3
+  },
+  {
+   "unit": "5909",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-139223547.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5909",
+   "date": "02.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 4
+  },
+  {
+   "unit": "6109",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-129777445.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6109",
+   "date": "04.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 5
+  },
+  {
+   "unit": "5809",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-129305847.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5809",
+   "date": "07.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 6
+  },
+  {
+   "unit": "3404",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145524260.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3404",
+   "date": "16.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 7
+  },
+  {
+   "unit": "3004",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-110498935.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3004",
+   "date": "12.06.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 8
+  },
+  {
+   "unit": "5409",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-146890674.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5409",
+   "date": "15.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 9
+  },
+  {
+   "unit": "2512",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-145074616.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 2512",
+   "date": "08.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 10
+  },
+  {
+   "unit": "3704",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-155079821.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 3704",
+   "date": "05.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 11
+  },
+  {
+   "unit": "5912",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-149539679.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5912",
+   "date": "07.07.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 12
+  },
+  {
+   "unit": "7210",
+   "listing_url": "https://www.bayut.com/property/details-16530668.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 7210",
+   "date": "15.09.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 13
+  },
+  {
+   "unit": "6710",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-158263628.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6710",
+   "date": "12.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 14
+  },
+  {
+   "unit": "6505",
+   "listing_url": "https://www.bayut.com/property/details-16526011.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6505",
+   "date": "22.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 15
+  },
+  {
+   "unit": "6807",
+   "listing_url": "https://www.bayut.com/property/details-14432895.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6807",
+   "date": "05.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 16
+  },
+  {
+   "unit": "4509",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-130668242.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4509",
+   "date": "20.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 17
+  },
+  {
+   "unit": "4709",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-128352575.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4709",
+   "date": "23.06.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 18
+  },
+  {
+   "unit": "6112",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-162344723.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6112",
+   "date": "12.06.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 19
+  },
+  {
+   "unit": "5807",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-144629079.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5807",
+   "date": "26.06.2025",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 20
+  },
+  {
+   "unit": "7809",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-119049541.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 7809",
+   "date": "13.07.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 21
+  },
+  {
+   "unit": "5301",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-15184310.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5301",
+   "date": "06.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 22
+  },
+  {
+   "unit": "7203",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161399595.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 7203",
+   "date": "08.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 23
+  },
+  {
+   "unit": "6607",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-160080213.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6607",
+   "date": "15.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 24
+  },
+  {
+   "unit": "6309",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-161425203.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6309",
+   "date": "19.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 25
+  },
+  {
+   "unit": "6707",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-150008230.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6707",
+   "date": "02.04.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 26
+  },
+  {
+   "unit": "4508",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-125639136.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4508",
+   "date": "20.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 27
+  },
+  {
+   "unit": "4814",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154608004.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 4814",
+   "date": "05.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 28
+  },
+  {
+   "unit": "5203",
+   "listing_url": "https://www.bayut.com/property/details-15448852.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5203",
+   "date": "10.06.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 29
+  },
+  {
+   "unit": "5812",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-154613983.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 5812",
+   "date": "14.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 30
+  },
+  {
+   "unit": "6001",
+   "listing_url": "https://www.bayut.com/property/details-6307037.html",
+   "probability": null,
+   "selection": "Building 1 / Unit 6001",
+   "date": "06.10.2026",
+   "status": "Found",
+   "source_file": "100-150 Burj Khalifa.xlsx",
+   "source_row": 31
+  }
+ ],
+ "excluded": [
+  {
+   "unit": "T0103",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-162336945.html",
+   "probability": null,
+   "selection": "Unit T0103",
+   "date": "19.08.2026",
+   "status": "Found",
+   "source_file": "0-50 Burj Khalifa.xlsx",
+   "source_row": 23,
+   "project": "Burj Khalifa Area",
+   "area": "Trade Center Second",
+   "land_number": "22",
+   "reason": "Project is not \"BURJ KHALIFA TOWERS\" / Building 1 (different area/land)"
+  },
+  {
+   "unit": "T0103",
+   "listing_url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-khalifa-area-burj-khalifa-162337763.html",
+   "probability": null,
+   "selection": "Unit T0103",
+   "date": "19.08.2026",
+   "status": "Found",
+   "source_file": "51-100 Burj Khalifa.xlsx",
+   "source_row": 33,
+   "project": "Burj Khalifa Area",
+   "area": "Trade Center Second",
+   "land_number": "22",
+   "reason": "Project is not \"BURJ KHALIFA TOWERS\" / Building 1 (different area/land)"
+  }
+ ]
+}

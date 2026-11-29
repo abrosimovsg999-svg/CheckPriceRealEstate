@@ -1,0 +1,28 @@
+16055354|Apartment|1|901|2850000|Prime Location | Demanded Layout | Big size
+17355520|Apartment|2|2056|5900000|Vacant | Large Layout | + Maid
+8255748|Apartment|3|2663|10500000|Best Layout | High Floor | Stunning View
+7375913|Apartment|2|1887|26000000|4 Bedrooms | Brand New Luxury Renovation | Vacant
+8449322|Apartment|2|2053|26000000|2x2BR Merged | Brand New Renovation | Vacant
+17355459|Apartment|2|2053|6200000|Large Layout | DIFC View | Great Condition
+17354111|Apartment|1|1133|3300000|Vacant | Large One Bed | Motivated Seller
+17354251|Apartment|2|1639|6150000|Full Fountain View | Vacant | 2beds+Study
+17354249|Apartment|2|1778|6250000|Famous Type F | Panoramic View | Sea & Opera View
+17319352|Apartment|2|1968|7000000|High Floor/ Fountain Views/ Vacant
+17356144|Apartment|1|1133|3990000|Full Fountain View | Great Condition | Vacant
+17349223|Apartment|1|1096|3500000|High Floor |Opera View |Multiple Options
+17349039|Apartment|2|2056|5500000|Motivated Seller|2+ Maid|Spacious|Multiple Options
+17339913|Apartment|1|1173|3500000|Rare Layout | Spacious Unit | Walk-in Closet
+17331688|Apartment|2|2056|5499999|Exclusive | 2BR + Maid |Spacious |Multiple Options
+17321798|Apartment|2|1639|5100000|Motivated Seller | for Quick Sale | Vacant
+17321671|Apartment|2|1716|5500000|Full Fountain View |High Floor|Multiple Options
+17320618|Apartment|4|4493|35000000|4 bed room Penthouse | Fully Renovated | 180 Views
+17168344|Apartment|3|2333|8500000|1 Lift | 2333 Sqft | No Pillar | Open for Offer
+17174834|Apartment|2|1888|7800000|Fountain View|Panaromic|High Floor|Multiple Option
+17164019|Apartment|1|826|3400000|Full Fountain View | Single lift |Negotiable
+17163767|Apartment|Studio|546|2300000|Investors Deal | Cheapest in Market | Negotiable
+17156870|Apartment|1|986|3000000|Opera View |Motivated Owner | Single Lift
+17141639|Apartment|4|7161|85000000|4BR Penthouse | Spacious | Vacant
+16599827|Apartment|2|2056|6500000|Motivated Seller | Huge Layout | Vacant Unit
+16143802|Apartment|1|1148|3149000|St Regis Branded | High floor | Q4 2026 Handover
+17269608|Apartment|2|2036|9000000|Luxurious Beds | Vacant Unit | Panoramic Views
+16217116|Apartment|2|1888|5750000|Exclusive | 2 Bed D-Type | Opera View | Vacant

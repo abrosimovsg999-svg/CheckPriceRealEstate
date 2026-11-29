@@ -1,0 +1,26 @@
+17002747|Apartment|2|1778|350000|Premium Living | Burj Khalifa | High Floor
+15772352|Apartment|3|2333|549999|Fully Upgraded | 2 Entrances | 1 Lift Access
+16467683|Apartment|2|1778|379900|Vacant | Multiple Units Available | Fountain View
+17226525|Apartment|3|2333|539900|Vacant | Fully Furnished | DIFC View
+16075414|Apartment|2|1546|250000|Burj Khalifa 2BR | Opera & Fountain View | Study Nook
+13841706|Apartment|3|2332|540000|Panoramic Burj Khalifa Views | 3BR + Maid | Luxury
+16844072|Apartment|2|1828|299000|Burj Khalifa View | Large Layout | Luxury Living
+15067505|Apartment|1|1096|190000|Luxury 1 Bedroom | High Floor | Fountain & Skyline View | Burj Khalifa
+16925065|Apartment|2|1828|295000|Burj Khalifa View | Mid Floor | Elegant Unit
+17001291|Apartment|2|1716|360000|Premium Living | 2 Spacious Bedrooms | Iconic
+16988585|Apartment|2|1778|360000|Luxury Living | 2-Bedroom | Burj Khalifa
+16946207|Apartment|2|2036|540000|Luxurious | Fully Upgraded | Full Fountain View
+16756882|Apartment|4|3275|750000|High End Unit | Branded Residence | Vacant
+15467153|Apartment|1|1096|180000|Furnished | Vacant | City View
+15466518|Apartment|2|1639|330000|Furnished | Vacant | City View
+15456255|Apartment|2|1868|480000|Fully Furnished | Vacant | Fountain View
+17341041|Apartment|2|2056|390000|High Floor | Newly Renovated | Dubai Fountain View
+16792212|Apartment|1|1098|189999|Iconic Living | Furnished 1BR | Burj Khalifa
+15847112|Apartment|2|1639|420000|Luxury 2BR + Study | Fountain View | Furnished
+15088414|Apartment|1|1133|229900|BOULEVARD VIEW | HIGH FLOOR | AVAILABLE NOW
+16946675|Apartment|2|1778|360000|Modern Layout | Great Amenities | Prime Location
+16947932|Apartment|2|1716|360000|Prime Location | Family Living | Great Amenities
+15049969|Apartment|3|2333|450000|Luxury 3BR + Maid's | DIFC View | Fully Furnished
+15049846|Apartment|2|1639|330000|Spacious 2BR + Study | DIFC View | Fully Furnished
+15049507|Apartment|1|1133|230000|Luxury 1 Bedroom | Opera View | Furnished or Unfurnished
+16944758|Apartment|1|1098|190000|Lake & Opera View | Spacious | Fully Furnished

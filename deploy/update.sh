@@ -36,8 +36,18 @@ else
   echo "ВНИМАНИЕ: pytest не установлен, тесты пропущены (pip install pytest)."
 fi
 
+# Сверка данных с живым API DLD (без сети она не выполнится — тогда это тоже сигнал). Перезапуск бота
+# не блокируем: код уже проверен тестами, а проблема данных видна в отчёте; итоговый код выхода — 3.
+VERIFY_RC=0
+python3 -m appraiser.dld.verify || VERIFY_RC=$?
+if [ "$VERIFY_RC" -ne 0 ]; then
+  echo "СВЕРКА С ИСТОЧНИКОМ НЕ ПРОЙДЕНА (код $VERIFY_RC): данные в data/dld/ расходятся с API DLD или API недоступен." >&2
+  echo "Разберитесь по отчёту выше до того, как бот начнёт отвечать брокерам." >&2
+fi
+
 if ! git diff --quiet "$OLD_HEAD" HEAD -- deploy/; then
   echo "Изменились файлы deploy/: выполните bash deploy/install.sh, чтобы обновить systemd-юниты."
 fi
 sudo systemctl restart appraiser-bot.service
 echo "Обновлено, бот перезапущен. Копия данных DLD: $BACKUP"
+[ "$VERIFY_RC" -eq 0 ] || exit 3

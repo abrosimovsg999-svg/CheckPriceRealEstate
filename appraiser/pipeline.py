@@ -36,11 +36,14 @@ def _estimate(card: UnitCard, transactions, as_of: date, meta) -> Estimate:
     return estimate_unit(card, transactions, as_of, meta)
 
 
-def _calibration() -> Optional[dict]:
+def _calibration(building_key: Optional[str] = None) -> Optional[dict]:
+    """Backtest figures of ONE building (data/calibration.json is keyed by building); None if it has none."""
     try:
-        return json.loads(config.CALIBRATION_PATH.read_text(encoding="utf-8"))
+        data = json.loads(config.CALIBRATION_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    entry = data.get(building_key) if isinstance(data, dict) and building_key else None
+    return entry if isinstance(entry, dict) else None
 
 
 def read_document(file_path, names=None, inbox=None) -> UnitCard:
@@ -123,7 +126,7 @@ def process_card(card: UnitCard, chat_id) -> PipelineResult:
         except Exception:  # noqa: BLE001 - best effort
             log.exception("listings failed")
     try:
-        text = render.render_answer(est, listings, _calibration())
+        text = render.render_answer(est, listings, _calibration(card.building_key))
         problems = render.validate_answer(text, est)
     except Exception:  # noqa: BLE001
         log.exception("render failed")

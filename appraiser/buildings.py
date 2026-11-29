@@ -39,10 +39,73 @@ BUILDINGS: dict[str, dict] = {
             4: (230.0, 700.0),
         },
         "floors": (1, 163),
+        "unit_number_starts_with_floor": True,
+        "community_en": "Downtown Dubai",
+    },
+    "terraces_marasi_drive": {
+        "name_ru": "The Terraces, Marasi Drive (Business Bay)",
+        "name_en": "The Terraces, Marasi Drive",
+        "community_en": "Business Bay",
+        # Identity in the DLD open data (all 2026 rows, checked 2026-11-29): PROJECT_EN "TERRACES MARASI DRIVE"
+        # (PROJECT_AR "تيراسيس مراسي درايف"), AREA_EN "BUSINESS BAY", PARCEL_ID 3450661: 15 sales, one project
+        # name on one parcel. NOT this building: "Rove Home Marasi Drive" (parcel 3450643, off-plan hotel
+        # apartments), "The Terraces" in Sobha Heartland, Lake Terrace (JLT) and every other *Terraces* project.
+        "dld": {
+            "area_en": ["BUSINESS BAY"],
+            "area_id": None,
+            "parcel_ids": [3450661],
+            "project_names": ["TERRACES MARASI DRIVE"],
+        },
+        # Only names that carry "Marasi Drive": "The Terraces" alone is the name of several unrelated projects.
+        "aliases": [
+            "terraces marasi drive", "the terraces marasi drive", "terraces at marasi drive",
+            "the terraces at marasi drive", "marasi drive terraces", "the terraces by marasi drive",
+            "تيراسيس مراسي درايف", "ذا تيراسيس مراسي درايف", "تيراسز مراسي درايف", "ذا تيراسز مراسي درايف",
+            "террасес марази драйв", "терассес марази драйв", "террасы марази драйв", "зе террасес марази драйв",
+        ],
+        # the community may follow the name ("The Terraces, Marasi Drive, Business Bay, Dubai")
+        "extra_generic_words": ["business", "bay"],
+        # Observed 2026 resale ppsf 1.4k-2.4k here (Business Bay flats overall: p1 ~0.9k, p99 ~3.7k): wide on purpose.
+        "ppsf_bounds": (900.0, 4500.0),
+        # Business Bay flats overall (resale 2026, p1-p99, widened) and this building's own sales
+        # (1BR 93-114 m2, 2BR 105-234 m2, one 4BR 1213 m2).
+        "area_bounds_by_bedrooms": {
+            0: (25.0, 110.0),
+            1: (35.0, 170.0),
+            2: (65.0, 300.0),
+            3: (100.0, 450.0),
+            4: (150.0, 1400.0),
+        },
+        "floors": (1, 80),   # not verified, not used by code
+        # Comp pool: resale only (the default). This building has no developer / pre-registration sales in
+        # the data (all 15 rows are "Sale"/"Delayed Sell", IS_OFFPLAN = 0), so nothing is mixed in.
     },
 }
 
 DEFAULT_AREA_BOUNDS = (25.0, 1500.0)
+
+# Which registered sales make up the comp pool of a building. Default = open-market resale of a finished unit.
+# A building may override it in its registry entry under "comp_pool"; if it admits anything but plain resale it
+# MUST carry a "method_note": render.py prints it in every answer and the answer gate refuses an answer without it.
+DEFAULT_COMP_POOL = {
+    "procedures": ("sale", "delayed sell", "sale on payment plan"),
+    "include_offplan": False,
+    "method_note": None,
+}
+
+
+def comp_pool(building_key: str) -> dict:
+    cfg = dict(DEFAULT_COMP_POOL)
+    cfg.update(BUILDINGS.get(building_key, {}).get("comp_pool", {}))
+    return cfg
+
+
+def floor_from_unit_number(building_key: Optional[str], unit_number: Optional[str]) -> Optional[int]:
+    """Floor from the unit number for buildings numbered floor+two digits (4506 -> 45); else None."""
+    if not building_key or not unit_number or not BUILDINGS.get(building_key, {}).get("unit_number_starts_with_floor"):
+        return None
+    m = re.fullmatch(r"\d{3,4}", unit_number)
+    return int(unit_number[:-2]) if m else None
 
 
 def _norm(s: str) -> str:
@@ -79,7 +142,8 @@ def resolve_building(raw_name: Optional[str]) -> Optional[str]:
         if len(alias) < 8:
             continue
         rest, hits = re.subn(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", " ", n)
-        if hits and all(w in _GENERIC_WORDS for w in rest.split()):
+        allowed = _GENERIC_WORDS | set(BUILDINGS[key].get("extra_generic_words", ()))
+        if hits and all(w in allowed for w in rest.split()):
             return key
     return None
 

@@ -24,11 +24,12 @@ INDEX_MIN_BUCKET = 5  # min sales per half-year bucket for a stable price index
 #           in under half of the cases, inside the wide one in about two thirds.
 WIDE_Q = (10, 90)
 # Sanity floors, not tuned parameters: with a handful of near-identical comps the percentiles collapse
-# (e.g. 9.50-9.55M on 5 sales) and would claim a precision the backtest (median error ~10 %) never had.
+# (e.g. 9.50-9.55M on 5 near-identical sales) and would claim a precision the backtest (median error ~10 %) never had.
 MIN_CORE_HALF_WIDTH = 0.05
 MIN_WIDE_HALF_WIDTH = 0.10
-# Backtest: estimates built on fewer than 10 comps miss far more often (docs/BACKTEST.md).
-FEW_COMPS = 10
+# At least MIN_COMPS (10) analogues are required for any number. Between MIN_COMPS and FEW_COMPS the answer
+# is still capped at confidence C with a warning: the backtest quotes that group separately.
+FEW_COMPS = 15
 
 
 NON_APARTMENT_WORDS = ("office", "shop", "retail", "villa", "land", "plot", "hotel", "commercial",
@@ -174,7 +175,7 @@ def estimate_unit(unit: UnitCard, transactions: list[Transaction], as_of: date,
     reasons_c = [f"аналогов: {len(comps)}", f"с той же планировкой: {n_same} ({share_same:.0%})",
                  f"самая свежая сделка {newest_age} дн. назад", f"ширина основного диапазона {spread:.0%}"]
     score = 0
-    score += 2 if len(comps) >= 10 else (1 if len(comps) >= 7 else 0)
+    score += 2 if len(comps) >= FEW_COMPS else 1
     score += 2 if share_same >= 0.5 else (1 if n_same >= 2 else 0)
     score += 1 if newest_age <= 90 else 0
     score += 2 if spread <= 0.15 else (1 if spread <= 0.25 else 0)

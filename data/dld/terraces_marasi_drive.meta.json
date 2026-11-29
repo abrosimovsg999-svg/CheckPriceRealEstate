@@ -1,0 +1,8 @@
+{
+  "building_key": "terraces_marasi_drive",
+  "fetched_at": "2026-11-29T12:35:45+00:00",
+  "row_count": 15,
+  "min_date": "2026-01-09",
+  "max_date": "2026-11-16",
+  "source": "https://gateway.dubailand.gov.ae/open-data/transactions"
+}

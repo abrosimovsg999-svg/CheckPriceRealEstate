@@ -56,14 +56,17 @@ if [ "${#MISSING_PKGS[@]}" -gt 0 ]; then
   echo "  (без них бот работает: PDF, JPG, PNG, WEBP, DOCX и ZIP открываются штатно)"
 fi
 
-for f in appraiser-bot.service appraiser-dld.service appraiser-dld.timer; do
+for f in appraiser-bot.service appraiser-dld.service appraiser-dld.timer appraiser-dld-verify.service appraiser-dld-verify.timer; do
   sed -e "s#__REPO__#$REPO#g" -e "s#__USER__#$RUN_USER#g" -e "s#__CLAUDE_DIR__#$CLAUDE_DIR#g" \
       -e "s#__PYTHON__#$PYTHON#g" "$REPO/deploy/$f" | sudo tee "/etc/systemd/system/$f" >/dev/null
 done
 sudo systemctl daemon-reload
-sudo systemctl enable --now appraiser-dld.timer
-echo "Обновляю сделки DLD (может занять несколько минут)…"
+sudo systemctl enable --now appraiser-dld.timer appraiser-dld-verify.timer
+echo "Обновляю сделки DLD всех зданий (может занять несколько минут)…"
 sudo systemctl start appraiser-dld.service || echo "Загрузка DLD не удалась — см. journalctl -u appraiser-dld" >&2
+echo "Сверяю сохранённые сделки с живым API DLD…"
+sudo systemctl start appraiser-dld-verify.service \
+  || echo "СВЕРКА С ИСТОЧНИКОМ НЕ ПРОЙДЕНА — см. journalctl -u appraiser-dld-verify; до разбора бота не запускайте." >&2
 
 # Без токена бот сразу завершится, а systemd будет перезапускать его по кругу: не запускаем.
 if grep -Eq '^TELEGRAM_BOT_TOKEN=.+' "$REPO/.env"; then

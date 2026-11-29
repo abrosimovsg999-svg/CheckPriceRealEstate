@@ -9,7 +9,9 @@ from typing import Optional
 from appraiser import buildings
 from appraiser.models import Comp, Transaction, UnitCard
 
-MIN_COMPS = 5
+# Hard minimum of analogues (owner decision, docs/BACKTEST.md): on 5-9 comps the median error was ~24 %
+# against ~9 % on 10 and more.
+MIN_COMPS = 10
 AREA_WINDOW_PCT = 15.0      # similar_area: +-15 %
 SAME_LAYOUT_PCT = 1.5       # same_layout: +-1.5 %
 
@@ -35,10 +37,13 @@ def months_before(d: date, months: int) -> date:
 
 
 def is_eligible_sale(t: Transaction, building_key: str) -> bool:
+    cfg = buildings.comp_pool(building_key)
     p = (t.procedure_en or "").strip().lower()
-    if p not in ELIGIBLE_PROCEDURES or any(w in p for w in _EXCLUDE_WORDS):
+    allowed = frozenset(cfg["procedures"])
+    # the exclusion words never veto a procedure the building's registry entry explicitly admits
+    if p not in allowed or any(w in p for w in _EXCLUDE_WORDS if not any(w in a for a in allowed)):
         return False
-    if t.building_key != building_key or t.is_offplan:
+    if t.building_key != building_key or (t.is_offplan and not cfg["include_offplan"]):
         return False
     if (t.prop_type_en or "").lower() != "unit" or (t.prop_sub_type_en or "").lower() != "flat":
         return False

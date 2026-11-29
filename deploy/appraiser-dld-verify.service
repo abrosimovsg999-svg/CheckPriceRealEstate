@@ -1,0 +1,18 @@
+[Unit]
+Description=Verify stored DLD transactions against the live DLD API
+After=network-online.target
+Wants=network-online.target
+
+# Exit code 1 = a stored sale differs from the live API, is missing there, or the API could not be reached:
+# the unit ends in "failed" state and the report is in the journal (journalctl -u appraiser-dld-verify).
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=__REPO__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__PYTHON__ -m appraiser.dld.verify
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=appraiser-dld-verify
+TimeoutStartSec=20min
+NoNewPrivileges=true

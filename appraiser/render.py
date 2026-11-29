@@ -106,6 +106,21 @@ def calibration_line(calibration: Optional[dict], bedrooms: Optional[int],
             f"(медиана: в половине случаев меньше, в половине больше).{tail}")
 
 
+NO_CALIBRATION = ("Точность метода по этому зданию на прошлых сделках не проверена (для бэктеста пока нет данных): "
+                  "считайте оценку ориентиром.")
+
+
+def _pool_note(key: Optional[str]) -> Optional[str]:
+    """Building-specific method note (e.g. the sales are developer sales, not resales); None for plain resale."""
+    if not key:
+        return None
+    try:
+        from .buildings import comp_pool
+        return comp_pool(key).get("method_note")
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _doc_block(e: Estimate) -> list[str]:
     u = e.unit
     doc = {"title_deed": "Title Deed", "oqood": "Oqood", "manual": "введено вручную"}.get(u.doc_type, u.doc_type)
@@ -185,11 +200,13 @@ def render_answer(estimate: Estimate, listings=None, calibration: Optional[dict]
             out.append(f"Период расширен до {e.period_months} месяцев: за 12 месяцев сделок было мало.")
         method = "Метод: медиана цены за фт² по сделкам-аналогам × площадь юнита"
         out.append(method + ("; " + "; ".join(e.notes) if e.notes else "") + ".")
+        pool_note = _pool_note(e.unit.building_key)
+        if pool_note:
+            out.append(f"⚠ {pool_note}")
         reasons = "; ".join(e.confidence_reasons)
         out.append(f"Уверенность: {e.confidence}" + (f" ({reasons})" if reasons else ""))
         cal = calibration_line(calibration, e.unit.bedrooms, len(e.comps))
-        if cal:
-            out.append(cal)
+        out.append(cal or NO_CALIBRATION)
         out += [f"⚠ {w}" for w in e.warnings]      # next to the number, not below the fold
         out += [""] + _comp_lines(e)
         if listings:
@@ -254,6 +271,9 @@ def validate_answer(text: str, estimate: Estimate) -> list[str]:
             problems.append("нет пометки о расширенном периоде")
         if not (0 < e.wide_low_aed <= e.low_aed <= e.mid_aed <= e.high_aed <= e.wide_high_aed):
             problems.append("диапазоны нарушают порядок")
+        note = _pool_note(e.unit.building_key)
+        if note and note not in text:
+            problems.append("нет обязательной пометки о составе сделок для этого здания")
         if "Что не учтено" not in text or "Пришлите — оценим точнее" not in text:
             problems.append("нет блока «что не учтено» или «что прислать»")
         if _FOREIGN_PRICE.search(_doc_part(text)):

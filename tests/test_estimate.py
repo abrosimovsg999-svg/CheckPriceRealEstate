@@ -13,39 +13,48 @@ def pool(n, d=date(2026, 8, 1), base=3_000_000, step=100_000):
     return [tx(i, d, price=base + i * step) for i in range(n)]
 
 
-def test_five_comps_ok_and_hand_computed():
-    # prices 3.0..3.4M on 100 m2 -> ppsf values; median = 3.2M price
-    t = pool(5)
+def test_ten_comps_ok_and_hand_computed():
+    # prices 3.00..3.18M (step 20k) on 100 m2 -> median = 3.09M
+    t = pool(10, step=20_000)
     e = estimate_unit(unit(), t, AS_OF, method="v1_median_iqr")
-    assert e.status == "ok" and e.method == "v1_median_iqr" and len(e.comps) == 5
-    assert e.mid_aed == pytest.approx(3_200_000)
-    # P25/P75 = 3.1M/3.3M are within 5 % of the middle -> the core range is floored at +-5 %
-    assert e.low_aed == pytest.approx(3_200_000 * 0.95) and e.high_aed == pytest.approx(3_200_000 * 1.05)
-    # P10/P90 = 3.04M/3.36M are within 10 % -> the possible range is floored at +-10 %
-    assert e.wide_low_aed == pytest.approx(3_200_000 * 0.90) and e.wide_high_aed == pytest.approx(3_200_000 * 1.10)
+    assert e.status == "ok" and e.method == "v1_median_iqr" and len(e.comps) == 10
+    assert e.mid_aed == pytest.approx(3_090_000)
+    # P25/P75 = 3.045M/3.135M are within 5 % of the middle -> the core range is floored at +-5 %
+    assert e.low_aed == pytest.approx(3_090_000 * 0.95) and e.high_aed == pytest.approx(3_090_000 * 1.05)
+    # P10/P90 = 3.018M/3.162M are within 10 % -> the possible range is floored at +-10 %
+    assert e.wide_low_aed == pytest.approx(3_090_000 * 0.90) and e.wide_high_aed == pytest.approx(3_090_000 * 1.10)
     assert e.wide_low_aed <= e.low_aed <= e.mid_aed <= e.high_aed <= e.wide_high_aed
-    assert e.confidence == "C" and any("Мало аналогов (5" in w for w in e.warnings)   # < 10 comps
-    assert e.ppsf_mid == pytest.approx(3_200_000 / (100 * SQFT_PER_SQM))
+    assert e.confidence == "C" and any("Мало аналогов (10, меньше 15" in w for w in e.warnings)   # < 15 comps
+    assert e.ppsf_mid == pytest.approx(3_090_000 / (100 * SQFT_PER_SQM))
     assert not e.period_widened and e.period_months == 12
 
 
-def test_four_comps_insufficient_no_numbers():
-    e = estimate_unit(unit(), pool(4), AS_OF)
+def test_min_comps_is_ten():
+    from appraiser.comps import MIN_COMPS
+    assert MIN_COMPS == 10
+
+
+def test_nine_comps_insufficient_no_numbers():
+    e = estimate_unit(unit(), pool(9), AS_OF)
     assert e.status == "insufficient_data"
     assert e.mid_aed is None and e.low_aed is None and e.high_aed is None and not e.comps
-    assert "4" in e.reasons[0]
+    assert "9" in e.reasons[0] and "минимум 10" in e.reasons[0]
+    assert estimate_unit(unit(), pool(10), AS_OF).status == "ok"
 
 
 def test_widening_12_to_24():
-    t = pool(3, date(2026, 8, 1)) + [tx(10 + i, date(2025, 2, 1), price=3_000_000 + i * 50_000) for i in range(3)]
+    t = pool(6, date(2026, 8, 1)) + [tx(10 + i, date(2025, 2, 1), price=3_000_000 + i * 50_000) for i in range(4)]
     e = estimate_unit(unit(), t, AS_OF, method="v1_median_iqr")
-    assert e.status == "ok" and e.period_widened and e.period_months == 24 and len(e.comps) == 6
-    t2 = pool(3, date(2026, 8, 1)) + [tx(10 + i, date(2024, 1, 1)) for i in range(3)]   # too old
+    assert e.status == "ok" and e.period_widened and e.period_months == 24 and len(e.comps) == 10
+    # 9 in 24 months -> still insufficient; 10 within the first 12 months -> no widening
+    assert estimate_unit(unit(), t[:-1], AS_OF).status == "insufficient_data"
+    assert not estimate_unit(unit(), pool(10), AS_OF).period_widened
+    t2 = pool(6, date(2026, 8, 1)) + [tx(10 + i, date(2024, 1, 1)) for i in range(6)]   # too old
     assert estimate_unit(unit(), t2, AS_OF).status == "insufficient_data"
 
 
 def test_future_and_other_bedrooms_ignored():
-    t = pool(4) + [tx(99, date(2026, 12, 1)), tx(98, date(2026, 8, 1), bed=2)]
+    t = pool(9) + [tx(99, date(2026, 12, 1)), tx(98, date(2026, 8, 1), bed=2)]
     assert estimate_unit(unit(), t, AS_OF).status == "insufficient_data"
     assert estimate_unit(unit(), t + [tx(97, AS_OF)], AS_OF).status == "ok"   # on as_of counts
 
@@ -69,17 +78,18 @@ def test_rejected_unknown_building():
 
 
 def test_confidence_and_warnings():
-    e = estimate_unit(unit(), pool(12, step=10_000), AS_OF)
+    e = estimate_unit(unit(), pool(16, step=10_000), AS_OF)
     assert e.confidence == "A"
-    wide = [tx(i, date(2026, 8, 1), price=2_000_000 + i * 600_000) for i in range(6)]
+    assert estimate_unit(unit(), pool(12, step=10_000), AS_OF).confidence == "C"   # 10-14 comps never above C
+    wide = [tx(i, date(2026, 8, 1), price=2_000_000 + i * 600_000) for i in range(10)]
     e2 = estimate_unit(unit(), wide, AS_OF)
     assert any("широкий" in w for w in e2.warnings)
-    stale = estimate_unit(unit(), pool(5, date(2026, 5, 1)), AS_OF)
+    stale = estimate_unit(unit(), pool(10, date(2026, 5, 1)), AS_OF)
     assert any("более 45" in w for w in stale.warnings)
 
 
 def test_all_methods_invariants():
-    t = pool(8)
+    t = pool(12)
     for m in ("v1_median_iqr", "v2_layout_priority", "v3_time_adjusted", "v1_p20_p80"):
         e = estimate_unit(unit(), t, AS_OF, method=m)
         assert e.status == "ok" and 0 < e.wide_low_aed <= e.low_aed <= e.mid_aed <= e.high_aed <= e.wide_high_aed
@@ -87,25 +97,25 @@ def test_all_methods_invariants():
 
 def test_v2_weights_same_layout():
     same = [tx(i, date(2026, 8, 1), area=100, price=4_000_000) for i in range(3)]
-    other = [tx(10 + i, date(2026, 8, 1), area=110, price=3_000_000 + i * 10_000) for i in range(4)]
+    other = [tx(10 + i, date(2026, 8, 1), area=110, price=3_000_000 + i * 10_000) for i in range(8)]
     v1 = estimate_unit(unit(), same + other, AS_OF, method="v1_median_iqr")
     v2 = estimate_unit(unit(), same + other, AS_OF, method="v2_layout_priority")
     assert v2.mid_aed > v1.mid_aed
 
 
 def test_core_and_wide_ranges_hand_computed():
-    # 11 comps, prices 2.0M..4.0M step 0.2M on 100 m2: P10=2.2M P25=2.5M P50=3.0M P75=3.5M P90=3.8M
-    t = [tx(i, date(2026, 8, 1), price=2_000_000 + i * 200_000) for i in range(11)]
+    # 21 comps, prices 2.0M..6.0M step 0.2M on 100 m2: P10=2.4M P25=3.0M P50=4.0M P75=5.0M P90=5.6M
+    t = [tx(i, date(2026, 8, 1), price=2_000_000 + i * 200_000) for i in range(21)]
     e = estimate_unit(unit(), t, AS_OF, method="v1_median_iqr")
     assert (e.wide_low_aed, e.low_aed, e.mid_aed, e.high_aed, e.wide_high_aed) == pytest.approx(
-        (2_200_000, 2_500_000, 3_000_000, 3_500_000, 3_800_000))
-    assert e.ppsf_low == pytest.approx(2_500_000 / (100 * SQFT_PER_SQM))
+        (2_400_000, 3_000_000, 4_000_000, 5_000_000, 5_600_000))
+    assert e.ppsf_low == pytest.approx(3_000_000 / (100 * SQFT_PER_SQM))
     assert not any("Мало аналогов" in w for w in e.warnings)
 
 
 def test_identical_comps_do_not_give_a_point_estimate():
-    # real case: 3BR 247.4 m2, five sales at 9.5-9.6M -> the old code answered "9 500 000 - 9 550 000"
-    t = [tx(i, date(2026, 8, 1), area=247.4, price=9_500_000, bed=3) for i in range(5)]
+    # real case: 3BR 247.4 m2, ten sales at 9.5M -> a point estimate would claim precision the data never had
+    t = [tx(i, date(2026, 8, 1), area=247.4, price=9_500_000, bed=3) for i in range(10)]
     e = estimate_unit(unit(area=247.4, bed=3), t, AS_OF)
     assert e.mid_aed == pytest.approx(9_500_000)
     assert e.low_aed == pytest.approx(9_025_000) and e.high_aed == pytest.approx(9_975_000)

@@ -132,12 +132,9 @@ def _resolve_building(raw: str) -> Optional[str]:
 
 
 def infer_floor(building_key: Optional[str], unit_number: Optional[str]) -> Optional[int]:
-    """Burj Khalifa units start with the floor: 4506 -> 45, 106 -> 1."""
-    if building_key != "burj_khalifa" or not unit_number:
-        return None
-    if re.fullmatch(r"\d{3,4}", unit_number):
-        return int(unit_number[:-2])
-    return None
+    """Buildings whose unit numbers start with the floor (registry flag): 4506 -> 45, 106 -> 1."""
+    from .buildings import floor_from_unit_number
+    return floor_from_unit_number(building_key, unit_number)
 
 
 def card_from_llm_text(text: str, source_file: Optional[str] = None) -> UnitCard:

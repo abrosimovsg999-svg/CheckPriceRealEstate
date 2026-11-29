@@ -1,11 +1,14 @@
 """Pull Dubai Land Department sales and keep the ones that belong to a registered building.
 
-    python -m appraiser.dld.fetch [--building burj_khalifa] [--months 60] [--full] [--merge-from old.csv]
+    python -m appraiser.dld.fetch [--building KEY] [--months 60] [--full] [--merge-from old.csv]
 
-The open-data endpoint cannot filter by project (P_AREA_ID is not discoverable and AREA_EN is the
-whole Downtown district), so every month of all-Dubai sales is pulled page by page and filtered
-client-side. Re-runs are incremental: the last 60 days are re-pulled and merged by transaction number
-(`--full` re-pulls the whole period).
+Without --building ALL buildings of the registry (appraiser/buildings.py) are updated from ONE pull.
+The open-data endpoint cannot filter by project (P_AREA_ID is not discoverable and AREA_EN is a whole
+district), so every month of all-Dubai sales is pulled page by page (~145k rows, minutes) and filtered
+client-side, once, for every building. Re-runs are incremental per building: the last 60 days after the
+building's newest stored sale are re-pulled (the pull starts at the earliest of these) and merged by
+transaction number (`--full` re-pulls the whole period). The data gate below applies to each building
+separately: one failing building leaves its own files untouched, the others are still written, exit code 1.
 
 Facts about the API checked live (2026-11-29), which the code relies on:
   * It serves ONLY the current calendar year. A window in a previous year returns HTTP 200 with zero
@@ -267,45 +270,90 @@ def write_dataset(key: str, merged: dict[str, dict], old_count: int, data_dir: P
 
 # ---------------------------------------------------------------- driver
 
-def run(key: str, months: int = 60, today: Optional[date] = None, data_dir: Path = DATA_DIR,
-        fetcher: Callable[[date, date], list[dict]] = fetch_window, workers: int = 3,
-        dump_area_rows: Optional[Path] = None, log=print, full: bool = False) -> dict:
-    if key not in buildings.BUILDINGS:
-        raise DataGateError(f"unknown building {key}")
+def classify_rows(raw: Iterable[dict], keys: Iterable[str]) -> dict[str, list[dict]]:
+    """Raw all-Dubai rows -> {building key: normalised CSV rows}. A row that two registry entries both claim
+    is a registry error (their matchers must be disjoint): the gate stops instead of guessing."""
+    keys = list(keys)
+    out: dict[str, list[dict]] = {k: [] for k in keys}
+    for r in raw:
+        hit = [k for k in keys if buildings.row_matches(k, r.get("AREA_EN"), r.get("PROJECT_EN"), r.get("PARCEL_ID"))]
+        if len(hit) > 1:
+            raise DataGateError(f"row {r.get('TRANSACTION_NUMBER')} matches several buildings {hit}: fix the registry")
+        if hit:
+            n = normalise(r, hit[0])
+            if n:
+                out[hit[0]].append(n)
+    return out
+
+
+def run_many(keys: Iterable[str], months: int = 60, today: Optional[date] = None, data_dir: Path = DATA_DIR,
+             fetcher: Callable[[date, date], list[dict]] = fetch_window, workers: int = 3,
+             dump_area_rows: Optional[Path] = None, log=print, full: bool = False) -> tuple[dict, dict]:
+    """One pull of the all-Dubai windows for all `keys`; the gate and the write are per building.
+    Returns ({key: meta}, {key: error message}). A failed pull raises before anything is written."""
+    keys = list(keys)
+    for key in keys:
+        if key not in buildings.BUILDINGS:
+            raise DataGateError(f"unknown building {key}")
     today = today or date.today()
-    old = read_existing(key, data_dir)
     full_start = today - timedelta(days=months * 31)
-    if old and not full:
-        # incremental: re-pull the tail. (The API has no history before 1 January of this year, so a
-        # "shallow" file is normal and must not trigger a full pull on every run.)
-        start = max(date.fromisoformat(max(r["date"] for r in old.values())) - timedelta(days=REFETCH_DAYS), full_start)
-        start = min(start, today)
-    else:
-        # nothing before 1 January of the current year can be served: do not ask for it
-        start = max(full_start, date(today.year, 1, 1))
+    year_start = max(full_start, date(today.year, 1, 1))   # nothing before 1 January can be served
+    old: dict[str, dict] = {}
+    starts = []
+    for key in keys:
+        old[key] = read_existing(key, data_dir)
+        if old[key] and not full:
+            # incremental: re-pull the tail. (The API has no history before 1 January of this year, so a
+            # "shallow" file is normal and must not trigger a full pull on every run.)
+            st = max(date.fromisoformat(max(r["date"] for r in old[key].values())) - timedelta(days=REFETCH_DAYS), full_start)
+            starts.append(min(st, today))
+        else:
+            starts.append(year_start)
+    start = min(starts)
     windows = month_windows(start, today, OVERLAP_DAYS)
-    log(f"pulling {len(windows)} windows {windows[0][0]}..{today}, existing rows: {len(old)}")
+    log(f"pulling {len(windows)} windows {windows[0][0]}..{today} for {len(keys)} building(s): "
+        + ", ".join(f"{k} ({len(old[k])} rows)" for k in keys))
 
     def one(w):
         raw = fetcher(*w)
         log(f"  {w[0]}..{w[1]}: {len(raw)} rows")
         return raw
 
-    new: list[dict] = []
+    new: dict[str, list[dict]] = {k: [] for k in keys}
     area_rows: list[dict] = []
+    areas = {a for k in keys for a in buildings.BUILDINGS[k]["dld"]["area_en"]}
     with ThreadPoolExecutor(workers) as ex:
         for raw in ex.map(one, windows):
-            new.extend(select_building_rows(raw, key))
+            for k, rows in classify_rows(raw, keys).items():
+                new[k].extend(rows)
             if dump_area_rows:
-                a = buildings.BUILDINGS[key]["dld"]["area_en"]
-                area_rows.extend(r for r in raw if str(r.get("AREA_EN") or "").upper() in a)
+                area_rows.extend(r for r in raw if str(r.get("AREA_EN") or "").upper() in areas)
     if dump_area_rows:
         dump_area_rows.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in area_rows))
-    merged = merge(old, new)
-    meta = write_dataset(key, merged, len(old), data_dir, required_ids=old.keys())
-    log(f"wrote {meta['row_count']} rows {meta['min_date']}..{meta['max_date']} "
-        f"(new: {len(merged) - len(old)}, pulled for the building: {len(new)})")
-    return meta
+    metas: dict[str, dict] = {}
+    errors: dict[str, str] = {}
+    for key in keys:
+        try:
+            merged = merge(old[key], new[key])
+            meta = write_dataset(key, merged, len(old[key]), data_dir, required_ids=old[key].keys())
+        except DataGateError as e:
+            errors[key] = str(e)
+            log(f"{key}: DATA GATE FAILED: {e}")
+            continue
+        metas[key] = meta
+        log(f"{key}: wrote {meta['row_count']} rows {meta['min_date']}..{meta['max_date']} "
+            f"(new: {len(merged) - len(old[key])}, pulled for the building: {len(new[key])})")
+    return metas, errors
+
+
+def run(key: str, months: int = 60, today: Optional[date] = None, data_dir: Path = DATA_DIR,
+        fetcher: Callable[[date, date], list[dict]] = fetch_window, workers: int = 3,
+        dump_area_rows: Optional[Path] = None, log=print, full: bool = False) -> dict:
+    """One building (a pull is still one all-Dubai pull). Raises DataGateError if the gate fails."""
+    metas, errors = run_many([key], months, today, data_dir, fetcher, workers, dump_area_rows, log, full)
+    if errors:
+        raise DataGateError(errors[key])
+    return metas[key]
 
 
 def merge_from(key: str, other_csv: Path, data_dir: Path = DATA_DIR, log=print) -> dict:
@@ -328,7 +376,7 @@ def merge_from(key: str, other_csv: Path, data_dir: Path = DATA_DIR, log=print) 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--building", default="burj_khalifa")
+    ap.add_argument("--building", default=None, help="registry key; default: all buildings of the registry")
     ap.add_argument("--months", type=int, default=60)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--dump-area-rows", type=Path, default=None, help="debug: save all raw rows of the DLD area")
@@ -338,9 +386,16 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         if a.merge_from:
+            if not a.building:
+                ap.error("--merge-from needs --building")
             merge_from(a.building, a.merge_from)
             return 0
-        run(a.building, a.months, workers=a.workers, dump_area_rows=a.dump_area_rows, full=a.full)
+        keys = [a.building] if a.building else list(buildings.BUILDINGS)
+        _, errors = run_many(keys, a.months, workers=a.workers, dump_area_rows=a.dump_area_rows, full=a.full)
+        if errors:
+            for k, msg in errors.items():
+                print(f"DATA GATE FAILED [{k}]: {msg}", file=sys.stderr)
+            return 1
     except DataGateError as e:
         print(f"DATA GATE FAILED: {e}", file=sys.stderr)
         return 1

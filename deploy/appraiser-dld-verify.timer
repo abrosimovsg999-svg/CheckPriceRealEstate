@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly check of stored DLD data against the live DLD API
+
+# Weekly, after the nightly refresh (02:30). Missed runs are made up after a reboot.
+[Timer]
+OnCalendar=Mon *-*-* 05:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,6 +1,10 @@
 """Walk-forward leave-one-out backtest on real DLD sales.
 
-    python -m appraiser.backtest [--building burj_khalifa] [--months 36] [--write]
+    python -m appraiser.backtest [--building KEY] [--months 36] [--write]
+
+Without --building every registry building is checked; --write regenerates docs/BACKTEST.md (one section per
+building) and data/calibration.json ({building key: figures of the method the bot runs}). A building with no
+scored estimate gets no calibration entry.
 
 For every eligible sale in the window a UnitCard is built from its area and bedrooms and estimated
 using ONLY transactions dated strictly before that sale (no leakage, same-day sales excluded).
@@ -14,8 +18,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Optional
 
-from appraiser import estimate as est
-from appraiser.comps import is_eligible_sale, months_before
+from appraiser import buildings, estimate as est
+from appraiser.comps import MIN_COMPS, is_eligible_sale, months_before
 from appraiser.dld.store import load_meta, load_transactions
 from appraiser.models import Transaction, UnitCard
 
@@ -108,51 +112,89 @@ def _fmt(v, suf=""):
     return "—" if v is None else f"{v}{suf}"
 
 
-def render_doc(report: dict, rec: str, why: str, meta: dict, months: int) -> str:
-    L = ["# Бэктест оценщика", "",
-         f"Сгенерировано: {datetime.now(timezone.utc).date().isoformat()}. Здание: Бурдж-Халифа. "
-         f"Данные DLD: {meta.get('min_date')} — {meta.get('max_date')}, сделок в файле: {meta.get('row_count')}.", "",
-         f"Каждая продажа за последние {months} мес. оценивалась только по сделкам, зарегистрированным строго до неё. "
-         "Площадь и спальни берутся из самой сделки; цена скрыта.", "",
-         "## Результаты по методам", "",
-         "| Метод | Проверено | С цифрой | Мало данных | MdAPE | Средняя ошибка | В основном диапазоне | Его ширина | В возможном диапазоне | Его ширина |",
-         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+def _building_section(key: str, report: dict, rec: str, why: str, meta: dict) -> list[str]:
+    name = buildings.BUILDINGS[key]["name_ru"]
+    method = est.DEFAULT_METHOD
+    note = buildings.comp_pool(key).get("method_note")
+    L = [f"## {name} (`{key}`)", "",
+         f"Данные DLD: {meta.get('min_date')} — {meta.get('max_date')}, сделок в файле: {meta.get('row_count')}.", ""]
+    if note:
+        L += [f"Особенность выборки: {note}", ""]
+    if report[method]["all"]["n_ok"] == 0:
+        L += ["**Бэктест не дал ни одной оценки с цифрой** (слишком мало сделок для порога аналогов): калибровки по этому "
+              "зданию нет, а ответ бота прямо пишет, что точность метода для него не проверена.", ""]
+    L += ["### Результаты по методам", "",
+          "| Метод | Проверено | С цифрой | Мало данных | MdAPE | Средняя ошибка | В основном диапазоне | Его ширина | В возможном диапазоне | Его ширина |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for m, r in report.items():
         a = r["all"]
         L.append(f"| {m} | {a['n_tested']} | {a['n_ok']} | {_fmt(a['insufficient_pct'], '%')} | {_fmt(a['mdape_pct'], '%')} | "
                  f"{_fmt(a['mape_pct'], '%')} | {_fmt(a['in_range_pct'], '%')} | {_fmt(a['median_range_width_pct'], '%')} | "
                  f"{_fmt(a['in_wide_pct'], '%')} | {_fmt(a['median_wide_width_pct'], '%')} |")
-    L += ["", f"## По спальням (метод {rec})", "",
+    L += ["", f"### По спальням (метод {method})", "",
           "| Спальни | Проверено | С цифрой | Мало данных | MdAPE | В основном | В возможном |",
           "| --- | --- | --- | --- | --- | --- | --- |"]
-    for b, a in report[rec]["by_bedrooms"].items():
+    for b, a in report[method]["by_bedrooms"].items():
         L.append(f"| {'студия' if b == '0' else b} | {a['n_tested']} | {a['n_ok']} | {_fmt(a['insufficient_pct'], '%')} | "
                  f"{_fmt(a['mdape_pct'], '%')} | {_fmt(a['in_range_pct'], '%')} | {_fmt(a['in_wide_pct'], '%')} |")
     few = est.FEW_COMPS
-    L += ["", f"## По числу аналогов (метод {rec})", "",
+    L += ["", f"### По числу аналогов (метод {method})", "",
           "| Аналогов | Оценок | MdAPE | В основном | В возможном |", "| --- | --- | --- | --- | --- |"]
-    for k, label in ((f"lt{few}", f"5–{few - 1}"), (f"ge{few}", f"{few} и больше")):
-        a = report[rec]["by_comp_count"][k]
+    for k, label in ((f"lt{few}", f"{MIN_COMPS}–{few - 1}"), (f"ge{few}", f"{few} и больше")):
+        a = report[method]["by_comp_count"][k]
         L.append(f"| {label} | {a['n_ok']} | {_fmt(a['mdape_pct'], '%')} | {_fmt(a['in_range_pct'], '%')} | {_fmt(a['in_wide_pct'], '%')} |")
-    L += ["", f"Оценки на {few - 1} и менее аналогах заметно хуже: бот помечает их уверенностью C и предупреждением.", "",
-          "## Диапазоны", "",
+    base, cur = report[SIMPLE]["all"]["mdape_pct"], report[method]["all"]["mdape_pct"]
+    if rec == method:
+        verdict = f"Рабочий метод `{method}` совпадает с рекомендацией."
+    elif base is not None and cur is not None:
+        verdict = (f"Правило выбора (новый метод должен обыграть базовый больше чем на {CLEAR_GAIN_PP} п.п. MdAPE) "
+                   f"рабочий `{method}` не подтверждает: его выигрыш у `{SIMPLE}` {base - cur:+.1f} п.п. — в пределах шума. "
+                   "Рабочий метод не менялся (он общий для всех зданий; смена — решение владельца).")
+    else:
+        verdict = f"Рабочий метод `{method}` не менялся."
+    lt, ge = report[method]["by_comp_count"][f"lt{few}"], report[method]["by_comp_count"][f"ge{few}"]
+    if lt["mdape_pct"] is None or ge["mdape_pct"] is None:
+        grp = f"Для сравнения групп {MIN_COMPS}–{few - 1} и {few}+ аналогов оценок не хватает."
+    elif lt["mdape_pct"] - ge["mdape_pct"] > CLEAR_GAIN_PP:
+        grp = f"Оценки на {MIN_COMPS}–{few - 1} аналогах заметно хуже, чем на {few}+."
+    else:
+        grp = (f"Оценки на {MIN_COMPS}–{few - 1} аналогах по точности от {few}+ на этих данных не отличаются "
+               f"(выборки малы): уверенность не выше C при меньше {few} аналогов — осторожность, а не вывод бэктеста.")
+    L += ["", grp, "", f"Рекомендация по этому зданию: `{rec}`. Причина: {why}. {verdict}", ""]
+    return L
+
+
+def render_doc(sections: list[tuple], months: int) -> str:
+    """sections: [(key, report, rec, why, meta)] -> docs/BACKTEST.md"""
+    few = est.FEW_COMPS
+    L = ["# Бэктест оценщика", "",
+         f"Сгенерировано: {datetime.now(timezone.utc).date().isoformat()}. "
+         f"Каждая продажа за последние {months} мес. оценивалась только по сделкам, зарегистрированным строго до неё. "
+         "Площадь и спальни берутся из самой сделки; цена скрыта. Каждое здание проверяется отдельно, по его собственным сделкам.", "",
+         "## Почему минимум аналогов — 10", "",
+         f"Решение владельца. Бэктест по Бурдж-Халифе при прежнем пороге 5 показал: оценки на 5–9 аналогах ошибались "
+         f"на ~24% (медиана), на 10 и больше — на ~9%, а основной диапазон на 5–9 аналогах содержал цену сделки "
+         f"лишь в ~12% случаев. Поэтому цифра называется только при {MIN_COMPS}+ аналогах (сначала за 12 месяцев, "
+         f"затем за 24); иначе — «данных недостаточно». Между {MIN_COMPS} и {few - 1} аналогами уверенность не выше C.", ""]
+    for sec in sections:
+        L += _building_section(*sec)
+    L += ["## Диапазоны", "",
           "Бот показывает два диапазона вокруг середины (медианы цены за фт² по аналогам × площадь):", "",
           "- **основной** — P25–P75 цен аналогов (средняя половина похожих сделок);",
           f"- **возможный** — P{est.WIDE_Q[0]}–P{est.WIDE_Q[1]} цен аналогов.", "",
-          "Один только основной диапазон «ошибается» чаще, чем попадает (см. таблицу), поэтому показывать его одного "
+          "Один только основной диапазон «ошибается» чаще, чем попадает (см. таблицы), поэтому показывать его одного "
           "собственнику нельзя. Один только возможный слишком широк, чтобы быть ориентиром. Вместе они честно говорят: "
           "вот где обычно закрываются похожие сделки, и вот насколько цена может уйти из-за этажа, вида и состояния. "
           f"Нижние ограничения ширины (основной не уже ±{est.MIN_CORE_HALF_WIDTH:.0%}, возможный не уже "
           f"±{est.MIN_WIDE_HALF_WIDTH:.0%} от середины) — защита от ложной точности на нескольких одинаковых сделках, "
           "а не подгонка. Квантили под выборку не подбирались: проверенных сделок слишком мало (погрешность доли "
           "попаданий около ±6 п.п.).", "",
-          f"## Рекомендация: `{rec}`", "", f"Причина: {why}.", "",
           "## Что означают числа", "",
           "- MdAPE — медианное отклонение середины оценки от фактической цены сделки, в процентах.",
           "- «Проверено» — сколько прошлых продаж прогнано; «С цифрой» — по скольким из них бот назвал бы цену. "
           "Ошибка и попадания считаются только по сделкам «с цифрой».",
           "- «В основном / возможном диапазоне» — доля сделок, чья цена попала в соответствующий диапазон.",
-          "- «Мало данных» — доля случаев, где аналогов меньше пяти даже за 24 месяца: бот в этих случаях цифру не называет.",
+          f"- «Мало данных» — доля случаев, где аналогов меньше {MIN_COMPS} даже за 24 месяца: бот в этих случаях цифру не называет.",
           "- Ширина диапазона — медиана (верх−низ)/середина.",
           "- Продажи доли в юните (PROCEDURE_AREA заметно меньше площади юнита) и сделки с ценой за фт² вне "
           "допустимых границ в аналоги и в проверку не входят.", "",
@@ -161,40 +203,59 @@ def render_doc(report: dict, rec: str, why: str, meta: dict, months: int) -> str
           "(не 60 месяцев), и в начале года аналогов мало. Метрики по ранним месяцам хуже, чем будут на длинной истории.",
           "- В данных DLD нет этажа, вида и номера юнита: цена за фут в одной планировке отличается почти вдвое. "
           "Диапазон это отражает, а точнее оценить без этих полей нельзя.",
-          "- Сделок в башне мало (несколько в месяц), выборки по спальням малы; различия между методами "
+          "- Сделок в здании мало, выборки по спальням малы; различия между методами "
           "в пределах 1–2 п.п. статистически не значимы.",
           "- Это сверка с прошлыми регистрациями, а не гарантия будущей точности. Цены предложения не используются.", ""]
     return "\n".join(L)
 
 
+def calibration_entry(report: dict, meta: dict) -> dict:
+    """What the bot quotes for ONE building: always the method the bot actually runs (est.DEFAULT_METHOD)."""
+    method = est.DEFAULT_METHOD
+    r = report[method]
+    return {"method": method, "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "n_tested": r["all"]["n_tested"], "n_ok": r["all"]["n_ok"], "mdape_pct": r["all"]["mdape_pct"],
+            "in_range_pct": r["all"]["in_range_pct"], "in_wide_pct": r["all"]["in_wide_pct"],
+            "core_quantiles": [25, 75], "wide_quantiles": list(est.WIDE_Q),
+            "median_range_width_pct": r["all"]["median_range_width_pct"],
+            "median_wide_width_pct": r["all"]["median_wide_width_pct"],
+            "insufficient_pct": r["all"]["insufficient_pct"],
+            "by_bedrooms": r["by_bedrooms"], "by_comp_count": r["by_comp_count"],
+            "data_range": [meta.get("min_date"), meta.get("max_date")]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--building", default="burj_khalifa")
+    ap.add_argument("--building", default=None, help="registry key; default: all buildings")
     ap.add_argument("--months", type=int, default=36)
-    ap.add_argument("--write", action="store_true", help="write docs/BACKTEST.md and data/calibration.json")
+    ap.add_argument("--write", action="store_true", help="write docs/BACKTEST.md and data/calibration.json (keyed by building)")
     a = ap.parse_args(argv)
-    tx = load_transactions(a.building)
-    if not tx:
+    if a.write and a.building:
+        ap.error("--write пишет общий BACKTEST.md и calibration.json по всем зданиям: запускайте без --building")
+    keys = [a.building] if a.building else list(buildings.BUILDINGS)
+    sections, cal, out = [], {}, {}
+    for key in keys:
+        tx = load_transactions(key)
+        report = evaluate(key, tx, a.months) if tx else None
+        if not report or report[est.DEFAULT_METHOD]["all"]["n_ok"] == 0:
+            # too little history for any estimate: no calibration line for this building, honestly
+            print(f"{key}: сделок {len(tx)}, оценок с цифрой в бэктесте нет — калибровки не будет")
+            if report:
+                sections.append((key, report, *recommend(report), load_meta(key)))
+            continue
+        rec, why = recommend(report)
+        sections.append((key, report, rec, why, load_meta(key)))
+        cal[key] = calibration_entry(report, load_meta(key))
+        out[key] = {"recommended": rec, "why": why, "report": report}
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    if not sections and not cal:
         print("нет данных")
         return 1
-    report = evaluate(a.building, tx, a.months)
-    rec, why = recommend(report)
-    print(json.dumps({"recommended": rec, "why": why, "report": report}, ensure_ascii=False, indent=1))
     if a.write:
-        meta = load_meta(a.building)
         (ROOT / "docs").mkdir(exist_ok=True)
-        (ROOT / "docs" / "BACKTEST.md").write_text(render_doc(report, rec, why, meta, a.months), encoding="utf-8")
-        r = report[rec]
-        cal = {"method": rec, "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
-               "n_tested": r["all"]["n_tested"], "n_ok": r["all"]["n_ok"], "mdape_pct": r["all"]["mdape_pct"],
-               "in_range_pct": r["all"]["in_range_pct"], "in_wide_pct": r["all"]["in_wide_pct"],
-               "core_quantiles": [25, 75], "wide_quantiles": list(est.WIDE_Q),
-               "median_range_width_pct": r["all"]["median_range_width_pct"],
-               "median_wide_width_pct": r["all"]["median_wide_width_pct"],
-               "insufficient_pct": r["all"]["insufficient_pct"],
-               "by_bedrooms": r["by_bedrooms"], "by_comp_count": r["by_comp_count"],
-               "data_range": [meta.get("min_date"), meta.get("max_date")]}
-        (ROOT / "data" / "calibration.json").write_text(json.dumps(cal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (ROOT / "docs" / "BACKTEST.md").write_text(render_doc(sections, a.months), encoding="utf-8")
+        path = ROOT / "data" / "calibration.json"
+        path.write_text(json.dumps(cal, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

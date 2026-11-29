@@ -96,8 +96,8 @@ sqft_idx = collections.defaultdict(list)
 for u in D["units"]:
     if u["kind"] == "flat": sqft_idx[u["sqft"]].append(u)
 mev, seen = [], set()
-EXCLUDE = {"m588", "m543", "m375", "m352"}   # фото другого здания, ИИ-рендеры, чужие проекты
-for fn in sorted(glob.glob(os.path.join(RN, "listings", "[mp]result*.json"))):
+EXCLUDE = {"m588", "m543", "m375", "m352", "m432", "m028"}   # фото другого здания, ИИ-рендеры, чужие проекты
+for fn in sorted(glob.glob(os.path.join(RN, "listings", "[mpz]result*.json"))):
     for r in json.load(open(fn, encoding="utf-8")):
         sec = r.get("photo_sector")
         if sec not in SECT or r.get("photo_confidence") not in ("high", "medium") or r["id"] not in mk or r["id"] in EXCLUDE: continue

@@ -133,6 +133,18 @@ bad = [u["u"] for u in pl2 if abs(u["sqft"] - OFF[u["p"]]) > 6 or not (88 <= u["
 check("Листы целого этажа привязаны только к квартирам с совпадающей позицией и площадью", pl2 and not bad,
       "%d квартир на уровнях 88–98, расхождений площади больше 6 sq ft: %d" % (len(pl2), len(bad)))
 
+# 8d. Подложка района: ориентиры стоят там, где их видят из окон на фото
+cpath = os.path.join(ROOT, "site", "context.json")
+if os.path.exists(cpath):
+    C = json.load(open(cpath, encoding="utf-8"))
+    L = {l["t"]: l for l in C["labels"] + C["far"]}
+    sect = (vf.get("sectors") or {})
+    def inr(b, s): return s["from"] <= b <= s["to"] if s["from"] <= s["to"] else (b >= s["from"] or b <= s["to"])
+    pairs = [("Dubai Fountain", "FOUNT"), ("Souk Al Bahar", "FOUNT"), ("Dubai Opera", "OPERA"), ("Burj Park", "FOUNT"), ("Boulevard Plaza", "BLVD"), ("Море (Персидский залив)", "SEA")]
+    bad = [n for n, s in pairs if n in L and s in sect and not inr(L[n]["b"], sect[s])]
+    check("Ориентиры на карте OSM лежат в тех секторах, которые использовались при разборе фото", not bad and all(n in L for n, _ in pairs),
+          "; ".join("%s %d° / %d м" % (n, L[n]["b"], L[n]["d"]) for n, _ in pairs if n in L) + ("; вне сектора: " + ", ".join(bad) if bad else ""))
+
 # 9. Приватность: в опубликованных файлах нет контактов и имён собственников
 site_text = ""
 for fn in glob.glob(os.path.join(ROOT, "site", "*")):

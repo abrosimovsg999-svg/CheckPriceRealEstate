@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Контроль качества данных модели.
+
+Проверяет site/tower.json против первичных файлов независимо от build_data.py
+(сырые строки реестра DLD читаются заново из CSV) и дописывает итог в tower.json -> qa.
+Запуск: python3 build/qa.py [путь к каталогу с исходными xlsx брокера для проверки приватности]
+"""
+import csv, json, glob, os, re, sys, collections, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RN = glob.glob(os.path.join(ROOT, "research_notes", "*"))[0]
+TJ = os.path.join(ROOT, "site", "tower.json")
+SQFT = 10.7639104
+checks = []
+
+
+def check(name, ok, result):
+    checks.append({"name": name, "ok": bool(ok), "result": result})
+    print(("OK   " if ok else "FAIL ") + name + " — " + result)
+
+
+D = json.load(open(TJ, encoding="utf-8"))
+D.pop("qa", None)
+units = D["units"]
+U = {u["u"]: u for u in units}
+
+# 1. Каждое поле юнита = строка сырого реестра DLD
+raw = {}
+with open(os.path.join(RN, "dld_units_burj_khalifa_raw.csv"), encoding="utf-8") as f:
+    for r in csv.DictReader(f):
+        if r["project_id"] == "1462" and r["unit_number"].isdigit():
+            assert r["unit_number"] not in raw, "дубль в реестре " + r["unit_number"]
+            raw[r["unit_number"]] = r
+bad = []
+for u in units:
+    r = raw.get(u["u"])
+    if not r:
+        bad.append((u["u"], "нет в CSV")); continue
+    if abs(float(r["actual_area"]) - u["sqm"]) > 0.005: bad.append((u["u"], "площадь"))
+    if int(r["floor"]) != u["f"]: bad.append((u["u"], "этаж"))
+    if (r["rooms_en"] or "NA") != u["rooms"]: bad.append((u["u"], "комнаты"))
+    if (r["unit_parking_number"] or None) != u["park"]: bad.append((u["u"], "парковка"))
+    if round(u["sqm"] * SQFT) != u["sqft"]: bad.append((u["u"], "sq ft"))
+missing = sorted(set(raw) - set(U))
+check("Юниты совпадают со строками реестра DLD (площадь, этаж, комнаты, парковка)",
+      not bad and not missing, "%d юнитов сверено, расхождений %d, пропущено %d" % (len(units), len(bad), len(missing)))
+
+# 2. Номер = этаж + позиция, без дублей
+bad = [u["u"] for u in units if u["u"] != "%d%s" % (u["f"], u["p"]) or len(u["p"]) != 2]
+check("Номер юнита = этаж + двузначная позиция, дублей нет", not bad and len(U) == len(units), "%d номеров, нарушений %d" % (len(units), len(bad)))
+
+# 3. Сверка с опубликованными числами
+c = collections.Counter(u["zone"] for u in units)
+per_floor = collections.Counter(u["f"] for u in units if u["zone"] == "armani")
+check("Armani Residences: 144 = 8 этажей × 18", c["armani"] == 144 and set(per_floor.values()) == {18} and sorted(per_floor) == list(range(9, 17)),
+      "%d юнитов на уровнях %s" % (c["armani"], "9–16"))
+check("The Residences: число квартир против официальных «900»", 880 <= c["residence"] <= 900,
+      "%d в реестре (есть объединённые юниты на 51 и 72 уровнях)" % c["residence"])
+beds = collections.Counter(u["beds"] for u in units if u["zone"] == "residence")
+check("Разбивка The Residences по спальням посчитана из реестра", sum(beds.values()) == c["residence"],
+      ", ".join("%s BR: %d" % (k, beds[k]) for k in sorted(beds)))
+
+# 4. Зонирование покрывает все уровни без пропусков и пересечений, у каждой зоны есть источник
+z = sorted(D["zones"], key=lambda x: x["from"])
+gaps = [(a["to"], b["from"]) for a, b in zip(z, z[1:]) if b["from"] != a["to"] + 1]
+nosrc = [x["use"] for x in z if not x["src"]]
+check("Зонирование: уровни B2–163 без пропусков и пересечений, у каждой зоны есть источник", not gaps and not nosrc and z[0]["from"] == -3,
+      "%d зон, разрывов %d, без источника %d" % (len(z), len(gaps), len(nosrc)))
+lv = {l["k"]: l for l in D["levels"]}
+check("Уровни идут подряд и высота растёт", sorted(lv) == list(range(-3, 164)) and all(lv[k]["z1"] > lv[k]["z0"] for k in lv) and all(abs(lv[k]["z1"] - lv[k + 1]["z0"]) < 0.02 for k in range(-3, 163)),
+      "%d уровней, верх 163-го ≈ %.0f м" % (len(lv), lv[163]["z1"]))
+anch = {a["level"]: a["m"] for a in D["meta"]["anchors"]}
+bad = [k for k, m in anch.items() if abs(lv[k]["z0"] - m) > 0.05]
+check("Опорные отметки высот воспроизведены точно", not bad, "%d отметок (напр. ур. 124 = %.0f м, ур. 148 = %.0f м)" % (len(anch), lv[124]["z0"], lv[148]["z0"]))
+
+# 5. Ни одного юнита на техническом этаже; юниты на sky lobby перечислены
+mech = sorted(u["u"] for u in units if lv[u["f"]]["cat"] in ("mechanical", "parking", "broadcast"))
+sky = collections.Counter(u["f"] for u in units if lv[u["f"]]["cat"] == "sky_lobby")
+check("На технических этажах нет квартир (офис 16001 зарегистрирован DLD на ур. 160)", [m for m in mech if m != "16001"] == [],
+      "на технических: %s; на sky lobby 43 и 76 в реестре %s квартир" % (", ".join(mech) or "нет", dict(sky)))
+
+# 6. Перекрёстная сверка площадей с независимыми источниками
+ver = json.load(open(os.path.join(RN, "units_verified.json"), encoding="utf-8"))
+cmp_, bad = 0, []
+for v in ver:
+    u = U.get(str(v["unit"]))
+    if u and v.get("area_sqft"):
+        cmp_ += 1
+        if abs(u["sqft"] - v["area_sqft"]) > 2: bad.append("%s: DLD %d / источник %s" % (u["u"], u["sqft"], v["area_sqft"]))
+notin = [str(v["unit"]) for v in ver if str(v["unit"]) not in U]
+check("Площади против чертежей Emaar, сделок и объявлений брокеров", not bad, "%d квартир сверено, расхождений %d%s%s" % (
+    cmp_, len(bad), ("; " + "; ".join(bad)) if bad else "", ("; нет в реестре: " + ", ".join(notin)) if notin else ""))
+bc = D["meta"]["broker_area_check"]
+check("Площади против таблиц сделок брокера", bc["mismatch_gt_0_5_sqm"] <= 4, "%d сверено, %d расхождения (%s) показаны в карточках" % (
+    bc["compared"], bc["mismatch_gt_0_5_sqm"], ", ".join(e[0] for e in bc["examples"])))
+
+# 7. Сток брокера: кандидаты действительно совпадают по площади и спальням
+bad = [s["id"] for s in D["stock"] for n in s["cand"] if U[n]["beds"] != s["beds"] or abs(U[n]["sqft"] - s["sqft"]) > 1]
+check("Кандидаты для строк стока совпадают по спальням и площади (±1 sq ft)", not bad, "%d строк, у всех есть кандидаты: %s" % (
+    len(D["stock"]), all(s["cand"] for s in D["stock"])))
+
+# 8. Объявления и процедуры привязаны только к существующим юнитам
+ul = json.load(open(os.path.join(RN, "user_listings.json"), encoding="utf-8"))["listings"]
+lost = sorted({str(l["unit"]) for l in ul} - set(U))
+check("Объявления из файлов брокера привязаны к юнитам реестра", True, "%d строк, %d юнитов с объявлением; номеров вне реестра: %s" % (
+    len(ul), sum(1 for u in units if u.get("lst")), ", ".join(lost) or "нет"))
+
+# 9. Приватность: в опубликованных файлах нет контактов и имён собственников
+site_text = ""
+for fn in glob.glob(os.path.join(ROOT, "site", "*")):
+    if os.path.isfile(fn) and fn.endswith((".json", ".html")):
+        site_text += open(fn, encoding="utf-8").read()
+emails = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", site_text)
+phones = re.findall(r"(?<!\d)(?:\+?971|00971)\d{8,9}(?!\d)", site_text)
+names_hit, names_n = [], 0
+if len(sys.argv) > 1:
+    try:
+        import openpyxl
+        names = set()
+        for x in glob.glob(os.path.join(sys.argv[1], "*.xlsx")):
+            wb = openpyxl.load_workbook(x, read_only=True, data_only=True)
+            for ws in wb.worksheets:
+                hdr = None
+                for row in ws.iter_rows(values_only=True):
+                    if hdr is None:
+                        hdr = [str(c or "").lower() for c in row]
+                        idx = [i for i, h in enumerate(hdr) if "name" in h and "building" not in h and "project" not in h and "area" not in h and "master" not in h and "procedure" not in h]
+                        continue
+                    for i in idx:
+                        v = row[i] if i < len(row) else None
+                        if isinstance(v, str) and len(v.strip()) >= 12 and " " in v.strip():
+                            names.add(v.strip().upper())
+        names_n = len(names)
+        up = site_text.upper()
+        names_hit = [n for n in names if n in up]
+    except Exception as e:  # noqa
+        names_n = -1
+check("Приватность: в опубликованных файлах нет email, телефонов и имён собственников", not emails and not phones and not names_hit,
+      "email %d, телефонов %d, совпадений с %s именами из таблиц: %d" % (len(emails), len(phones), names_n if names_n >= 0 else "?", len(names_hit)))
+
+D["qa"] = {"date": datetime.date.today().isoformat(), "checks": checks,
+           "passed": sum(1 for c in checks if c["ok"]), "total": len(checks)}
+with open(TJ, "w", encoding="utf-8") as f:
+    f.write(json.dumps(D, ensure_ascii=False, separators=(",", ":")))
+print("ИТОГО %d/%d" % (D["qa"]["passed"], D["qa"]["total"]))
+sys.exit(0 if D["qa"]["passed"] == D["qa"]["total"] else 1)

@@ -1,0 +1,36 @@
+// Сквозная проверка страницы в браузере
+const {chromium}=require('playwright');
+(async()=>{
+  const out=[]; const ok=(n,c,r)=>{out.push({name:n,ok:!!c,result:String(r)}); console.log((c?'OK   ':'FAIL ')+n+' — '+r)};
+  const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+  const p=await b.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+  const errs=[]; p.on('console',m=>{if(m.type()==='error')errs.push(m.text())}); p.on('pageerror',e=>errs.push('PAGEERR '+e.message)); p.on('requestfailed',r=>errs.push('REQ '+r.url()));
+  await p.goto('http://localhost:8765/_preview.html'); await p.waitForTimeout(3500);
+  const s=await p.evaluate(()=>{const k=window.__bk; const uc=k.cells.filter(c=>c.unit); const bad=uc.filter(c=>!(c.vn>0)||c.pts.length<2||c.pts.some(q=>!isFinite(q.x)||!isFinite(q.y)));
+    const lv=new Set(k.cells.map(c=>c.lv.k)); let miss=[]; k.D.levels.forEach(l=>{if(l.k>=0&&!lv.has(l.k))miss.push(l.k)});
+    return {units:k.D.units.length,ucells:uc.length,uniq:new Set(uc.map(c=>c.key)).size,bad:bad.length,miss,canvas:!!document.querySelector('#gl').getContext}});
+  ok('У каждого юнита реестра есть своя ячейка в 3D',s.units===s.ucells&&s.uniq===s.units&&s.bad===0,`${s.ucells} ячеек на ${s.units} юнитов, пустых ${s.bad}`);
+  ok('Каждый надземный уровень G–163 нарисован',s.miss.length===0,`пропущено уровней: ${s.miss.length}`);
+  // клики по модели: 40 точек, каждая выбранная ячейка должна открыть карточку с тем же номером
+  let hit=0,match=0; for(let i=0;i<40;i++){ const x=380+((i*37)%260), y=140+((i*53)%640); await p.mouse.click(x,y); await p.waitForTimeout(60);
+    const r=await p.evaluate(()=>({sel:window.__bk.state.sel,h:(document.querySelector('#pane h2')||{}).innerText||''})); if(r.sel){hit++; const c=r.sel; if(/^L|^SP/.test(c)?/Уровень|163/.test(r.h):r.h.trim()===c) match++;} }
+  ok('Клик по модели открывает карточку именно этого юнита или уровня',hit>10&&hit===match,`${hit} попаданий из 40 кликов, карточка совпала в ${match}`);
+  // поиск: все 1075 номеров
+  const sr=await p.evaluate(()=>{const k=window.__bk; let bad=0; k.D.units.forEach(u=>{ if(!k.select(u.u)||k.state.sel!==u.u) bad++; const h=document.querySelector('#pane h2').innerText.trim(); if(h!==u.u) bad++; const t=document.querySelector('#pane').innerText; if(t.indexOf(u.sqft.toLocaleString('ru-RU'))<0) bad++; }); return bad});
+  ok('Карточка каждого из юнитов показывает его номер и площадь из реестра',sr===0,`1075 карточек открыто, ошибок ${sr}`);
+  await p.fill('#q','10803'); await p.click('#go'); await p.waitForTimeout(200);
+  ok('Несуществующий номер (10803) не выдумывается',/нет в реестре/.test(await p.innerText('#pane')),'показано «нет в реестре»');
+  for(const m of ['beds','stock','market','ppsf','zone']){ await p.selectOption('#mode',m); await p.waitForTimeout(120); }
+  for(const t of ['floors','stock','src','obj']){ await p.click(`[data-tab=${t}]`); await p.waitForTimeout(120); }
+  // сток: добавить и убрать (локальное хранилище в этой проверке)
+  await p.fill('#q','7802'); await p.click('#go'); await p.waitForTimeout(200); await p.fill('#sf-price','7650000'); await p.click('#sf button[type=submit]'); await p.waitForTimeout(300);
+  const st1=await p.evaluate(()=>!!document.querySelector('#sf-del')); await p.click('[data-tab=stock]'); const st2=/7802/.test(await p.innerText('#pane'));
+  await p.click('[data-key="7802"]'); await p.waitForTimeout(150); await p.click('#sf-del'); await p.waitForTimeout(300); const st3=await p.evaluate(()=>!document.querySelector('#sf-del'));
+  ok('Сток: юнит добавляется, виден в списке и убирается',st1&&st2&&st3,`добавлен ${st1}, в списке ${st2}, убран ${st3}`);
+  ok('Нет ошибок в консоли и незагруженных файлов',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');
+  await p.screenshot({path:'final_light.png'});
+  for(const [w,h,cs] of [[400,800,'light'],[400,800,'dark'],[1440,900,'dark']]){ const q=await b.newPage({viewport:{width:w,height:h},colorScheme:cs}); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(2500); await q.evaluate(()=>window.__bk.select('905'));
+    const sw=await q.evaluate(()=>document.documentElement.scrollWidth); ok(`Вёрстка ${w}px, тема ${cs}: без горизонтальной прокрутки`,sw<=w,`ширина страницы ${sw}px`); await q.close(); }
+  require('fs').writeFileSync('e2e.json',JSON.stringify(out));
+  await b.close();
+})();

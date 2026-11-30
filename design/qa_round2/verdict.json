@@ -1,0 +1,91 @@
+{
+ "verdict": "REJECT",
+ "average": 8.3,
+ "minimum": 7,
+ "scores": {
+  "first_impression_impact": 8,
+  "tower_beauty_day": 8,
+  "tower_beauty_night": 9,
+  "city_believability": 8,
+  "ui_polish": 8,
+  "card_hierarchy": 9,
+  "mobile": 7,
+  "motion_quality": 8,
+  "honesty_of_data": 9,
+  "brand_fit": 9
+ },
+ "fixes": [
+  {
+   "severity": "major",
+   "title": "Mobile portrait: tower fills only 49 % of the viewport; control chrome is ~257 px against the 104 px rubric budget.",
+   "where": "m400_snap0_day_ru.png, m400_snap0_night_en.png; towerBox frac 0.49 (0.42 at 360 px); .bar 96 px + .lens 73 px + #panX 22 + .hint 34 + .stagebtns 32",
+   "change": "Mobile rest pose: tower >= 68 % of the free height between .lens bottom and sheet top (frame from y=190 to y=740 at 400x860). Collapse .lens to the single 'Lens' pill already used in landscape (saves ~33 px legend row), move #panX into the dock row behind a toggle (spec 6), keep caveat as one 10 px two-line pill. Target chrome <= 180 px."
+  },
+  {
+   "severity": "major",
+   "title": "Day rest frame is pleasant but not a cover: top third of the tower (above ~level 110) is flat grey with no sky gradient, and the city is uniform beige boxes of the same saturation as the ground.",
+   "where": "shots_dev3/01_home_day.png, d1440_home_day.png (tower y 200-320); tower shader, zone tones 'Technical'/'Communications'",
+   "change": "Carry the glass sky-gradient and 0.35 fresnel through levels 109-163 (tint mix <= 0.15 for technical/communications zones in zone mode at > 900 m), add a soft sun-side highlight strip (+12 % luminance on the SE wing). Darken near-building bases to #A99E8C and lighten ground to #EDE6DA so buildings separate from ground by >= 15 % luminance."
+  },
+  {
+   "severity": "major",
+   "title": "861-1000 px width: dock still clips ('District ·' cut, Tour unreachable without scroll) and the tower drops to 48 % of height.",
+   "where": "w900_home_night.png, w900_home_day.png; .stagebtns scrollWidth 524 vs clientWidth 431; towerBox frac 0.48",
+   "change": "Below 1000 px switch to the mobile shell (raise the breakpoint from 860 to 1000 px), or set dock button padding 9 -> 6 px and font 11 px and side panel 340 -> 300 px so scrollWidth <= clientWidth; rest pose >= 75 % height."
+  },
+  {
+   "severity": "major",
+   "title": "Colour-mode select truncates its own value ('Вид по фото из объя…', 'Transaction price, AE…', 'View from listi…').",
+   "where": "mode_view_day.png, mode_ppsf_night.png, m400_mode_view_night_en.png; #mode inside .field",
+   "change": "Desktop: let .field for #mode grow to fit (min-width 184 -> max-content, cap 260 px) and shrink #fbeds; mobile: shorten option labels through B() ('Вид по фото', 'View (photos)', 'Цена сделки', 'Deal price')."
+  },
+  {
+   "severity": "major",
+   "title": "Altitude HUD chip covers the legend when the rail thumb is in the top ~15 % (spire, level 160+).",
+   "where": "spire_day.png, spire_night.png; #hud vs #legend rows 3",
+   "change": "Clamp #hud top to legend.bottom + 8 px (>= 216 px at 1440) and let the pointer notch slide; never overlap .lens."
+  },
+  {
+   "severity": "major",
+   "title": "Scene labels show through the bottom sheet / side panel in tier-0 (94 % opaque glass): 'AI OPERA' beside the unit tags, 'DUBAI FOUNTAIN' inside the home sheet.",
+   "where": "m_landscape_unit_day.png, m400_snap1_day_ru.png; #labels .lab vs #side",
+   "change": "Hide any label whose box intersects #side, .lens, .bar (already collected as [data-label-avoid]; apply to the live sheet rect after snap/drag, re-run placement on setSnap), or set #labels z-index below panels with opaque fallback 100 % on tier 0."
+  },
+  {
+   "severity": "major",
+   "title": "Night whole-Dubai zoom: the tower is a 6 px dot, the champagne beam added for day is almost invisible.",
+   "where": "dubai_night.png (compare dubai_day.png); beam material",
+   "change": "Night beam colour #F5E6CC, opacity 0.85, 2 px, additive; add a 24 px radial glow at the base. Day beam opacity 0.6 -> 0.8."
+  },
+  {
+   "severity": "polish",
+   "title": "Mobile tour card covers ~40 % of the scene, overlaps the altitude rail, and its 'Open the level' button wraps to two lines.",
+   "where": "m400_tour_day_ru.png; #tour vs #panY",
+   "change": "On <= 860 px dock the tour caption into the bottom sheet (snap 1, 36dvh) or cap it at 180 px with sources collapsed behind 'Sources (9)'; hide #panY while the tour is open; button white-space:nowrap, font 11 px."
+  },
+  {
+   "severity": "polish",
+   "title": "'Whole tower' keeps a grey active pill after reset as if it were a mode; compass floats detached above the dock at <= 1100 px.",
+   "where": "top_closeup_day.png, armani_905_day.png, w1100_home_day.png, w900_home_night.png; #breset.on, #compass",
+   "change": "Remove the active state from #breset entirely (momentary press only). At <= 1240 px anchor the compass to the dock's right edge on the same baseline (or top-right under the header cluster) with the glass token, not free over buildings."
+  },
+  {
+   "severity": "polish",
+   "title": "Duplicate source links in one line ('bayut.com · bayut.com', 'burjkhalifa.ae' twice, 'armanihotels.com' twice).",
+   "where": "shots_dev3/02_unit_card.png, tour_1_night_en.png, podium_night.png; source link renderer",
+   "change": "De-duplicate by hostname for display and append a count ('bayut.com (2)'), or show the path tail so the two links are distinguishable."
+  },
+  {
+   "severity": "polish",
+   "title": "RU level card and floor diagram mix languages (diagram: 'Море', 'Опера', 'Фонтан' next to 'Sky View', 'Boulevard', 'Souk'; use text fully English); Nearby labels carry OSM typos in caps ('AL SHHAAB SCHOL FOR BASIC EDICATION').",
+   "where": "level124_day.png, shots_dev3/08_nearby.png",
+   "change": "Diagram: one language per locale (proper names in Latin for both, generic nouns translated in both). Verbatim English data fields: prefix with a muted 'источник, англ.' tag. School labels: keep the OSM name but title-case it and cap at 22 characters like other labels."
+  },
+  {
+   "severity": "polish",
+   "title": "Mobile peek line ellipsises the sale date ('продажа DLD 2022-…'); night podium close-up sits on a flat teal polygon sheet.",
+   "where": "m400_tour_day_ru.png (peek), podium_night.png, armani_905_night_en.png",
+   "change": "Peek: drop the unit type from the line on < 420 px so the date fits, never ellipsis a date. Night lake: #10303C with 6 % champagne specular noise and fog-fade to ground within 150 m of the camera."
+  }
+ ]
+}

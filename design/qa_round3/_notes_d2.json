@@ -1,0 +1,645 @@
+{
+ "notes": {
+  "spire_day": {
+   "#panX": [
+    447,
+    838,
+    647,
+    858,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#panY": [
+    47,
+    272,
+    69,
+    874,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#legend": [
+    25,
+    141,
+    435,
+    199,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".stagebtns": [
+    243,
+    792,
+    851,
+    828,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".hint": [
+    232,
+    865,
+    862,
+    890,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#side": [
+    1024,
+    80,
+    1424,
+    543,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".bar": [
+    16,
+    16,
+    1424,
+    72,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".lens": [
+    16,
+    80,
+    444,
+    208,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "#compass": [
+    25,
+    225,
+    65,
+    265,
+    "visible",
+    "1",
+    "block"
+   ],
+   ".rail": [
+    16,
+    216,
+    74,
+    884,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".dock": [
+    237,
+    787,
+    857,
+    833,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "#hud": [
+    86,
+    273,
+    316,
+    375,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#tour": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "dockfit": [
+    608,
+    608
+   ],
+   "sw": 1440,
+   "iw": 1440,
+   "theme": "light",
+   "tb": {
+    "top": 341.9344621829602,
+    "bottom": 1049.6164646038726,
+    "x": 540.9999999999999,
+    "frac": 0.7863133360232359,
+    "w": 1440,
+    "h": 900
+   },
+   "hint": "Башня и карта Дубая — OpenStreetMap; высоты зданий частично оценочныеПодсветка декоративная",
+   "labels": [
+    [
+     "BURJ VISTA",
+     388,
+     709,
+     464,
+     720
+    ]
+   ]
+  },
+  "reset_class_day": [
+   "bslice:btn:null",
+   "btop:btn:null",
+   "breset:btn mom:null",
+   "bwin:btn:null",
+   "barea:btn:null",
+   "btour:btn:null"
+  ],
+  "card_day": "КВАРТИРА\n2 BR\n7802\nУровень 78 · позиция 02 · ≈ 279 м над землёй (интерполяция)\nПЛОЩАДЬ · DLD\n2 036 sq ft\n189,15 м²\nСПАЛЬНИ · DLD\n2 B/R\nреестр, снимок 22.10.2026\nВИД\nЮго-восток\nреконструкция, вид не подтверждён\nПОСЛЕДНЯЯ ПРОДАЖА · DLD, ВАШИ ТАБЛИЦЫ\n—\nв ваших таблицах нет продажи этого юнита\nОбъявления-кандидаты, ±1 sq ft\n13 · AED 6 950 000 – 9 500 000\nService charge 2026\n58,64 AED/sq ft ($15.97/sq ft) · ≈ 119 391 AED/год ($32 509/год) (расчёт)\nВид из окна\nСравнить\nСсылка\nПЛАНИРОВКА ПО КАТАЛОГУ BAYUT\n2BR Type I — bayut.com [1] [2]\nПодобрано по числу спален и площади (±1 sq ft), а не по номеру квартиры: это типовой рендер портала, зеркальный вариант и отделка могут отличаться. Обозначения типа — Bayut, не официальные коды Emaar.\nПОДТВЕРЖДЕНИЯ ИЗ ОТКРЫТЫХ ИСТОЧНИКОВ\nВид: Fountain view. Broker listing text (VVS Estate, page updated Nov 2026): 2BR + maid; offered together with unit 7803. Area \"approximately\". View is the broker's wording. vvsestate.com · достоверность: средняя\nНА ПОРТАЛАХ КВАРТИРЫ ЭТОЙ ПЛОЩАДИ\nПродажа, объявлений\n13 · от 6 950 000 до 9 500 000 AED ($2 586 794)\nАренда, объявлений\n7 · от 460 000 до 540 000 AED/год ($147 039/год)\nОбъявления с площадью 2 036 sq ft (±1); в реестре таких квартир 27. Какое объявление относится именно к этой квартире, порталы не сообщают. Список — на вкладке «Рынок».\nМОЙ СТОК\nЦена, AED\nСтатус\nПродажа\nАренда\nЭксклюзив\nПродано\nЗаметка (вид, мебель, арендатор)\nДобавить в сток\nХранится только в этом браузере\nКУДА СМОТРЯТ ОКНА\nСередина фасада ячейки обращена на юго-восток (азимут ≈ 132°). В этом секторе: Dubai Fountain, Souk Al Bahar, Dubai Mall, The Palace, Address Downtown.\nРасчёт по реконструкции раскладки и карте OpenStreetMap, сектор ±45°. Это ориентир, а не подтверждённый вид: фактический вид смотрите по фото и на объекте.\nЭТАЖ 78\n01\n02\n03\n04\n05\n06\n07\n08\n09\nDubai Mall\nОпера\nSouk\nSky View\nБульвар\nBurj Park\nФонтан\nМоре\nDIFC\nС\nПоложение на этаже — реконструкция, не план Emaar. Поэтажный план жилых этажей с позициями не найден. Ячейки идут в порядке номеров позиций по часовой стрелке, ширина — доля фасада по площади из DLD. Первое крыло для уровней 76-107 — южное (≈186°): фото из объявлений без номера квартиры (по площади и стояку), своих объявлений с номером почти нет. Границы ячеек внутри крыла приблизительны.\nСТОЯК\nПозиция 02 той же площади зарегистрирована на уровнях 76–98 (23 юн.).\nРасчёт по реестру DLD\nРЕЕСТР DLD\nПарковка\nB2-7145,B2-7146\nDLD property id\n921025590\nDLD Units, снимок 22.10.2026 · DLD Service Charge Index",
+  "district_day": [
+   [
+    "DUBAI OPERA",
+    540,
+    594,
+    632,
+    605
+   ],
+   [
+    "BURJ KHALIFA",
+    661,
+    266,
+    757,
+    277
+   ],
+   [
+    "DUBAI MALL",
+    742,
+    667,
+    824,
+    678
+   ],
+   [
+    "DUBAI FOUNTAIN",
+    579,
+    662,
+    694,
+    673
+   ],
+   [
+    "AL WASL",
+    250,
+    426,
+    312,
+    437
+   ],
+   [
+    "JUMEIRAH",
+    346,
+    253,
+    419,
+    264
+   ],
+   [
+    "JUMEIRAH 1",
+    693,
+    228,
+    776,
+    239
+   ],
+   [
+    "JUMEIRAH 2",
+    192,
+    286,
+    277,
+    297
+   ]
+  ],
+  "dubai_day": [
+   [
+    "BURJ KHALIFA",
+    722,
+    374,
+    818,
+    385
+   ],
+   [
+    "JUMEIRAH 2",
+    605,
+    373,
+    690,
+    384
+   ],
+   [
+    "BURJ BINGHATTI JACOB…",
+    732,
+    507,
+    900,
+    518
+   ],
+   [
+    "ONE ZA'ABEEL",
+    897,
+    364,
+    992,
+    375
+   ],
+   [
+    "ZABEEL",
+    892,
+    475,
+    946,
+    486
+   ],
+   [
+    "MBR- AL MERKAD",
+    683,
+    606,
+    807,
+    617
+   ],
+   [
+    "AL QUOZ 1",
+    522,
+    496,
+    595,
+    507
+   ]
+  ],
+  "mode_zone_day": {
+   "text": "Зоны башни",
+   "tw": 81,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Armani Hotel | Armani Residences | The Residences | Sky lobby | Corporate Suites | Смотровая / лаунж | Технический | Связь и вещание"
+  },
+  "mode_beds_day": {
+   "text": "Число спален",
+   "tw": 90,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Студия | 1 BR | 2 BR | 3 BR | 4 BR | 5 BR | Офис / коммерция"
+  },
+  "mode_stock_day": {
+   "text": "Мой сток",
+   "tw": 60,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "В моём стоке | Кандидаты выбранной строки | Остальные"
+  },
+  "mode_market_day": {
+   "text": "На порталах (мои файлы)",
+   "tw": 166,
+   "w": 211,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Есть объявление в моих файлах | Нет"
+  },
+  "mode_ppsf_day": {
+   "text": "Цена сделки, AED/sq ft",
+   "tw": 149,
+   "w": 194,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "≤ 1 500 | ≈ 3 750 | ≥ 6 000 AED/sq ft | Нет сделки в моих таблицах"
+  },
+  "mode_view_day": {
+   "text": "Вид по фото из объявлений",
+   "tw": 182,
+   "w": 227,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Boulevard / DIFC / Sheikh Zayed Rd | Фонтан | Опера / Burj Park | Море | Нет опознанного вида на фото"
+  },
+  "mode_cand_day": {
+   "text": "Кандидаты выбранного объявления",
+   "tw": 238,
+   "w": 283,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Возможные квартиры (та же площадь) | Остальные"
+  },
+  "stock_empty_day": "МОЙ СТОК\n\nБаза страницы недоступна: сток сохраняется только в этом браузере.\n\nПРИВЯЗАНО К ЮНИТАМ: 0\n11201 · AED —\nпример метки на башне, не объявление\nЗДЕСЬ МОЖЕТ БЫТЬ ВАША КВАРТИРА\nВыберите юнит: нажмите на этаж башни или введите номер в поиске.\nВ карточке, в блоке «Мой сток», укажите цену и статус и нажмите «Добавить в сток».\nЮнит загорится на башне цветом шампань, над ним появится метка с номером и ценой, здесь — строка списка.\nПока пусто. Откройте юнит и нажмите «Добавить в сток», либо привяжите строку из таблицы ниже.\nСТРОКИ ИЗ ФАЙЛА «BURJ KHALIFA UNITS.XLSX»\nВ файле нет номеров квартир. «Кандидаты» — юниты реестра с тем же числом спален и той же площадью (±1 sq ft); это подсказка, а не привязка.\nТИП\tSQ FT\tВИД\tЦЕНА\tКАНД.\nStudio\t548\tDIFC\t2.65 Million\t7\n1 B/R\t1 096\tOpera District\t3.5 Million\t47\n1 B/R\t1 378\tOpera District\t3.65 Million\t19\n2 B/R\t1 639\tFountain\t5.5 Million\t56\n2 B/R\t1 428\tFountain\t5.750 Million\t21\n2 B/R\t1 716\tFountain\t6 Million\t29\n2 B/R\t1 888\tFountain\t6.750 Million\t45\n2 B/R\t1 778\tFountain\t8 Million\t51\n2 B/R + M\t2 056\tDIFC\t6 Million\t28\n2 B/R + M\t2 038\tSEA\t6.750 Million\t8\n2 B/R + M\t2 203\tSEA\t7.65 Million\t9\n2 B/R + M\t2 036\tFountain\t7.65 Million\t27\n2 B/R + M\t2 058\tSEA\t7.5 Million\t17\n2 B/R + M\t2 036\tFountain\t8.5 Million\t27\n2 B/R + M\t2 058\tSEA\t8.5 Million\t17\n3 B/R+ M\t2 333\tDIFC\t8 Million\t32",
+  "src_day": "ИСТОЧНИКИ И ГРАНИЦЫ ДОСТОВЕРНОСТИ\nКОНТРОЛЬ КАЧЕСТВА · 2026-11-29\nПРОВЕРКА\tИТОГ\nЮниты совпадают со строками реестра DLD (площадь, этаж, комнаты, парковка)\t✓ 1075 юнитов сверено, расхождений 0, пропущено 0\nНомер юнита = этаж + двузначная позиция, дублей нет\t✓ 1075 номеров, нарушений 0\nArmani Residences: 144 = 8 этажей × 18\t✓ 144 юнитов на уровнях 9–16\nThe Residences: число квартир против официальных «900»\t✓ 894 в реестре (есть объединённые юниты на 51 и 72 уровнях)\nРазбивка The Residences по спальням посчитана из реестра\t✓ 0 BR: 28, 1 BR: 266, 2 BR: 463, 3 BR: 109, 4 BR: 26, 5 BR: 2\nЗонирование: уровни B2–163 без пропусков и пересечений, у каждой зоны есть источник\t✓ 34 зон, разрывов 0, без источника 0\nУровни идут подряд и высота растёт\t✓ 167 уровней, верх 163-го ≈ 647 м\nОпорные отметки высот воспроизведены точно\t✓ 10 отметок (напр. ур. 124 = 452 м, ур. 148 = 555 м)\nНа технических этажах нет квартир (офис 16001 зарегистрирован DLD на ур. 160)\t✓ на технических: 16001; на sky lobby 43 и 76 в реестре {43: 9, 76: 6} квартир\nПлощади против чертежей Emaar, сделок и объявлений брокеров\t✓ 28 квартир сверено, расхождений 0\nПлощади против таблиц сделок брокера\t✓ 538 сверено, 4 расхождения (5108, 7205, 8706, 10701) показаны в карточках\nКандидаты для строк стока совпадают по спальням и площади (±1 sq ft)\t✓ 16 строк, у всех есть кандидаты: True\nОбъявления из файлов брокера привязаны к юнитам реестра\t✓ 92 строк, 89 юнитов с объявлением; номеров вне реестра: нет\nОбъявления открыты и сверены с реестром по спальням и площади\t✓ 89 квартир с объявлением; не сходятся с реестром и помечены в карточках: 1416, 2605, 5203\nРаскладка по крыльям соответствует лучшему варианту по фото из окон\t✓ ур. 9-16: 2 из 2; ур. 19-37: 21 из 22; ур. 43-72: 19 из 23; ур. 76-107: 1 из 1 (зона 76–107 подтверждена слабо)\nРынок: объявления порталов по башне сопоставлены с реестром по площади\t✓ 755 объявлений (348 продажа, 407 аренда); у каждого есть кандидаты в реестре; 341 с просмотренными фото\nРаскладка проверена независимо по объявлениям без номера\t✓ ур. 76-107: 11 из 13; ур. 43-72: 17 из 22; ур. 19-37: 10 из 12; ур. 9-16: 3 из 3\nЛисты целого этажа привязаны только к квартирам с совпадающей позицией и площадью\t✓ 75 квартир на уровнях 88–98, расхождений площади больше 6 sq ft: 0\nОриентиры на карте OSM лежат в тех секторах, которые использовались при разборе фото\t✓ Dubai Fountain 174° / 255 м; Souk Al Bahar 142° / 353 м; Dubai Opera 235° / 303 м; Burj Park 196° / 331 м; Boulevard Plaza 11° / 327 м; Море 298° / 3274 м\nМетро и школы рядом взяты из OpenStreetMap с расстоянием по прямой\t✓ ближайшая станция метро: Burj Khalifa / Dubai Mall, 676 м; учебных заведений в радиусе 4 км: 28\nКарта охватывает Дубай от Marina до аэропорта, море собрано по береговой линии\t✓ кадр 39 × 32 км, островов 235, зданий 3724 (из них с высотой из OSM 1476)\nСверка с Dubai REST: расхождения по типам посчитаны и показаны на странице\t✓ REST: 1080 юнитов (1040 жилых, 40 коммерческих); снимок реестра 22.10.2026: 1075 (1038 жилых, 37 коммерческих); различаются: 2 BR 511 против 515, 4 BR 26 против 24\nПриватность: в опубликованных файлах нет email, телефонов и имён собственников\t✓ email 0, телефонов 0, совпадений с 21239 именами из таблиц: 0\nЮНИТЫ\nDLD Units (Dubai Pulse dld_units-open), снимок 2026-10-22, через зеркало на GitHub. 147 сделок 2026 года с официального шлюза DLD совпали с зеркалом по площади и парковочным местам. dubaipulse.gov.ae\nНе вошли в модель: 36 юнитов соседнего здания «The Residence | Burj Khalifa» на том же участке. Отель зарегистрирован одним объёмом.\nКАРТА ДУБАЯ ВОКРУГ БАШНИ\nКарта — OpenStreetMap (© участники OSM, ODbL), выгрузка 29.11.2026, кадр 39 × 32 км: от Dubai Marina и Palm Jumeirah до аэропорта и Creek. Море построено по береговой линии OSM; острова, пляжи, каналы, парки, поля для гольфа, линии метро и взлётные полосы — по объектам OSM. Детализация убывает с расстоянием: до 1,8 км показаны все здания, вся зелень, отдельные деревья и все дороги; до 6 км — здания с указанной высотой от 30 м; дальше — здания от 120 м и магистрали. Где высота здания в OSM не указана, оно показано условной высотой 10 м и полупрозрачным (в радиусе 1,8 км таких большинство), поэтому ближняя застройка местами выше нарисованной. От центра башни по прямой: Dubai Fountain ≈ 255 м на юг, станция метро Burj Khalifa / Dubai Mall ≈ 680 м, DIFC ≈ 2 км на северо-восток, открытый берег моря ≈ 3,3 км на северо-запад (азимут ≈ 298°).\nКнопка «Вид из окна» ставит камеру у фасада выбранной квартиры на высоте её этажа. Это геометрическая прикидка по реконструкции раскладки и объёмам OSM, а не фотография: фактический вид проверяйте на объекте.\nФОРМА БАШНИ\nOpenStreetMap, контур башни way 446646206 и 37 building:part (ODbL) — openstreetmap.org\nAbdelrazaq (Samsung/SOM): три крыла под 120°, шестиугольное ядро, 4 пролёта на крыло, модуль 9 м — global.ctbuh.org\nCTBUH Skyscraper Center: 828 м, 163 этажа — skyscrapercenter.com\nГрафик уступов по уровням нигде не опубликован. Какое крыло отступает и на сколько — оценка картографов OSM (высоты округлены до 5 м). На этажах 19–111 уровень каждого уступа уточнён по реестру DLD: это этаж, где меняется число квартир (26, 34, 43, 53, 64, 76, 87, 99); с высотами OSM это сходится в пределах 1–2 этажей. Ширина крыла (24 м) и глубина ячеек — допущение модели.\nДиаграмма SOM из вашей папки: ярусы 0–27 и формы этажей на уровнях 7, 19, 43, 76, 99, 122, 124, 144, 156.\nВЫСОТЫ УРОВНЕЙ\nУРОВЕНЬ\tМ\tИСТОЧНИК\n43\t162,3\tde.wikipedia (таблица без ссылки на первоисточник)\n76\t271,3\tde.wikipedia (таблица без ссылки на первоисточник)\n123\t446,1\tde.wikipedia (таблица без ссылки на первоисточник)\n124\t452,0\ten.wikipedia At the Top\n125\t456,0\ten.wikipedia At the Top\n148\t555,0\ten.wikipedia At the Top; CTBUH 555,7 м\n154\t584,5\tCTBUH: highest occupied floor\n155\t589,3\tde.wikipedia (таблица без ссылки на первоисточник)\n160\t621,3\tde.wikipedia (таблица без ссылки на первоисточник)\nМежду опорными отметками — линейная интерполяция. Поэтажные высоты не опубликованы.\nРАСКЛАДКА КВАРТИР ПО КРЫЛЬЯМ\nArmani 9–16 — по документу. Key plan Emaar с номерами 01–18 и стрелкой севера: 01 у ядра на северной стороне восточного крыла, дальше по часовой стрелке (восток → юг → запад).\nЖилые этажи — реконструкция по фотографиям. По ссылкам из ваших файлов открыты 92 объявления с известным номером квартиры; на фото из окон у 48 квартир уверенно опознан ориентир (чаша фонтана, Опера и Burj Park, Boulevard Plaza и Address Sky View, море). Ещё 47 объявлений без номера квартиры (сторона по фото, возможные квартиры — по площади; объявления одной площади с одной и той же стороной объединены в одно, поэтому число консервативное) проверяют тот же вопрос независимо. Для каждой зоны проверены варианты «первое крыло × направление»: лучший вариант и число совпадений — в таблице. Вариант подбирался по этим же фото, независимой проверки нет; границы ячеек внутри крыла приблизительны.\nУРОВНИ\tПЕРВОЕ КРЫЛО\tКВАРТИРЫ С НОМЕРОМ\tОБЪЯВЛЕНИЯ БЕЗ НОМЕРА\n9-16\tвосточное (≈66°)\t2 из 2\t3 из 3\n19-37\tзападное (≈306°)\t21 из 22\t10 из 12\n43-72\tюжное (≈186°)\t19 из 23\t17 из 22\n76-107\tюжное (≈186°)\t1 из 1\t11 из 13\nОбъявление без номера считается совпавшим, если хотя бы одна из квартир той же площади в этой зоне смотрит в увиденную сторону — тест мягкий, но случайное совпадение даёт около 30–40 %. Позиции идут группами по крыльям и в реестре DLD: на уровнях 35–37 три одинаковые четвёрки площадей.\nПервое крыло, ур. 19-37\nвосточное (≈66°)\nюжное (≈186°)\nзападное (≈306°)\nПервое крыло, ур. 43-72\nвосточное (≈66°)\nюжное (≈186°)\nзападное (≈306°)\nПервое крыло, ур. 76-107\nвосточное (≈66°)\nюжное (≈186°)\nзападное (≈306°)\nЕсли по объекту знаете иначе — поменяйте здесь; настройка хранится в этом браузере.\nВАЛЮТА\nВсе суммы показаны в дирхамах и в долларах США по фиксированной привязке 1 USD = 3,6725 AED ($10 000). Доллары — пересчёт, а не цена из источника.\nЧЕГО В МОДЕЛИ НЕТ\nПланировок отдельных квартир с привязкой к номеру (кроме 10 листов Emaar для уровней 91, 104, 105 и каталога Bayut по площади); видов по каждой квартире; распределения номеров отеля по этажам; уровней 108–111 и технических этажей как юнитов; имён и контактов собственников — они намеренно не перенесены из ваших таблиц.\nСВЕРКА С ВАШИМИ ТАБЛИЦАМИ\nСравнено площадей: 538, расхождений больше 0,5 м²: 4 (5108, 7205, 8706, 10701).",
+  "spire_night": {
+   "#panX": [
+    447,
+    838,
+    647,
+    858,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#panY": [
+    47,
+    272,
+    69,
+    874,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#legend": [
+    25,
+    141,
+    431,
+    199,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".stagebtns": [
+    245,
+    792,
+    849,
+    828,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".hint": [
+    241,
+    865,
+    853,
+    890,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#side": [
+    1024,
+    80,
+    1424,
+    526,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".bar": [
+    16,
+    16,
+    1424,
+    72,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".lens": [
+    16,
+    80,
+    440,
+    208,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "#compass": [
+    25,
+    225,
+    65,
+    265,
+    "visible",
+    "1",
+    "block"
+   ],
+   ".rail": [
+    16,
+    216,
+    74,
+    884,
+    "visible",
+    "1",
+    "flex"
+   ],
+   ".dock": [
+    239,
+    787,
+    855,
+    833,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "#hud": [
+    86,
+    273,
+    316,
+    375,
+    "visible",
+    "1",
+    "block"
+   ],
+   "#tour": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "dockfit": [
+    605,
+    605
+   ],
+   "sw": 1440,
+   "iw": 1440,
+   "theme": "dark",
+   "tb": {
+    "top": 341.9344621829602,
+    "bottom": 1049.6164646038726,
+    "x": 540.9999999999999,
+    "frac": 0.7863133360232359,
+    "w": 1440,
+    "h": 900
+   },
+   "hint": "Tower and map of Dubai — OpenStreetMap; building heights are partly estimatedLighting is decorative",
+   "labels": [
+    [
+     "BURJ VISTA",
+     388,
+     709,
+     464,
+     720
+    ]
+   ]
+  },
+  "reset_class_night": [
+   "bslice:btn:null",
+   "btop:btn:null",
+   "breset:btn mom:null",
+   "bwin:btn:null",
+   "barea:btn:null",
+   "btour:btn:null"
+  ],
+  "card_night": "APARTMENT\n2 BR\n7802\nLevel 78 · position 02 · ≈ 279 m above ground (interpolated)\nAREA · DLD\n2,036 sq ft\n189.15 m²\nBEDS · DLD\n2 B/R\nregistry snapshot 22 Oct 2026\nVIEW\nSouth-east\nreconstruction, view not confirmed\nLAST SALE · DLD, YOUR SPREADSHEETS\n—\nno sale of this unit in your spreadsheets\nListing candidates, ±1 sq ft\n13 · AED 6,950,000 – 9,500,000\nService charge 2026\n58.64 AED/sq ft ($15.97/sq ft) · ≈ 119,391 AED/year ($32,509/year) (computed)\nView from window\nCompare\nCopy link\nFLOOR PLAN FROM THE BAYUT CATALOGUE\n2BR Type I — bayut.com [1] [2]\nMatched by number of bedrooms and area (±1 sq ft), not by apartment number: this is a typical portal render; the mirrored variant and the finish may differ. Type labels are from Bayut, not official Emaar codes.\nCONFIRMATIONS FROM OPEN SOURCES\nView: Fountain view. Broker listing text (VVS Estate, page updated Nov 2026): 2BR + maid; offered together with unit 7803. Area \"approximately\". View is the broker's wording. vvsestate.com · confidence: medium\nAPARTMENTS OF THIS AREA ON THE PORTALS\nSale, listings\n13 · from 6,950,000 to 9,500,000 AED ($2,586,794)\nRent, listings\n7 · from 460,000 to 540,000 AED/year ($147,039/year)\nListings with an area of 2,036 sq ft (±1); apartments of this area in the registry: 27. The portals do not say which listing belongs to this particular apartment. The list is on the “Market” tab.\nMY STOCK\nPrice, AED\nStatus\nSale\nRent\nExclusive\nSold\nNote (view, furniture, tenant)\nAdd to stock\nStored only in this browser\nWHICH WAY THE WINDOWS FACE\nThe middle of the cell facade faces south-east (azimuth ≈ 132°). In this sector: Dubai Fountain, Souk Al Bahar, Dubai Mall, The Palace, Address Downtown.\nComputed from the layout reconstruction and the OpenStreetMap map, sector ±45°. This is a guide, not a confirmed view: check the actual view in photos and on site.\nFLOOR 78\n01\n02\n03\n04\n05\n06\n07\n08\n09\nDubai Mall\nOpera\nSouk\nSky View\nBoulevard\nBurj Park\nFountain\nSea\nDIFC\nN\nPosition on the floor is a reconstruction, not an Emaar plan. No floor plan of the residential floors showing positions was found. Cells run clockwise in order of position numbers; width is the share of the facade by DLD area. First wing for levels 76-107 — south (≈186°): photos from listings without an apartment number (by area and stack); almost no own listings with a number. Cell boundaries within a wing are approximate.\nSTACK\nPosition 02 with the same area is registered on levels 76–98 (23 units).\nComputed from the DLD registry\nDLD REGISTRY\nParking\nB2-7145,B2-7146\nDLD property id\n921025590\nDLD Units, snapshot 22.10.2026 · DLD Service Charge Index",
+  "district_night": [
+   [
+    "DUBAI OPERA",
+    540,
+    594,
+    632,
+    605
+   ],
+   [
+    "BURJ KHALIFA",
+    661,
+    266,
+    757,
+    277
+   ],
+   [
+    "DUBAI MALL",
+    742,
+    667,
+    824,
+    678
+   ],
+   [
+    "DUBAI FOUNTAIN",
+    579,
+    662,
+    694,
+    673
+   ],
+   [
+    "AL WASL",
+    250,
+    426,
+    312,
+    437
+   ],
+   [
+    "JUMEIRAH",
+    346,
+    253,
+    419,
+    264
+   ],
+   [
+    "JUMEIRAH 1",
+    693,
+    228,
+    776,
+    239
+   ],
+   [
+    "JUMEIRAH 2",
+    192,
+    286,
+    277,
+    297
+   ]
+  ],
+  "dubai_night": [
+   [
+    "BURJ KHALIFA",
+    722,
+    374,
+    818,
+    385
+   ],
+   [
+    "JUMEIRAH 2",
+    605,
+    373,
+    690,
+    384
+   ],
+   [
+    "BURJ BINGHATTI JACOB…",
+    732,
+    507,
+    900,
+    518
+   ],
+   [
+    "ONE ZA'ABEEL",
+    897,
+    364,
+    992,
+    375
+   ],
+   [
+    "ZABEEL",
+    892,
+    475,
+    946,
+    486
+   ],
+   [
+    "MBR- AL MERKAD",
+    683,
+    606,
+    807,
+    617
+   ],
+   [
+    "AL QUOZ 1",
+    522,
+    496,
+    595,
+    507
+   ]
+  ],
+  "mode_zone_night": {
+   "text": "Tower zones",
+   "tw": 78,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Armani Hotel | Armani Residences | The Residences | Sky lobby | Corporate Suites | Observation / lounge | Technical | Communications and broadcast"
+  },
+  "mode_beds_night": {
+   "text": "Number of bedrooms",
+   "tw": 135,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Studio | 1 BR | 2 BR | 3 BR | 4 BR | 5 BR | Office / commercial"
+  },
+  "mode_stock_night": {
+   "text": "My stock",
+   "tw": 56,
+   "w": 182,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "In my stock | Candidates for the selected row | Other"
+  },
+  "mode_market_night": {
+   "text": "On the portals (my files)",
+   "tw": 151,
+   "w": 196,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Listing in my files | No"
+  },
+  "mode_ppsf_night": {
+   "text": "Transaction price, AED/sq ft",
+   "tw": 174,
+   "w": 218,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "≤ 1 500 | ≈ 3 750 | ≥ 6 000 AED/sq ft | No transaction in my tables"
+  },
+  "mode_view_night": {
+   "text": "View from listing photos",
+   "tw": 154,
+   "w": 199,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Boulevard / DIFC / Sheikh Zayed Rd | Fountain | Opera / Burj Park | Sea | No identified view in photos"
+  },
+  "mode_cand_night": {
+   "text": "Candidates for the selected listing",
+   "tw": 216,
+   "w": 260,
+   "pl": "12px",
+   "pr": "26px",
+   "hud": "Possible apartments (same area) | Other"
+  },
+  "stock_empty_night": "MY STOCK\n\nThe page database is unavailable: stock is saved only in this browser.\n\nLINKED TO UNITS: 0\n11201 · AED —\nsample pin on the tower, not a listing\nYOUR APARTMENT COULD BE SHOWN HERE\nPick a unit: tap a floor on the tower or enter its number in search.\nIn the card, under “My stock”, enter the price and status and press “Add to stock”.\nThe unit lights up champagne on the tower with a pin showing its number and price, and a row appears here.\nEmpty so far. Open a unit and click “Add to stock”, or link a row from the table below.\nROWS FROM THE FILE “BURJ KHALIFA UNITS.XLSX”\nThe file has no apartment numbers. “Candidates” are registry units with the same number of bedrooms and the same area (±1 sq ft); this is a hint, not a link.\nTYPE\tSQ FT\tVIEW\tPRICE\tCAND.\nStudio\t548\tDIFC\t2.65 Million\t7\n1 B/R\t1,096\tOpera District\t3.5 Million\t47\n1 B/R\t1,378\tOpera District\t3.65 Million\t19\n2 B/R\t1,639\tFountain\t5.5 Million\t56\n2 B/R\t1,428\tFountain\t5.750 Million\t21\n2 B/R\t1,716\tFountain\t6 Million\t29\n2 B/R\t1,888\tFountain\t6.750 Million\t45\n2 B/R\t1,778\tFountain\t8 Million\t51\n2 B/R + M\t2,056\tDIFC\t6 Million\t28\n2 B/R + M\t2,038\tSEA\t6.750 Million\t8\n2 B/R + M\t2,203\tSEA\t7.65 Million\t9\n2 B/R + M\t2,036\tFountain\t7.65 Million\t27\n2 B/R + M\t2,058\tSEA\t7.5 Million\t17\n2 B/R + M\t2,036\tFountain\t8.5 Million\t27\n2 B/R + M\t2,058\tSEA\t8.5 Million\t17\n3 B/R+ M\t2,333\tDIFC\t8 Million\t32",
+  "src_night": "SOURCES AND LIMITS OF RELIABILITY\nQUALITY CONTROL · 2026-11-29\nCHECK\tRESULT\nUnits match the DLD registry rows (area, floor, rooms, parking)\t✓ passed\nUnit number = floor + two-digit position, no duplicates\t✓ passed\nArmani Residences: 144 = 8 floors × 18\t✓ passed\nThe Residences: number of apartments against the official “900”\t✓ passed\nThe Residences breakdown by bedrooms is calculated from the registry\t✓ passed\nZoning: levels B2–163 with no gaps or overlaps, every zone has a source\t✓ passed\nLevels run in sequence and height increases\t✓ passed\nReference elevations are reproduced exactly\t✓ passed\nNo apartments on technical floors (office 16001 is registered by DLD on lvl 160)\t✓ passed\nAreas against Emaar drawings, transactions and broker listings\t✓ passed\nAreas against the broker transaction tables\t✓ passed\nCandidates for stock rows match on bedrooms and area (±1 sq ft)\t✓ passed\nListings from the broker files are linked to registry units\t✓ passed\nListings were opened and checked against the registry on bedrooms and area\t✓ passed\nThe layout by wing corresponds to the best variant from window photos\t✓ passed\nMarket: portal listings for the tower are matched to the registry by area\t✓ passed\nThe layout was checked independently using listings without a number\t✓ passed\nFull-floor sheets are linked only to apartments with a matching position and area\t✓ passed\nLandmarks on the OSM map lie in the sectors used when analysing the photos\t✓ passed\nNearby metro and schools come from OpenStreetMap with straight-line distance\t✓ passed\nThe map covers Dubai from the Marina to the airport; the sea is built from the coastline\t✓ passed\nReconciliation with Dubai REST: differences by type are computed and shown on the page\t✓ passed\nPrivacy: the published files contain no emails, phone numbers or owner names\t✓ passed\nUNITS\nDLD Units (Dubai Pulse dld_units-open), snapshot 2026-10-22, via a GitHub mirror. 147 transactions of 2026 from the official DLD gateway matched the mirror on area and parking spaces. dubaipulse.gov.ae\nNot included in the model: 36 units of the neighbouring building “The Residence | Burj Khalifa” on the same plot. The hotel is registered as a single volume.\nMAP OF DUBAI AROUND THE TOWER\nThe map is OpenStreetMap (© OSM contributors, ODbL), extract 29.11.2026, frame 39 × 32 km: from Dubai Marina and Palm Jumeirah to the airport and the Creek. The sea is built from the OSM coastline; islands, beaches, canals, parks, golf courses, metro lines and runways are built from OSM objects. Detail decreases with distance: within 1.8 km all buildings, all greenery, individual trees and all roads are shown; within 6 km, buildings with a stated height of 30 m or more; beyond that, buildings of 120 m or more and main roads. Where OSM gives no height for a building, it is shown at a nominal height of 10 m and semi-transparent (within 1.8 km these are the majority), so nearby buildings are in places taller than drawn. Straight-line from the centre of the tower: Dubai Fountain ≈ 255 m to the south, Burj Khalifa / Dubai Mall metro station ≈ 680 m, DIFC ≈ 2 km to the north-east, open sea shore ≈ 3.3 km to the north-west (azimuth ≈ 298°).\nThe “Window view” button places the camera at the facade of the selected apartment at the height of its floor. This is a geometric estimate based on the layout reconstruction and OSM volumes, not a photograph: check the actual view on site.\nTOWER SHAPE\nOpenStreetMap, tower outline way 446646206 and 37 building:part (ODbL) — openstreetmap.org\nAbdelrazaq (Samsung/SOM): three wings at 120°, hexagonal core, 4 bays per wing, 9 m module — global.ctbuh.org\nCTBUH Skyscraper Center: 828 m, 163 floors — skyscrapercenter.com\nA schedule of setbacks by level is not published anywhere. Which wing steps back and by how much is an estimate by OSM mappers (heights rounded to 5 m). On floors 19–111 the level of each setback is refined from the DLD registry: it is the floor where the number of apartments changes (26, 34, 43, 53, 64, 76, 87, 99); this agrees with the OSM heights to within 1–2 floors. The wing width (24 m) and the cell depth are model assumptions.\nSOM diagram from your folder: tiers 0–27 and floor shapes on levels 7, 19, 43, 76, 99, 122, 124, 144, 156.\nLEVEL HEIGHTS\nLEVEL\tM\tSOURCE\n43\t162.3\tde.wikipedia (table with no reference to a primary source)\n76\t271.3\tde.wikipedia (table with no reference to a primary source)\n123\t446.1\tde.wikipedia (table with no reference to a primary source)\n124\t452.0\ten.wikipedia At the Top\n125\t456.0\ten.wikipedia At the Top\n148\t555.0\ten.wikipedia At the Top; CTBUH 555.7 m\n154\t584.5\tCTBUH: highest occupied floor\n155\t589.3\tde.wikipedia (table with no reference to a primary source)\n160\t621.3\tde.wikipedia (table with no reference to a primary source)\nLinear interpolation between reference elevations. Floor-by-floor heights are not published.\nAPARTMENT LAYOUT BY WING\nArmani 9–16 — from the document. Emaar key plan with numbers 01–18 and a north arrow: 01 is at the core on the north side of the east wing, then clockwise (east → south → west).\nResidential floors — reconstruction from photographs. 92 listings with a known apartment number were opened from the links in your files; in the window photos of 48 apartments a landmark was confidently identified (the fountain basin, the Opera and Burj Park, Boulevard Plaza and Address Sky View, the sea). A further 47 listings without an apartment number (side from the photo, possible apartments by area; listings of the same area with the same side are merged into one, so the number is conservative) test the same question independently. For each zone the “first wing × direction” variants were checked: the best variant and the number of matches are in the table. The variant was selected using these same photos; there is no independent check; cell boundaries within a wing are approximate.\nLEVELS\tFIRST WING\tAPARTMENTS WITH A NUMBER\tLISTINGS WITHOUT A NUMBER\n9-16\teast (≈66°)\t2 of 2\t3 of 3\n19-37\twest (≈306°)\t21 of 22\t10 of 12\n43-72\tsouth (≈186°)\t19 of 23\t17 of 22\n76-107\tsouth (≈186°)\t1 of 1\t11 of 13\nA listing without a number counts as a match if at least one of the apartments of the same area in this zone faces the side seen — the test is lenient, but a chance match gives about 30–40%. Positions run in groups by wing in the DLD registry too: on levels 35–37 there are three identical sets of four areas.\nFirst wing, lvl 19-37\neast (≈66°)\nsouth (≈186°)\nwest (≈306°)\nFirst wing, lvl 43-72\neast (≈66°)\nsouth (≈186°)\nwest (≈306°)\nFirst wing, lvl 76-107\neast (≈66°)\nsouth (≈186°)\nwest (≈306°)\nIf you know otherwise from the building, change it here; the setting is stored in this browser.\nCURRENCY\nAll amounts are shown in dirhams and in US dollars at the fixed peg 1 USD = 3.6725 AED ($1.00). Dollar figures are a conversion, not a price from the source.\nWHAT THE MODEL DOES NOT HAVE\nFloor plans of individual apartments linked to a number (except 10 Emaar sheets for levels 91, 104, 105 and the Bayut catalogue by area); views for each apartment; the distribution of hotel rooms by floor; levels 108–111 and technical floors as units; names and contacts of owners — these were deliberately not carried over from your tables.\nRECONCILIATION WITH YOUR TABLES\nAreas compared: 538, differences above 0.5 m²: 4 (5108, 7205, 8706, 10701)."
+ },
+ "errs": []
+}

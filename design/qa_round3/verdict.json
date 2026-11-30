@@ -1,0 +1,79 @@
+{
+ "verdict": "ACCEPT",
+ "average": 8.55,
+ "minimum": 8,
+ "scores": {
+  "first_impression_impact": 8.5,
+  "tower_beauty_day": 9,
+  "tower_beauty_night": 9,
+  "city_believability": 8,
+  "ui_polish": 8,
+  "card_hierarchy": 9,
+  "mobile": 8,
+  "motion_quality": 8,
+  "honesty_of_data": 9,
+  "brand_fit": 9
+ },
+ "fixes": [
+  {
+   "severity": "major",
+   "title": "Top view with the floor section switched off renders an empty screen (only the selected cell outline on flat fog colour).",
+   "where": "bugB_2_top_sliceoff_day.png, bugB_2_top_sliceoff_night.png; path: select 7802 -> #btop -> #bslice. state.slice=false while #btop.on",
+   "change": "In top view keep the slice forced on (disable #bslice with aria-disabled and the underlined state while #btop.on), or on slice-off raise the camera above the crown (y >= 900 m, near plane 5 m) so the whole tower is seen from above. Never leave a frame with no geometry."
+  },
+  {
+   "severity": "major",
+   "title": "Top view from the home state shows the district plan but no tower: the hero is missing where the 'BURJ KHALIFA' label points.",
+   "where": "top_nosel_day.png; #btop with no selection, state.slice=false",
+   "change": "With no selection, place the top-view camera at y >= 1000 m looking down so the Y-shaped plan of the tower is drawn (or auto-slice at level 1 and outline the footprint in champagne 2 px). Tower footprint must cover >= 60 px at 1440."
+  },
+  {
+   "severity": "major",
+   "title": "Altitude HUD chip covers the dock's first button and the caveat line when the rail thumb is in the bottom ~12 % (levels G-12). Top end was clamped in this round, bottom end was not.",
+   "where": "hud_low_day.png, _sheet_close.png row 3; #hud rect 86,776-316,892 vs .dock 237,787-857,833 and .hint 232,865-862,890 at 1440x900",
+   "change": "Clamp #hud bottom to dock.top - 8 px (<= 779 px at 1440x900) the same way the top is clamped to legend.bottom + 8; also cap its width so right edge <= dock.left - 8 (229 px) when the vertical clamp cannot be met."
+  },
+  {
+   "severity": "major",
+   "title": "Dragging the altitude rail to the podium puts neighbouring towers between camera and tower; when zoomed in the camera ends up inside a building (full-screen window wall by day, floating window quads by night).",
+   "where": "hud_low_day.png, podium_close_day.png, podium_close_night.png (_sheet_close.png row 3)",
+   "change": "When the rail target is below 120 m, orbit to the tour's step-1 azimuth (lake side, the pose used in tour_1_day.png) or fade any city mesh intersecting the camera-target segment to 15 % opacity; clamp camera distance so it never enters a building AABB (min 40 m clearance)."
+  },
+  {
+   "severity": "major",
+   "title": "A saved stock unit gets no pin or champagne highlight on the tower until the colour mode is switched to 'My stock', although the Stock tab promises 'the unit lights up... a pin appears above it'. The sample pin shows in any mode, the real one does not.",
+   "where": "stock_added_scene.png, stock_added_tab.png vs stock_mine_filter.png; showcase(): pins only if state.mode==='stock'",
+   "change": "Draw real pins whenever state.tab==='stock' as well (same condition already used for the sample pin), and after a successful 'Add to stock' switch #mode to 'stock' once, with the pin visible above the unit."
+  },
+  {
+   "severity": "polish",
+   "title": "Mobile dock hides Window view, District and Tour behind a horizontal scroll with only a fade as affordance; at 360 px the tour card's 'Exit' button is cut by the card edge and a text line is sliced by the sticky nav.",
+   "where": "m400_day_snap0.png (dockfit 536 vs 284), m360_day_tour.png (.tnav scrollWidth 344 vs 326, 'Выйти' right edge 361 > card 344), m400_day_tour.png",
+   "change": "Dock <= 430 px: font 11 -> 10.5 px, padding 0 8px, and move #panX behind a 28 px 'shift' icon toggle so at least 4 buttons fit; put 'Tour' first after 'Whole tower'. Tour nav at <= 380 px: drop 'Back' label to a 28 px chevron, gap 4 px. Tour card max-height 196 -> 224 px or line-clamp the body to whole lines."
+  },
+  {
+   "severity": "polish",
+   "title": "Mobile top chrome is 120 px (header 84 + lens 37) against the 104 px rubric budget; at the 52dvh sheet the camera is not re-framed and the spire is hidden behind the header.",
+   "where": "m400_day_snap0.png (.bar 8-92, .lens 91-128), m400_day_snap1.png (towerBox top -40)",
+   "change": "Header rows: reduce bar padding 8 -> 6 px and search height 36 -> 32 px (bar 84 -> 72 px); lens row 37 -> 32 px. On setSnap(1) with no selection re-fit the tower to the free band between .lens bottom and sheet top (target top >= 136 px)."
+  },
+  {
+   "severity": "polish",
+   "title": "Whole-Dubai zoom on phones has no 'BURJ KHALIFA' label and the night beam is 1 px, so the tower is not findable; desktop is fine.",
+   "where": "m400_day_dubai.png, m400_night_dubai.png (_sheet_m400_zoom.png) vs dubai_night.png",
+   "change": "Give the tower label top priority in label placement at <= 430 px (drop a district name first) and keep the beam >= 2 px with the 24 px base glow at devicePixelRatio 1."
+  },
+  {
+   "severity": "polish",
+   "title": "At 1001-1240 px the narrower side panel wraps the action row ('Copy link' drops to a second line) and '2,036 sq ft' breaks across two lines.",
+   "where": "w1100_unit_night.png (_sheet_widths.png, top right)",
+   "change": "In the 1001-1240 px block: .acts .btn padding 7px 10px and font 11 px; tiles value font 16 -> 14 px with white-space:nowrap."
+  },
+  {
+   "severity": "polish",
+   "title": "Native-looking controls remain inside the panel: status select and number field in the stock form, wing selects on the Data tab; night podium water is a flat navy sheet with a dot grid.",
+   "where": "stock_added_card.png / unit_7802_mid_day.png (form), tab_src_bottom_day.png, podium_close_night.png, armani_905_night.png",
+   "change": "Style these selects with the same .field pill (appearance:none, custom chevron, 44 px, radius 8) used for #mode. Night lake: #10303C base, remove the dot grid, add 6 % champagne specular noise."
+  }
+ ]
+}

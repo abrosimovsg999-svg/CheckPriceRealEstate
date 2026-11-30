@@ -1,0 +1,4441 @@
+{
+ "notes": {
+  "m400_day_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_snap1": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": -40,
+   "tbbot": 536,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    413,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_snap2": {
+   "ov": [],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": -40,
+   "tbbot": 536,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "hidden",
+    "0",
+    "block"
+   ],
+   "side": [
+    0,
+    69,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "",
+   "labUnderSheet": []
+  },
+  "m400_day_dock_scrolled": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_lensbtn": true,
+  "m400_day_lens_open": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    212,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    253,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_mode_txt": [
+   "Вид по фото из объявлений",
+   182,
+   317
+  ],
+  "m400_day_unit_auto": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 3.94,
+   "tbtop": -2912,
+   "tbbot": 480,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    413,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_unit_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 3.94,
+   "tbtop": -2743,
+   "tbbot": 649,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_peek": [
+   "2213\nAED 2 350 000\n1 BR · 826 sq ft · продажа DLD 2022-02-09",
+   []
+  ],
+  "m400_day_window": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": -25.93,
+   "tbtop": 9674,
+   "tbbot": -12629,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_tab_floors_ow": [
+   400,
+   400
+  ],
+  "m400_day_tab_market_ow": [
+   400,
+   400
+  ],
+  "m400_day_tab_stock_ow": [
+   400,
+   400
+  ],
+  "m400_day_tab_near_ow": [
+   400,
+   400
+  ],
+  "m400_day_tab_src_ow": [
+   400,
+   400
+  ],
+  "m400_day_district": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.2,
+   "tbtop": 443,
+   "tbbot": 613,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_tour": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 5.08,
+   "tbtop": -3882,
+   "tbbot": 486,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m400_day_tourbtn": [
+   [
+    "Назад",
+    27
+   ],
+   [
+    "Дальше",
+    27
+   ],
+   [
+    "Открыть уровень",
+    27
+   ],
+   [
+    "Выйти",
+    27
+   ]
+  ],
+  "m400_day_rail_hud": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 2.64,
+   "tbtop": -39,
+   "tbbot": 2234,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    284
+   ],
+   "hintR": [
+    26,
+    691,
+    374,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": [],
+   "hud": [
+    150,
+    195,
+    350,
+    297,
+    "visible",
+    "1",
+    "block"
+   ]
+  },
+  "m400_night_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_snap1": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": -40,
+   "tbbot": 536,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    413,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_snap2": {
+   "ov": [],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": -40,
+   "tbbot": 536,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "hidden",
+    "0",
+    "block"
+   ],
+   "side": [
+    0,
+    69,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "",
+   "labUnderSheet": []
+  },
+  "m400_night_dock_scrolled": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_lensbtn": true,
+  "m400_night_lens_open": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.67,
+   "tbtop": 129,
+   "tbbot": 705,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    212,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    253,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_mode_txt": [
+   "View from listing photos",
+   154,
+   317
+  ],
+  "m400_night_unit_auto": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 3.94,
+   "tbtop": -2912,
+   "tbbot": 480,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    265,
+    336,
+    335,
+    364,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    397,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    336,
+    261,
+    364,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    240
+   ],
+   "hintR": [
+    50,
+    371,
+    350,
+    405,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    413,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_unit_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 3.94,
+   "tbtop": -2743,
+   "tbbot": 649,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_peek": [
+   "2213\nAED 2,350,000\n1 BR · 826 sq ft · DLD sale 2022-02-09",
+   []
+  ],
+  "m400_night_window": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": -25.93,
+   "tbtop": 9674,
+   "tbbot": -12629,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_tab_floors_ow": [
+   400,
+   400
+  ],
+  "m400_night_tab_market_ow": [
+   400,
+   400
+  ],
+  "m400_night_tab_stock_ow": [
+   400,
+   400
+  ],
+  "m400_night_tab_near_ow": [
+   400,
+   400
+  ],
+  "m400_night_tab_src_ow": [
+   400,
+   400
+  ],
+  "m400_night_district": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 0.2,
+   "tbtop": 443,
+   "tbbot": 613,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_tour": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 5.08,
+   "tbtop": -3882,
+   "tbbot": 486,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m400_night_tourbtn": [
+   [
+    "Back",
+    27
+   ],
+   [
+    "Next",
+    27
+   ],
+   [
+    "Open the level",
+    27
+   ],
+   [
+    "Exit",
+    27
+   ]
+  ],
+  "m400_night_rail_hud": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 400,
+   "iw": 400,
+   "frac": 2.64,
+   "tbtop": -39,
+   "tbbot": 2234,
+   "bar": [
+    16,
+    8,
+    384,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    384,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    377,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    309,
+    719,
+    379,
+    747,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    368,
+    165,
+    390,
+    676,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    719,
+    305,
+    747,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    284
+   ],
+   "hintR": [
+    31,
+    691,
+    369,
+    712,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    756,
+    400,
+    860,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": [],
+   "hud": [
+    150,
+    195,
+    350,
+    297,
+    "visible",
+    "1",
+    "block"
+   ]
+  },
+  "m360_day_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_snap1": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": -7,
+   "tbbot": 448,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    355,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_snap2": {
+   "ov": [],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": -7,
+   "tbbot": 448,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "hidden",
+    "0",
+    "block"
+   ],
+   "side": [
+    0,
+    59,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "",
+   "labUnderSheet": []
+  },
+  "m360_day_dock_scrolled": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_lensbtn": true,
+  "m360_day_lens_open": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    212,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    253,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_mode_txt": [
+   "Вид по фото из объявлений",
+   182,
+   277
+  ],
+  "m360_day_unit_auto": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 3.62,
+   "tbtop": -2277,
+   "tbbot": 404,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    355,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_unit_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 3.62,
+   "tbtop": -2140,
+   "tbbot": 541,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_peek": [
+   "2213\nAED 2 350 000\n1 BR · продажа DLD 2022-02-09",
+   []
+  ],
+  "m360_day_window": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": -23.83,
+   "tbtop": 7676,
+   "tbbot": -9956,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_tab_floors_ow": [
+   360,
+   360
+  ],
+  "m360_day_tab_market_ow": [
+   360,
+   360
+  ],
+  "m360_day_tab_stock_ow": [
+   360,
+   360
+  ],
+  "m360_day_tab_near_ow": [
+   360,
+   360
+  ],
+  "m360_day_tab_src_ow": [
+   360,
+   360
+  ],
+  "m360_day_district": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.18,
+   "tbtop": 379,
+   "tbbot": 513,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_tour": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 4.67,
+   "tbtop": -3041,
+   "tbbot": 412,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": []
+  },
+  "m360_day_tourbtn": [
+   [
+    "Назад",
+    27
+   ],
+   [
+    "Дальше",
+    27
+   ],
+   [
+    "Открыть уровень",
+    27
+   ],
+   [
+    "Выйти",
+    27
+   ]
+  ],
+  "m360_day_rail_hud": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 2.43,
+   "tbtop": -3,
+   "tbbot": 1794,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    154,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    536,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · высоты частично оценочные · подсветка декоративная",
+   "labUnderSheet": [],
+   "hud": [
+    110,
+    177,
+    310,
+    279,
+    "visible",
+    "1",
+    "block"
+   ]
+  },
+  "m360_night_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_snap1": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": -7,
+   "tbbot": 448,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    355,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_snap2": {
+   "ov": [],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": -7,
+   "tbbot": 448,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "hidden",
+    "0",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "hidden",
+    "0",
+    "block"
+   ],
+   "side": [
+    0,
+    59,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "",
+   "labUnderSheet": []
+  },
+  "m360_night_dock_scrolled": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_lensbtn": true,
+  "m360_night_lens_open": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.62,
+   "tbtop": 130,
+   "tbbot": 585,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    212,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    253,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_mode_txt": [
+   "View from listing photos",
+   154,
+   277
+  ],
+  "m360_night_unit_auto": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 3.62,
+   "tbtop": -2277,
+   "tbbot": 404,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    225,
+    278,
+    295,
+    306,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    339,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    278,
+    221,
+    306,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    200
+   ],
+   "hintR": [
+    50,
+    313,
+    310,
+    347,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    355,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_unit_snap0": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 3.62,
+   "tbtop": -2140,
+   "tbbot": 541,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_peek": [
+   "2213\nAED 2,350,000\n1 BR · DLD sale 2022-02-09",
+   []
+  ],
+  "m360_night_window": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": -23.83,
+   "tbtop": 7676,
+   "tbbot": -9956,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_tab_floors_ow": [
+   360,
+   360
+  ],
+  "m360_night_tab_market_ow": [
+   360,
+   360
+  ],
+  "m360_night_tab_stock_ow": [
+   360,
+   360
+  ],
+  "m360_night_tab_near_ow": [
+   360,
+   360
+  ],
+  "m360_night_tab_src_ow": [
+   360,
+   360
+  ],
+  "m360_night_district": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 0.18,
+   "tbtop": 379,
+   "tbbot": 513,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_tour": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 4.67,
+   "tbtop": -3041,
+   "tbbot": 412,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": []
+  },
+  "m360_night_tourbtn": [
+   [
+    "Back",
+    27
+   ],
+   [
+    "Next",
+    27
+   ],
+   [
+    "Open the level",
+    27
+   ],
+   [
+    "Exit",
+    27
+   ]
+  ],
+  "m360_night_rail_hud": {
+   "ov": [
+    ".barx.lens"
+   ],
+   "sw": 360,
+   "iw": 360,
+   "frac": 2.43,
+   "tbtop": -3,
+   "tbbot": 1794,
+   "bar": [
+    16,
+    8,
+    344,
+    92,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    91,
+    344,
+    128,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "legend": [
+    94,
+    100,
+    337,
+    118,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "panX": [
+    269,
+    599,
+    339,
+    627,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    328,
+    165,
+    350,
+    556,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    21,
+    599,
+    265,
+    627,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    533,
+    244
+   ],
+   "hintR": [
+    16,
+    558,
+    344,
+    592,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    636,
+    360,
+    740,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "OSM · building heights partly estimated · lighting is decorative",
+   "labUnderSheet": [],
+   "hud": [
+    110,
+    177,
+    310,
+    279,
+    "visible",
+    "1",
+    "block"
+   ]
+  },
+  "mland_day": {
+   "ov": [],
+   "sw": 844,
+   "iw": 844,
+   "frac": 0.46,
+   "tbtop": 68,
+   "tbbot": 249,
+   "bar": [
+    16,
+    8,
+    828,
+    60,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    68,
+    145,
+    108,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "legend": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "panX": [
+    643,
+    260,
+    713,
+    292,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    812,
+    99,
+    834,
+    306,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    91,
+    260,
+    639,
+    292,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    548,
+    548
+   ],
+   "hintR": [
+    116,
+    299,
+    688,
+    320,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    326,
+    844,
+    390,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "Башня и карта Дубая — OpenStreetMap; высоты зданий частично оценочныеПодсветка декоративная",
+   "labUnderSheet": []
+  },
+  "mland_unit_day": {
+   "ov": [],
+   "sw": 844,
+   "iw": 844,
+   "frac": 2.73,
+   "tbtop": -888,
+   "tbbot": 175,
+   "bar": [
+    16,
+    8,
+    828,
+    60,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    68,
+    145,
+    108,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "legend": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "panX": [
+    621,
+    119,
+    691,
+    151,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    812,
+    99,
+    834,
+    171,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    69,
+    119,
+    617,
+    151,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    548,
+    548
+   ],
+   "hintR": [
+    116,
+    158,
+    688,
+    179,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    187,
+    844,
+    390,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "Башня и карта Дубая — OpenStreetMap; высоты зданий частично оценочныеПодсветка декоративная",
+   "labUnderSheet": []
+  },
+  "mland_night": {
+   "ov": [],
+   "sw": 844,
+   "iw": 844,
+   "frac": 0.46,
+   "tbtop": 68,
+   "tbbot": 249,
+   "bar": [
+    16,
+    8,
+    828,
+    60,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    68,
+    79,
+    108,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "legend": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "panX": [
+    642,
+    260,
+    712,
+    292,
+    "visible",
+    "1",
+    "block"
+   ],
+   "panY": [
+    812,
+    99,
+    834,
+    306,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    92,
+    260,
+    638,
+    292,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    545,
+    545
+   ],
+   "hintR": [
+    125,
+    299,
+    679,
+    320,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    326,
+    844,
+    390,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "Tower and map of Dubai — OpenStreetMap; building heights are partly estimatedLighting is decorative",
+   "labUnderSheet": []
+  },
+  "mland_unit_night": {
+   "ov": [],
+   "sw": 844,
+   "iw": 844,
+   "frac": 2.73,
+   "tbtop": -888,
+   "tbbot": 175,
+   "bar": [
+    16,
+    8,
+    828,
+    60,
+    "visible",
+    "1",
+    "grid"
+   ],
+   "lens": [
+    16,
+    68,
+    79,
+    108,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "legend": [
+    0,
+    0,
+    0,
+    0,
+    "visible",
+    "1",
+    "none"
+   ],
+   "panX": [
+    620,
+    119,
+    690,
+    151,
+    "hidden",
+    "1",
+    "block"
+   ],
+   "panY": [
+    812,
+    99,
+    834,
+    171,
+    "visible",
+    "1",
+    "block"
+   ],
+   "btns": [
+    70,
+    119,
+    616,
+    151,
+    "hidden",
+    "1",
+    "flex"
+   ],
+   "dockfit": [
+    545,
+    545
+   ],
+   "hintR": [
+    125,
+    158,
+    679,
+    179,
+    "visible",
+    "1",
+    "block"
+   ],
+   "side": [
+    0,
+    187,
+    844,
+    390,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": "Tower and map of Dubai — OpenStreetMap; building heights are partly estimatedLighting is decorative",
+   "labUnderSheet": []
+  }
+ },
+ "errs": []
+}

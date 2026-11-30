@@ -1,0 +1,107 @@
+{
+ "notes": {
+  "hud_low": {
+   "hud": [
+    86,
+    776,
+    316,
+    892,
+    "visible",
+    "1",
+    "block"
+   ],
+   "dock": [
+    237,
+    787,
+    857,
+    833,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "btns": [
+    243,
+    792,
+    851,
+    828,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "hint": [
+    232,
+    865,
+    862,
+    890,
+    "visible",
+    "1",
+    "block"
+   ],
+   "ov_dock": true,
+   "ov_hint": true
+  },
+  "hud_high": {
+   "hud": [
+    86,
+    224,
+    316,
+    326,
+    "visible",
+    "1",
+    "block"
+   ],
+   "lens": [
+    16,
+    80,
+    444,
+    208,
+    "visible",
+    "1",
+    "flex"
+   ],
+   "ov": false
+  },
+  "bugB": {
+   "slice": false,
+   "cls": [
+    "bslice:btn",
+    "btop:btn on",
+    "breset:btn",
+    "bwin:btn",
+    "barea:btn",
+    "btour:btn"
+   ]
+  },
+  "stock_added": "МОЙ СТОК\n\nБаза страницы недоступна: сток сохраняется только в этом браузере.\n\nПРИВЯЗАНО К ЮНИТАМ: 1\nЮНИТ\tСТАТУС\tЦЕНА, AED\tAED/SQ FT\n7802\tПродажа\t7 250 000\n$1 974 132\t3 561\n$970\nСТРОКИ ИЗ ФАЙЛА «BURJ KHALIFA UNITS.XLSX»\nВ файле нет номеров квартир. «Кандидаты» — юниты реестра с тем же числом спален и той же площадью (±1 sq ft); это подсказка, а не привязка.\nТИП\tSQ FT\tВИД\tЦЕНА\tКАНД.\nStudio\t548\tDIFC\t2.65 Million\t7\n1 B/R\t1 096\tOpera District\t3.5 Million\t47\n1 B/R\t1 378\tOpera District\t3.65 Million\t19\n2 B/R\t1 639\tFountain\t5.5 Million\t56\n2 B/R\t1 428\tFountain\t5.750 Million\t21\n2 B/R\t1 716\tFountain\t6 Mil",
+  "stock_reload": "МОЙ СТОК\n\nБаза страницы недоступна: сток сохраняется только в этом браузере.\n\nПРИВЯЗАНО К ЮНИТАМ: 1\nЮНИТ\tСТАТУС\tЦЕНА, AED\tAED/SQ FT\n7802\tПродажа\t7 250 000\n$1 974 132\t3 561\n$970\nСТРОКИ ИЗ ФАЙЛА «BURJ KHALIFA UNITS.XLSX»\nВ файле нет номеров квартир. «Кандидаты» — юниты реестра с тем же числом спален и",
+  "stock_removed": "МОЙ СТОК\n\nБаза страницы недоступна: сток сохраняется только в этом браузере.\n\nПРИВЯЗАНО К ЮНИТАМ: 0\n7802 · AED —\nпример метки на башне, не объявление\nЗДЕСЬ МОЖЕТ БЫТЬ ВАША КВАРТИРА\nВыберите юнит: нажмите на этаж башни или введите номер в поиске.\nВ карточке, в блоке «Мой сток», укажите цену и статус ",
+  "tour1": "ТУР · 1 ИЗ 6 · УРОВНИ 1–8 · ≈ 4–34 М (ИНТЕРПОЛЯЦИЯ)\nARMANI HOTEL\n\nисточник, англ. · Armani Hotel Dubai (guest rooms, restaurants, spa)\n\nДостоверность: высокая · burjkhalifa.ae [1] [2] · en.wikipedia.org · guinnessworldrecords.com · gulfnews.com\n\nНомеров в отеле: 160 · dxboffplan.com · armanihotels.com [1] [2] · emaar.com · propsearch.ae · elitetraveler.com\n\nНазад\nДальше\nОткрыть уровень\nВыйти",
+  "tourN": "ТУР · 6 ИЗ 6 · УРОВНИ 148 · ≈ 555–560 М (ИНТЕРПОЛЯЦИЯ)\nСМОТРОВАЯ / ЛАУНЖ\n\nисточник, англ. · At the Top SKY observation deck with outdoor terrace (555 m; DE-wiki 555.70 m)\n\nДостоверность: высокая · burjkhalifa.ae · en.wikipedia.org · de.wikipedia.org · guinnessworldrecords.com\n\nAt the Top, Burj Khalifa SKY — 555 m, outdoor terrace, premium lounge · dxboffplan.com · достоверность: высокая\n\nНазад\nЗавершить\nОткрыть уровень\nВыйти",
+  "tourHTML": "<em>Тур · 6 из 6 · уровни 148 · ≈ 555–560 м (интерполяция)</em><h4>Смотровая / лаунж</h4><p><span class=\"sub\">источник, англ. · </span>At the Top SKY observation deck with outdoor terrace (555 m; DE-wiki 555.70 m)</p><p class=\"sub\">Достоверность: высокая · <a href=\"https://www.burjkhalifa.ae/experiences/observation-decks/\" target=\"_blank\" rel=\"noopener\">burjkhalifa.ae</a> · <a href=\"https://en.wikipedia.org/wiki/Burj_Khalifa\" target=\"_blank\" rel=\"noopener\">en.wikipedia.org</a> · <a href=\"https://de.wikipedia.org/wiki/Burj_Khalifa\" target=\"_blank\" rel=\"noopener\">de.wikipedia.org</a> · <a href=\"https://www.guinnessworldrecords.com/news/2022/8/what-its-like-to-live-inside-the-worlds-tallest-building-712999\" target=\"_blank\" rel=\"noopener\">guinnessworldrecords.com</a></p><p class=\"sub\">At the Top, Burj Khalifa SKY — 555 m, outdoor terrace, premium lounge · <a href=\"https://dxboffplan.com/wp-c",
+  "collapseBtn": true,
+  "tokens_day": {
+   "--ink": "#111111",
+   "--muted": "#6b635a",
+   "--surface": "#f5f1ea",
+   "--raised": "#ffffff",
+   "--paper": "#ffffff",
+   "--champagne": "#c9b08a",
+   "--mocha": "#6b4f3a",
+   "--line": "#ddd3c4",
+   "--hair": "rgba(17,17,17,.10)"
+  },
+  "tokens_night": {
+   "--ink": "#f5f1ea",
+   "--muted": "#b3a99c",
+   "--surface": "#111111",
+   "--raised": "#1b1917",
+   "--paper": "#ffffff",
+   "--champagne": "#c9b08a",
+   "--mocha": "#a8846a",
+   "--line": "#2e2924",
+   "--hair": "rgba(245,241,234,.13)"
+  },
+  "card_en": "APARTMENT\n2 BR\n7802\nLevel 78 · position 02 · ≈ 279 m above ground (interpolated)\nAREA · DLD\n2,036 sq ft\n189.15 m²\nBEDS · DLD\n2 B/R\nregistry snapshot 22 Oct 2026\nVIEW\nSouth-east\nreconstruction, view not confirmed\nLAST SALE · DLD, YOUR SPREADSHEETS\n—\nno sale of this unit in your spreadsheets\nListing candidates, ±1 sq ft\n13 · AED 6,950,000 – 9,500,000\nService charge 2026\n58.64 AED/sq ft ($15.97/sq ft) · ≈ 119,391 AED/year ($32,509/year) (computed)\nView from window\nCompare\nCopy link\nFLOOR PLAN FROM THE BAYUT CATALOGUE\n2BR Type I — bayut.com [1] [2]\nMatched by number of bedrooms and area (±1 sq ft), not by apartment number: this is a typical portal render; the mirrored variant and the finish may differ. Type labels are from Bayut, not official Emaar codes.\nCONFIRMATIONS FROM OPEN SOURCES\nView: Fountain view. Broker listing text (VVS Estate, page updated Nov 2026): 2BR + maid; offered together with unit 7803. Area \"approximately\". View is the broker's wording. vvsestate.com · confidence: medium\nAPARTMENTS OF THIS AREA ON THE PORTALS\nSale, listings\n13 · from 6,950,000 to 9,500,000 AED ($2,586,794)\nRent, listings\n7 · from 460,000 to 540,000 AED/year ($147,039/year)\nListings with an area of 2,036 sq ft (±1); apartments of this area in the registry: 27. The portals do not say which listing belongs to this particular apartment. The list is on the “Market” tab.\nMY STOCK\nPrice, AED\nStatus\nSale\nRent\nExclusive\nSold\nNote (view, furniture, tenant)\nAdd to stock\nStored only in this browser\nWHICH WAY THE WINDOWS FACE\nThe middle of the cell facade faces south-east (azimuth ≈ 132°). In this sector: Dubai Fountain, Souk Al Bahar, Dubai Mall, The Palace, Address Downtown.\nComputed from the layout reconstruction and the OpenStreetMap map, sector ±45°. This is a guide, not a confirmed view: check the actual view in photos and on site.\nFLOOR 78\n01\n02\n03\n04\n05\n06\n07\n08\n09\nDubai Mall\nOpera\nSouk\nSky View\nBoulevard\nBurj Park\nFountain\nSea\nDIFC\nN\nPosition on the floor is a reconstruction, not an Emaar plan. No floor plan of the residential floors showing positions was found. Cells run clockwise in order of position numbers; width is the share of the facade by DLD area. First wing for levels 76-107 — south (≈186°): photos from listings without an apartment number (by area and stack); almost no own listings with a number. Cell boundaries within a wing are approximate.\nSTACK\nPosition 02 with the same area is registered on levels 76–98 (23 units).\nComputed from the DLD registry\nDLD REGISTRY\nParking\nB2-7145,B2-7146\nDLD property id\n921025590\nDLD Units, snapshot 22.10.2026 · DLD Service Charge Index"
+ },
+ "errs": []
+}

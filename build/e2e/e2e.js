@@ -92,6 +92,37 @@ const {chromium}=require('playwright');
     if(w<=1000) await q.click('#blens'); const mf=await modeFit(q);
     ok(`Список «Цвет» на ${w}px (${lang}) показывает выбранное значение целиком во всех режимах`,mf.length===0,mf.length?mf.join('; '):'7 режимов, обрезки нет');
     await q.close(); }
+  // раунд 4: вторичные состояния — вид сверху без среза, вид сверху с главного экрана, подсказка шкалы у дока, метка стока в любом режиме цвета, шкала у подиума
+  { const mk4=async()=>{ const cq=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1}); await cq.addInitScript(()=>{try{localStorage.setItem('bk_lang','"ru"');localStorage.setItem('bk_sky','"day"')}catch(e){}}); const q=await cq.newPage(); q.on('console',m=>{if(m.type()==='error')errs.push(m.text())}); q.on('pageerror',e=>errs.push('PAGEERR '+e.message)); await q.goto('http://localhost:8765/_preview.html'); await q.waitForTimeout(3000); return q; };
+    // цвета кадра считаются по снимку экрана: пустой кадр — это один-два цвета
+    const pix=async(q,clip)=>{ const buf=await q.screenshot({clip}); return q.evaluate(async(src)=>{ const im=new Image(); im.src=src; await im.decode(); const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const x=c.getContext('2d'); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height).data, set=new Set(); let n=0, blue=0; for(let i=0;i<d.length;i+=4){ n++; if(d[i]-d[i+2]<8) blue++; if(n%5===0) set.add((d[i]>>3)+','+(d[i+1]>>3)+','+(d[i+2]>>3)); } return {colors:set.size,blue:blue/n}; },'data:image/png;base64,'+buf.toString('base64')); };
+    const hitRects=(q,sels)=>q.evaluate(S=>{ const h=document.querySelector('#hud'), a=h.getBoundingClientRect(), bad=[]; if(h.hidden||!(a.width>40)) bad.push('подсказка не показана'); S.forEach(s=>{ const r=document.querySelector(s).getBoundingClientRect(); if(r.width&&a.left<r.right&&a.right>r.left&&a.top<r.bottom&&a.bottom>r.top) bad.push(s); }); return {bad,box:[a.left,a.top,a.right,a.bottom].map(Math.round)}; },sels);
+    let q=await mk4();
+    await q.evaluate(()=>window.__bk.select('7802')); await q.waitForTimeout(1300); await q.click('#btop'); await q.waitForTimeout(1500); const t0=await pix(q,{x:460,y:230,width:540,height:520});
+    await q.click('#bslice'); await q.waitForTimeout(1700); const t1=await pix(q,{x:460,y:230,width:540,height:520}), c1=await q.evaluate(()=>window.__bk.camInfo());
+    await q.click('#bslice'); await q.waitForTimeout(1500); const c1b=await q.evaluate(()=>window.__bk.camInfo());
+    ok('Вид сверху без среза по этажу: кадр не пустой, камера выше шпиля',!c1.slice&&c1.cam==='top'&&c1.p[1]>=900&&t1.colors>=40&&t0.colors>=40&&c1b.slice&&c1b.p[1]<c1b.cut+400,`без среза: камера на ${Math.round(c1.p[1])} м, ${t1.colors} оттенков в кадре (со срезом ${t0.colors}); срез включается обратно: камера на ${Math.round(c1b.p[1])} м`);
+    await q.close(); q=await mk4();
+    await q.click('#btop'); await q.waitForTimeout(1700); const c2=await q.evaluate(()=>window.__bk.camInfo()), bx=Math.round(c2.baseXY[0]), by=Math.round(c2.baseXY[1]), t2=await pix(q,{x:bx-24,y:by-24,width:48,height:48});
+    ok('Вид сверху с главного экрана: башня видна на плане района',c2.cam==='top'&&c2.p[1]>=1000&&c2.footPx>=60&&t2.blue>=0.4&&t2.colors>=6,`камера на ${Math.round(c2.p[1])} м, след башни ${Math.round(c2.footPx)} px, серо-стальные плиты башни (не бежевый план) занимают ${Math.round(t2.blue*100)} % квадрата 48 px в её центре`);
+    await q.click('#breset'); await q.waitForTimeout(1500);
+    // подсказка шкалы высоты: у нижнего и у верхнего конца не закрывает ни док, ни строку с пометками, ни линзу
+    const ry=await (await q.$('#panY')).boundingBox(); await q.mouse.move(ry.x+ry.width/2,ry.y+ry.height*0.5); await q.mouse.down(); await q.mouse.move(ry.x+ry.width/2,ry.y+ry.height-4,{steps:10}); await q.waitForTimeout(400);
+    const h1=await hitRects(q,['.dock','.hint','.lens','#side']); await q.mouse.move(ry.x+ry.width/2,ry.y+3,{steps:10}); await q.waitForTimeout(400); const h2=await hitRects(q,['.dock','.hint','.lens','#side']);
+    await q.mouse.move(ry.x+ry.width/2,ry.y+ry.height-4,{steps:10}); await q.mouse.up(); await q.waitForTimeout(600);
+    ok('Подсказка шкалы высоты не закрывает док, пометки и линзу',h1.bad.length===0&&h2.bad.length===0,h1.bad.concat(h2.bad).length?'пересекает: '+h1.bad.concat(h2.bad).join(', '):`внизу шкалы ${h1.box.join(',')}, вверху ${h2.box.join(',')}; пересечений нет`);
+    // шкала у подиума: камера уходит на сторону озера и не оказывается внутри здания, башня в кадре
+    const c4=await q.evaluate(()=>{const k=window.__bk.camInfo(), t=window.__bk.towerBox(); return {az:Math.atan2(k.p[0]-k.t[0],k.p[2]-k.t[2])*180/Math.PI,inBox:k.inBox,ty:k.t[1],d:Math.hypot(k.p[0]-k.t[0],k.p[2]-k.t[2]),x:t.x,bottom:t.bottom,h:t.h}});
+    ok('Шкала высоты у подиума: камера на стороне озера и вне зданий',!c4.inBox&&c4.ty<20&&Math.abs(c4.az-35)<3&&c4.d<=430&&c4.x>300&&c4.x<1000&&c4.bottom>0&&c4.bottom<c4.h,`азимут ${Math.round(c4.az)}°, до оси башни ${Math.round(c4.d)} м, внутри габарита здания: ${c4.inBox}`);
+    await q.click('#breset'); await q.waitForTimeout(1300);
+    // сток: метка над юнитом есть в любом режиме цвета
+    const pins=()=>q.evaluate(()=>({mode:window.__bk.state.mode,pin:[...document.querySelectorAll('#pins .pin[data-key="7802"]')].filter(n=>n.style.visibility==='visible'&&n.getBoundingClientRect().width>20).length}));
+    await q.fill('#q','7802'); await q.click('#go'); await q.waitForTimeout(1400); await q.fill('#sf-price','7650000'); await q.click('#sf button[type=submit]'); await q.waitForTimeout(600); const p1=await pins();
+    const pm={}; for(const m of ['zone','beds','ppsf','market','view']){ await q.selectOption('#mode',m); await q.waitForTimeout(250); pm[m]=(await pins()).pin; }
+    await q.click('#sf-del'); await q.waitForTimeout(400); const p3=await pins();
+    ok('Сток: метка над сохранённым юнитом видна в любом режиме цвета',p1.pin===1&&p1.mode==='stock'&&Object.values(pm).every(v=>v===1)&&p3.pin===0,`после «Добавить в сток»: режим ${p1.mode}, меток ${p1.pin}; в режимах ${Object.keys(pm).join(', ')}: ${Object.values(pm).join(', ')}; после удаления: ${p3.pin}`);
+    await q.close(); }
+  ok('Нет ошибок в консоли после проверок вторичных состояний',errs.length===0,errs.length?errs.slice(0,3).join(' | '):'0 ошибок');
   require('fs').writeFileSync('e2e.json',JSON.stringify(out));
   await b.close();
 })();
